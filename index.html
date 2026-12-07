@@ -6,7 +6,6 @@
 <title>CA7RIEL Y PACO AMOROSO HQ - Oráculo 2027</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     background-color: #008080;
     font-family: "Courier New", Courier, monospace;
@@ -18,7 +17,6 @@
     padding: 15px 15px 50px;
     color: #000;
   }
-
   .top-slogan {
     color: #fff;
     font-size: 20px;
@@ -27,7 +25,6 @@
     text-shadow: 2px 2px 0 #000;
     margin-bottom: 14px;
   }
-
   .win95 {
     width: 100%;
     max-width: 400px;
@@ -39,7 +36,6 @@
     box-shadow: inset -1px -1px 0 #808080, 4px 4px 0 rgba(0,0,0,0.45);
     padding: 3px;
   }
-
   .titlebar {
     background: linear-gradient(90deg, #000080, #1084d0);
     color: #fff;
@@ -51,9 +47,7 @@
     font-size: 11px;
     font-weight: bold;
   }
-
   .title-btns { display: flex; gap: 2px; flex-shrink: 0; }
-
   .tbtn {
     background: #c0c0c0;
     color: #000;
@@ -68,7 +62,6 @@
     cursor: pointer;
     touch-action: manipulation;
   }
-
   .menubar {
     display: flex;
     gap: 12px;
@@ -77,9 +70,7 @@
     font-size: 12px;
     border-bottom: 1px solid #808080;
   }
-
   .menubar span::first-letter { text-decoration: underline; }
-
   .btn95 {
     background: #c0c0c0;
     color: #000;
@@ -95,21 +86,18 @@
     box-shadow: inset -1px -1px 0 #808080;
     touch-action: manipulation;
   }
-
   .btn95:active {
     border-top: 2px solid #000;
     border-left: 2px solid #000;
     border-right: 2px solid #fff;
     border-bottom: 2px solid #fff;
   }
-
   .inner-box {
     margin: 8px;
     padding: 12px;
     border: 1px solid #808080;
     box-shadow: inset 1px 1px 0 #fff;
   }
-
   .inner-box label {
     display: block;
     font-family: Arial, sans-serif;
@@ -117,7 +105,6 @@
     font-weight: bold;
     margin: 10px 0 4px;
   }
-
   .input95 {
     width: 100%;
     padding: 6px 8px;
@@ -132,34 +119,20 @@
     border-bottom: 2px solid #fff;
     outline: none;
   }
-
   .group-box {
     margin: 8px;
     padding: 8px;
     border: 1px solid #808080;
     box-shadow: inset 1px 1px 0 #fff;
   }
-
   .group-title {
     font-family: Arial, sans-serif;
     font-size: 11px;
     color: #333;
     margin-bottom: 6px;
   }
-
-  .player-top {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-  }
-
-  .cover-wrap {
-    position: relative;
-    width: 114px;
-    height: 94px;
-    flex-shrink: 0;
-  }
-
+  .player-top { display: flex; gap: 14px; align-items: center; }
+  .cover-wrap { position: relative; width: 114px; height: 94px; flex-shrink: 0; }
   .album-img {
     width: 94px;
     height: 94px;
@@ -169,7 +142,6 @@
     z-index: 2;
     background: #222;
   }
-
   .cd-ring {
     width: 84px;
     height: 84px;
@@ -184,7 +156,6 @@
     align-items: center;
     justify-content: center;
   }
-
   .cd-ring::after {
     content: "";
     width: 24px;
@@ -193,73 +164,15 @@
     background: #c0c0c0;
     border: 2px solid #555;
   }
-
   .song-info { flex: 1; min-width: 0; }
-
-  .song-name {
-    font-size: 17px;
-    font-weight: bold;
-    line-height: 1.2;
-    margin-bottom: 4px;
-    color: #000;
-  }
-
-  .artist-label {
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    color: #111;
-  }
-
-  .album-label {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    color: #444;
-    margin-bottom: 6px;
-  }
-
-  .status-dot-line {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .green-box {
-    width: 9px;
-    height: 9px;
-    background: #00a800;
-    border: 1px solid #004400;
-    display: inline-block;
-  }
-
-  .mid-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 8px 0;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-  }
-
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    margin-bottom: 8px;
-  }
-
-  .progress-line {
-    flex: 1;
-    height: 4px;
-    background: #808080;
-    border-bottom: 1px solid #fff;
-    position: relative;
-  }
-
+  .song-name { font-size: 17px; font-weight: bold; line-height: 1.2; margin-bottom: 4px; color: #000; }
+  .artist-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; color: #111; }
+  .album-label { font-family: Arial, sans-serif; font-size: 11px; color: #444; margin-bottom: 6px; }
+  .status-dot-line { font-family: Arial, sans-serif; font-size: 11px; display: flex; align-items: center; gap: 5px; }
+  .green-box { width: 9px; height: 9px; background: #00a800; border: 1px solid #004400; display: inline-block; }
+  .mid-bar { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; font-family: Arial, sans-serif; font-size: 12px; }
+  .progress-wrap { display: flex; align-items: center; gap: 8px; font-family: Arial, sans-serif; font-size: 11px; margin-bottom: 8px; }
+  .progress-line { flex: 1; height: 4px; background: #808080; border-bottom: 1px solid #fff; position: relative; }
   .progress-knob {
     width: 10px;
     height: 16px;
@@ -272,15 +185,9 @@
     top: -6px;
     left: 32%;
   }
-
-  .controls {
-    display: flex;
-    gap: 4px;
-  }
-
+  .controls { display: flex; gap: 4px; }
   .controls button { flex: 1; padding: 6px; }
   .controls button.big-btn { flex: 2.5; }
-
   .oracle-panel {
     background: #fff;
     border-top: 2px solid #808080;
@@ -288,7 +195,6 @@
     border-right: 2px solid #fff;
     border-bottom: 2px solid #fff;
   }
-
   .oracle-header {
     background: #c0c0c0;
     border-bottom: 1px solid #808080;
@@ -299,14 +205,7 @@
     display: flex;
     justify-content: space-between;
   }
-
-  .oracle-body {
-    padding: 10px;
-    font-size: 14px;
-    line-height: 1.4;
-    background: #faf9f5;
-  }
-
+  .oracle-body { padding: 10px; font-size: 14px; line-height: 1.4; background: #faf9f5; }
   .spotify-cta {
     display: block;
     margin-top: 10px;
@@ -324,17 +223,8 @@
     border-bottom: 2px solid #000;
     touch-action: manipulation;
   }
-
   .spotify-cta:hover { background: #1084d0; }
-
-  .bottom-status {
-    margin: 6px 8px 4px;
-    display: flex;
-    gap: 4px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-  }
-
+  .bottom-status { margin: 6px 8px 4px; display: flex; gap: 4px; font-family: Arial, sans-serif; font-size: 11px; }
   .s-cell {
     border-top: 1px solid #808080;
     border-left: 1px solid #808080;
@@ -345,7 +235,6 @@
     align-items: center;
     gap: 5px;
   }
-
   .taskbar {
     position: fixed;
     bottom: 0;
@@ -360,7 +249,6 @@
     padding: 2px 6px;
     z-index: 50;
   }
-
   .task-app-name {
     font-family: Arial, sans-serif;
     font-size: 11px;
@@ -392,14 +280,14 @@
       </p>
 
       <label for="userNick">Screen Name (Nombre o Nick):</label>
-      <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" onkeydown="if(event.key==='Enter'){abrirPlayer();}">
+      <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX">
 
       <label for="userAge">Edad (Opcional):</label>
-      <input type="number" id="userAge" class="input95" placeholder="Ej. 22" onkeydown="if(event.key==='Enter'){abrirPlayer();}">
+      <input type="number" id="userAge" class="input95" placeholder="Ej. 22">
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
         <span style="font-family:Arial,sans-serif;font-size:11px;color:#333;">● Ready to log 2027</span>
-        <button type="button" class="btn95" onclick="abrirPlayer();">SIGN ON ►</button>
+        <button type="button" class="btn95" id="signOnBtn">SIGN ON ►</button>
       </div>
     </div>
   </div>
@@ -410,7 +298,7 @@
       <div class="title-btns">
         <div class="tbtn">_</div>
         <div class="tbtn">□</div>
-        <div class="tbtn" onclick="volverLogin();">X</div>
+        <div class="tbtn" id="closeBtn">X</div>
       </div>
     </div>
     <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
@@ -424,3 +312,14 @@
         </div>
 
         <div class="song-info">
+          <div class="song-name" id="songTitle">DUMBAI</div>
+          <div class="artist-label" id="artistName">CA7RIEL &amp; Paco Amoroso</div>
+          <div class="album-label" id="albumName">BAÑO MARÍA</div>
+          <div class="status-dot-line">
+            <span class="green-box"></span>
+            <span>Logging · vía Spotify HQ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mid-bar">
