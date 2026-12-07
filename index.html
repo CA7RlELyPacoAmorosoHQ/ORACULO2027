@@ -16,7 +16,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px 14px 54px;
+    padding: 14px 14px 52px;
     color: #000;
   }
 
@@ -26,13 +26,12 @@
     font-weight: bold;
     text-align: center;
     text-shadow: 2px 2px 0 #000;
-    margin-bottom: 14px;
-    line-height: 1.25;
+    margin-bottom: 12px;
   }
 
   .win95 {
     width: 100%;
-    max-width: 405px;
+    max-width: 400px;
     background: #c0c0c0;
     border-top: 2px solid #fff;
     border-left: 2px solid #fff;
@@ -45,7 +44,7 @@
   .titlebar {
     background: linear-gradient(90deg, #000080, #1084d0);
     color: #fff;
-    padding: 5px 6px;
+    padding: 4px 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -105,18 +104,6 @@
     border-bottom: 2px solid #fff;
   }
 
-  .btn-cta {
-    width: 100%;
-    margin-top: 14px;
-    padding: 10px;
-    background: #000080;
-    color: #fff;
-    font-size: 13px;
-  }
-
-  .btn-cta:hover { background: #1084d0; }
-
-  /* PANTALLA 1: FORMULARIO */
   .inner-box {
     margin: 8px;
     padding: 12px;
@@ -134,7 +121,7 @@
 
   .input95 {
     width: 100%;
-    padding: 7px 8px;
+    padding: 6px 8px;
     font-family: "Courier New", monospace;
     font-size: 16px;
     font-weight: bold;
@@ -147,7 +134,12 @@
     outline: none;
   }
 
-  /* PANTALLA 2: REPRODUCTOR Y ORÁCULO */
+  /* PANTALLA 2: RESULTADO Y REPRODUCTOR */
+  #captureArea {
+    background: #c0c0c0;
+    padding-bottom: 4px;
+  }
+
   .group-box {
     margin: 8px;
     padding: 8px;
@@ -162,22 +154,13 @@
     margin-bottom: 6px;
   }
 
-  .player-top {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-  }
+  .player-top { display: flex; gap: 14px; align-items: center; }
 
-  .cover-wrap {
-    position: relative;
-    width: 112px;
-    height: 92px;
-    flex-shrink: 0;
-  }
+  .cover-wrap { position: relative; width: 114px; height: 94px; flex-shrink: 0; }
 
   .album-img {
-    width: 92px;
-    height: 92px;
+    width: 94px;
+    height: 94px;
     object-fit: cover;
     border: 2px solid #000;
     position: relative;
@@ -186,8 +169,8 @@
   }
 
   .cd-ring {
-    width: 82px;
-    height: 82px;
+    width: 84px;
+    height: 84px;
     border-radius: 50%;
     position: absolute;
     right: 0;
@@ -202,8 +185,8 @@
 
   .cd-ring::after {
     content: "";
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: #c0c0c0;
     border: 2px solid #555;
@@ -249,13 +232,36 @@
     display: inline-block;
   }
 
-  .mid-bar {
+  /* Chips de Signo Zodiacal y Número de la Suerte */
+  .zodiac-lucky-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 8px 0;
+    gap: 6px;
+    margin: 8px 0 6px;
+  }
+
+  .zl-box {
+    flex: 1;
+    background: #fff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding: 5px 6px;
+    text-align: center;
     font-family: Arial, sans-serif;
-    font-size: 12px;
+  }
+
+  .zl-label {
+    font-size: 10px;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .zl-val {
+    font-size: 13px;
+    font-weight: bold;
+    color: #000080;
+    margin-top: 2px;
   }
 
   .progress-wrap {
@@ -264,7 +270,7 @@
     gap: 8px;
     font-family: Arial, sans-serif;
     font-size: 11px;
-    margin-bottom: 8px;
+    margin: 8px 0;
   }
 
   .progress-line {
@@ -285,51 +291,13 @@
     border-bottom: 2px solid #000;
     position: absolute;
     top: -6px;
-    left: 35%;
+    left: 36%;
   }
 
-  .controls {
-    display: flex;
-    gap: 4px;
-  }
-
+  .controls { display: flex; gap: 4px; }
   .controls button { flex: 1; padding: 6px; }
   .controls button.big-btn { flex: 2.5; }
 
-  /* Ficha Zodiaco + Número de la suerte */
-  .astro-grid {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .astro-card {
-    flex: 1;
-    background: #fff;
-    border-top: 2px solid #808080;
-    border-left: 2px solid #808080;
-    border-right: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-    padding: 6px;
-    text-align: center;
-  }
-
-  .astro-label {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    color: #444;
-    text-transform: uppercase;
-  }
-
-  .astro-val {
-    font-family: "Courier New", monospace;
-    font-size: 15px;
-    font-weight: bold;
-    color: #000080;
-    margin-top: 2px;
-  }
-
-  /* Panel Oráculo */
   .oracle-panel {
     background: #fff;
     border-top: 2px solid #808080;
@@ -356,8 +324,8 @@
     background: #faf9f5;
   }
 
-  .action-stack {
-    margin: 8px;
+  .action-buttons-stack {
+    margin: 0 8px 8px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -382,18 +350,24 @@
 
   .spotify-cta:hover { background: #1084d0; }
 
-  .ig-btn {
+  .ig-cta {
     width: 100%;
     padding: 9px 8px;
-    background: #c0c0c0;
-    color: #000;
+    background: #008000;
+    color: #fff;
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: bold;
+    cursor: pointer;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #000;
+    border-bottom: 2px solid #000;
+    touch-action: manipulation;
   }
 
   .bottom-status {
-    margin: 6px 8px 4px;
+    margin: 4px 8px 4px;
     display: flex;
     gap: 4px;
     font-family: Arial, sans-serif;
@@ -439,9 +413,10 @@
 </head>
 <body>
 
-  <div class="top-slogan">Tu Oráculo 2027,<br>registrado.</div>
+  <div class="top-slogan">Tu oráculo 2027,<br>registrado.</div>
 
-  <div class="win95" id="pantalla1">
+  <!-- PANTALLA 1: CUESTIONARIO -->
+  <div class="win95" id="pantallaInicio">
     <div class="titlebar">
       <span>💿 CA7RIEL Y PACO AMOROSO HQ</span>
       <div class="title-btns"><div class="tbtn">_</div><div class="tbtn">□</div><div class="tbtn">X</div></div>
@@ -453,9 +428,15 @@
         CA7RIEL Y PACO AMOROSO HQ · Oráculo 2027
       </div>
       <p style="font-family:Arial,sans-serif;font-size:12px;color:#333;">
-        Completa tus datos para revelar tu canción del destino, tu signo, tu número de la suerte y tu lectura para 2027:
+        Llena tus datos para descubrir tu canción, tu signo, tu número de la suerte y tu lectura para 2027:
       </p>
 
-      <label for="inputNombre">Nombre o Nick:</label>
-      <input type="text" id="inputNombre" class="input95" placeholder="Ej. BabyGangsta_MX">
+      <label for="campoNombre">Nombre o Nick:</label>
+      <input type="text" id="campoNombre" class="input95" placeholder="Ej. BabyGangsta_MX">
+
+      <label for="campoCumple">Fecha de cumpleaños:</label>
+      <input type="date" id="campoCumple" class="input95">
+
+      <label for="campoCiudad">Ciudad:</label>
+      <input type="text" id="campoCiudad" class="input95" placeholder="Ej. Ciudad de México">
 
