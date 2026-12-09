@@ -4,439 +4,285 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CA7RIEL Y PACO AMOROSO HQ - Oráculo 2027</title>
-<script src="https://cloudflare.com"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
-    background-color: #008080;
-    font-family: "Courier New", Courier, monospace;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 14px 52px;
-    color: #000;
+    background: #008080; font-family: "Courier New", Courier, monospace;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 18px 14px 48px; color: #000;
   }
-
-  .top-slogan {
-    color: #fff;
-    font-size: 19px;
-    font-weight: bold;
-    text-align: center;
-    text-shadow: 2px 2px 0 #000;
-    margin-bottom: 12px;
-  }
-
-  .win95 {
-    width: 100%;
-    max-width: 400px;
-    background: #c0c0c0;
-    border-top: 2px solid #fff;
-    border-left: 2px solid #fff;
-    border-right: 2px solid #000;
-    border-bottom: 2px solid #000;
-    box-shadow: inset -1px -1px 0 #808080, 4px 4px 0 rgba(0,0,0,0.45);
-    padding: 3px;
-  }
-
-  .titlebar {
-    background: linear-gradient(90deg, #000080, #1084d0);
-    color: #fff;
-    padding: 4px 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: bold;
-  }
-
-  .title-btns { display: flex; gap: 2px; flex-shrink: 0; }
-
-  .tbtn {
-    background: #c0c0c0;
-    color: #000;
-    width: 16px;
-    height: 14px;
-    font: bold 10px/12px Arial, sans-serif;
-    text-align: center;
-    border-top: 1px solid #fff;
-    border-left: 1px solid #fff;
-    border-right: 1px solid #000;
-    border-bottom: 1px solid #000;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .menubar {
-    display: flex;
-    gap: 12px;
-    padding: 4px 8px;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    border-bottom: 1px solid #808080;
-  }
-
-  .menubar span::first-letter { text-decoration: underline; }
-
-  .btn95 {
-    background: #c0c0c0;
-    color: #000;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 8px 12px;
-    cursor: pointer;
-    border-top: 2px solid #fff;
-    border-left: 2px solid #fff;
-    border-right: 2px solid #000;
-    border-bottom: 2px solid #000;
-    box-shadow: inset -1px -1px 0 #808080;
-    touch-action: manipulation;
-  }
-
-  .btn95:active {
-    border-top: 2px solid #000;
-    border-left: 2px solid #000;
-    border-right: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-  }
-
-  .inner-box {
-    margin: 8px;
-    padding: 12px;
-    border: 1px solid #808080;
-    box-shadow: inset 1px 1px 0 #fff;
-  }
-
-  .inner-box label {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    margin: 10px 0 4px;
-  }
-
-  .input95 {
-    width: 100%;
-    padding: 6px 8px;
-    font-family: "Courier New", monospace;
-    font-size: 16px;
-    font-weight: bold;
-    background: #fff;
-    color: #000;
-    border-top: 2px solid #000;
-    border-left: 2px solid #000;
-    border-right: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-    outline: none;
-  }
-
-  /* PANTALLA 2: RESULTADO Y REPRODUCTOR */
-  #captureArea {
-    background: #c0c0c0;
-    padding-bottom: 4px;
-  }
-
-  .group-box {
-    margin: 8px;
-    padding: 8px;
-    border: 1px solid #808080;
-    box-shadow: inset 1px 1px 0 #fff;
-  }
-
-  .group-title {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    color: #333;
-    margin-bottom: 6px;
-  }
-
-  .player-top { display: flex; gap: 14px; align-items: center; }
-
-  .cover-wrap { position: relative; width: 114px; height: 94px; flex-shrink: 0; }
-
-  .album-img {
-    width: 94px;
-    height: 94px;
-    object-fit: cover;
-    border: 2px solid #000;
-    position: relative;
-    z-index: 2;
-    background: #222;
-  }
-
-  .cd-ring {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    position: absolute;
-    right: 0;
-    top: 5px;
-    z-index: 1;
-    background: conic-gradient(#ccc, #fff, #8cf, #f9e, #cfa, #fff, #bbb);
-    border: 2px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .cd-ring::after {
-    content: "";
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #c0c0c0;
-    border: 2px solid #555;
-  }
-
-  .song-info { flex: 1; min-width: 0; }
-
-  .song-name {
-    font-size: 17px;
-    font-weight: bold;
-    line-height: 1.2;
-    margin-bottom: 4px;
-    color: #000;
-  }
-
-  .artist-label {
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    color: #111;
-  }
-
-  .album-label {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    color: #444;
-    margin-bottom: 6px;
-  }
-
-  .status-dot-line {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .green-box {
-    width: 9px;
-    height: 9px;
-    background: #00a800;
-    border: 1px solid #004400;
-    display: inline-block;
-  }
-
-  /* Chips de Signo Zodiacal y Número de la Suerte */
-  .zodiac-lucky-row {
-    display: flex;
-    gap: 6px;
-    margin: 8px 0 6px;
-  }
-
-  .zl-box {
-    flex: 1;
-    background: #fff;
-    border-top: 2px solid #808080;
-    border-left: 2px solid #808080;
-    border-right: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-    padding: 5px 6px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-  }
-
-  .zl-label {
-    font-size: 10px;
-    color: #555;
-    text-transform: uppercase;
-  }
-
-  .zl-val {
-    font-size: 13px;
-    font-weight: bold;
-    color: #000080;
-    margin-top: 2px;
-  }
-
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    margin: 8px 0;
-  }
-
-  .progress-line {
-    flex: 1;
-    height: 4px;
-    background: #808080;
-    border-bottom: 1px solid #fff;
-    position: relative;
-  }
-
-  .progress-knob {
-    width: 10px;
-    height: 16px;
-    background: #c0c0c0;
-    border-top: 2px solid #fff;
-    border-left: 2px solid #fff;
-    border-right: 2px solid #000;
-    border-bottom: 2px solid #000;
-    position: absolute;
-    top: -6px;
-    left: 36%;
-  }
-
-  .controls { display: flex; gap: 4px; }
-  .controls button { flex: 1; padding: 6px; }
-  .controls button.big-btn { flex: 2.5; }
-
-  .oracle-panel {
-    background: #fff;
-    border-top: 2px solid #808080;
-    border-left: 2px solid #808080;
-    border-right: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-  }
-
-  .oracle-header {
-    background: #c0c0c0;
-    border-bottom: 1px solid #808080;
-    padding: 4px 6px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .oracle-body {
-    padding: 10px;
-    font-size: 14px;
-    line-height: 1.4;
-    background: #faf9f5;
-  }
-
-  .action-buttons-stack {
-    margin: 0 8px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .spotify-cta {
-    display: block;
-    padding: 9px 8px;
-    background: #000080;
-    color: #fff;
-    text-align: center;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: bold;
-    border-top: 2px solid #fff;
-    border-left: 2px solid #fff;
-    border-right: 2px solid #000;
-    border-bottom: 2px solid #000;
-    touch-action: manipulation;
-  }
-
-  .spotify-cta:hover { background: #1084d0; }
-
-  .ig-cta {
-    width: 100%;
-    padding: 9px 8px;
-    background: #008000;
-    color: #fff;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-    border-top: 2px solid #fff;
-    border-left: 2px solid #fff;
-    border-right: 2px solid #000;
-    border-bottom: 2px solid #000;
-    touch-action: manipulation;
-  }
-
-  .bottom-status {
-    margin: 4px 8px 4px;
-    display: flex;
-    gap: 4px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-  }
-
-  .s-cell {
-    border-top: 1px solid #808080;
-    border-left: 1px solid #808080;
-    border-right: 1px solid #fff;
-    border-bottom: 1px solid #fff;
-    padding: 3px 6px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .taskbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 30px;
-    background: #c0c0c0;
-    border-top: 2px solid #fff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 2px 6px;
-    z-index: 50;
-  }
-
-  .task-app-name {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 185px;
-  }
+  .top-slogan { color:#fff; font-size:20px; font-weight:bold; text-align:center;
+    text-shadow:2px 2px 0 #000; margin-bottom:14px; }
+  .win95 { width:100%; max-width:430px; background:#c0c0c0; padding:3px;
+    border-top:2px solid #fff; border-left:2px solid #fff;
+    border-right:2px solid #000; border-bottom:2px solid #000;
+    box-shadow:inset -1px -1px 0 #808080, 4px 4px 0 rgba(0,0,0,.45); }
+  .titlebar { background:linear-gradient(90deg,#000080,#1084d0); color:#fff;
+    padding:5px 6px; display:flex; justify-content:space-between; align-items:center;
+    font: bold 11px Arial,sans-serif; }
+  .title-btns { display:flex; gap:2px; }
+  .tbtn { background:#c0c0c0; color:#000; width:17px; height:15px; text-align:center;
+    font:bold 10px/13px Arial,sans-serif; border-top:1px solid #fff;
+    border-left:1px solid #fff; border-right:1px solid #000; border-bottom:1px solid #000; }
+  .menubar { display:flex; gap:13px; padding:5px 8px; font:12px Arial,sans-serif;
+    border-bottom:1px solid #808080; }
+  .menubar span::first-letter { text-decoration:underline; }
+  .btn95 { background:#c0c0c0; color:#000; font:bold 12px Arial,sans-serif;
+    padding:8px 12px; cursor:pointer; border-top:2px solid #fff; border-left:2px solid #fff;
+    border-right:2px solid #000; border-bottom:2px solid #000;
+    box-shadow:inset -1px -1px 0 #808080; touch-action:manipulation; }
+  .btn95:active { border-top:2px solid #000; border-left:2px solid #000;
+    border-right:2px solid #fff; border-bottom:2px solid #fff; }
+  .btn95:focus-visible, input:focus-visible { outline:2px dotted #000080; outline-offset:2px; }
+  .inner-box,.group-box { margin:8px; padding:12px; border:1px solid #808080;
+    box-shadow:inset 1px 1px 0 #fff; }
+  .inner-box label { display:block; font:bold 12px Arial,sans-serif; margin:12px 0 4px; }
+  .input95 { width:100%; padding:7px 8px; font:bold 15px "Courier New",monospace;
+    background:#fff; color:#000; border-top:2px solid #000; border-left:2px solid #000;
+    border-right:2px solid #fff; border-bottom:2px solid #fff; }
+  .hint { font:11px Arial,sans-serif; color:#444; margin-top:4px; }
+  .group-box { padding:9px; }
+  .group-title { font:11px Arial,sans-serif; color:#333; margin-bottom:8px; }
+  .player-top { display:flex; gap:14px; align-items:center; }
+  .cover-wrap { position:relative; width:112px; height:94px; flex-shrink:0; }
+  .album-img { width:94px; height:94px; object-fit:cover; border:2px solid #000;
+    position:relative; z-index:2; background:#222; display:flex; align-items:center; justify-content:center;
+    color:#fff; text-align:center; font:bold 12px Arial,sans-serif; padding:5px; }
+  .cd-ring { width:82px; height:82px; border-radius:50%; position:absolute; right:0; top:6px;
+    z-index:1; background:conic-gradient(#ccc,#fff,#8cf,#f9e,#cfa,#fff,#bbb);
+    border:2px solid #333; display:flex; align-items:center; justify-content:center; }
+  .cd-ring::after { content:""; width:23px; height:23px; border-radius:50%;
+    background:#c0c0c0; border:2px solid #555; }
+  .song-info { flex:1; min-width:0; }
+  .song-name { font-size:17px; font-weight:bold; line-height:1.2; margin-bottom:4px; overflow-wrap:anywhere; }
+  .artist-label { font: bold 12px Arial,sans-serif; }
+  .album-label { font:11px Arial,sans-serif; color:#444; margin:4px 0 7px; }
+  .status-dot-line { font:11px Arial,sans-serif; display:flex; align-items:center; gap:5px; }
+  .green-box { width:9px; height:9px; background:#00a800; border:1px solid #004400; display:inline-block; }
+  .oracle-panel { background:#fff; border-top:2px solid #808080; border-left:2px solid #808080;
+    border-right:2px solid #fff; border-bottom:2px solid #fff; margin:8px; }
+  .oracle-header { background:#c0c0c0; border-bottom:1px solid #808080; padding:5px 7px;
+    font:bold 11px Arial,sans-serif; display:flex; justify-content:space-between; }
+  .oracle-body { padding:12px; font-size:13px; line-height:1.5; background:#faf9f5; }
+  .oracle-body p + p { margin-top:8px; }
+  .oracle-body strong { color:#000080; }
+  .cta { display:block; margin-top:10px; padding:9px 8px; background:#000080; color:#fff;
+    text-align:center; text-decoration:none; font:bold 11px Arial,sans-serif;
+    border-top:2px solid #fff; border-left:2px solid #fff; border-right:2px solid #000;
+    border-bottom:2px solid #000; }
+  .cta:hover { background:#1084d0; }
+  .actions { display:flex; gap:7px; flex-wrap:wrap; margin:10px 8px 8px; }
+  .actions .btn95 { flex:1; min-width:120px; }
+  .bottom-status { margin:6px 8px 4px; display:flex; gap:4px; font:11px Arial,sans-serif; }
+  .s-cell { border-top:1px solid #808080; border-left:1px solid #808080;
+    border-right:1px solid #fff; border-bottom:1px solid #fff; padding:4px 6px;
+    display:flex; align-items:center; gap:5px; flex:1; min-width:0; }
+  .taskbar { position:fixed; bottom:0; left:0; right:0; height:30px; background:#c0c0c0;
+    border-top:2px solid #fff; display:flex; justify-content:space-between; align-items:center;
+    padding:2px 7px; z-index:50; font:11px Arial,sans-serif; }
+  .task-app-name { font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%; }
+  .clock { border:1px inset #fff; padding:3px 7px; }
+  .error { color:#900; font:12px Arial,sans-serif; margin-top:8px; min-height:15px; }
+  .small-note { font:10px Arial,sans-serif; color:#555; margin:8px; line-height:1.4; }
+  [hidden] { display:none !important; }
+  @media(max-width:380px) { .top-slogan{font-size:18px}.inner-box{padding:10px}.song-name{font-size:15px} }
 </style>
 </head>
 <body>
+  <div class="top-slogan">Your 2027 oracle,<br>logged.</div>
 
-  <div class="top-slogan">Tu oráculo 2027,<br>registrado.</div>
-
-  <!-- PANTALLA 1: CUESTIONARIO -->
-  <div class="win95" id="pantallaInicio">
-    <div class="titlebar">
-      <span>💿 CA7RIEL Y PACO AMOROSO HQ</span>
-      <div class="title-btns"><div class="tbtn">_</div><div class="tbtn">□</div><div class="tbtn">X</div></div>
-    </div>
-    <div class="menubar"><span>Archivo</span><span>Edición</span><span>Ver</span><span>Opciones</span><span>Ayuda</span></div>
-
-    <div class="inner-box">
-      <div style="font-family:Arial,sans-serif;font-weight:bold;color:#000080;font-size:13px;margin-bottom:4px;">
-        CA7RIEL Y PACO AMOROSO HQ · Oráculo 2027
+  <main class="win95" id="stepLogin">
+    <div class="titlebar"><span>💿 CA7RIEL Y PACO AMOROSO HQ</span><div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">X</span></div></div>
+    <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
+    <form class="inner-box" id="oracleForm">
+      <div style="font:bold 13px Arial,sans-serif;color:#000080;margin-bottom:5px;">CA7RIEL Y PACO AMOROSO HQ · Oráculo 2027</div>
+      <p style="font:12px Arial,sans-serif;color:#333;line-height:1.4;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
+      <label for="userNick">Screen Name (Nombre o Nick):</label>
+      <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" maxlength="32" autocomplete="nickname" required>
+      <label for="userBirth">Fecha de nacimiento:</label>
+      <input type="date" id="userBirth" class="input95" required>
+      <label for="userCity">Ciudad:</label>
+      <input type="text" id="userCity" class="input95" placeholder="Ej. Ciudad de México" maxlength="50" autocomplete="address-level2" required>
+      <div class="hint">Tus datos se usan únicamente en esta página; no se envían a ningún servidor.</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
+        <span style="font:11px Arial,sans-serif;color:#333;">● Ready to log 2027</span>
+        <button type="submit" class="btn95" id="signOnBtn">SIGN ON ►</button>
       </div>
-      <p style="font-family:Arial,sans-serif;font-size:12px;color:#333;">
-        Llena tus datos para descubrir tu canción, tu signo, tu número de la suerte y tu lectura para 2027:
-      </p>
+      <p class="error" id="formError" role="alert" aria-live="polite"></p>
+    </form>
+  </main>
 
-      <label for="campoNombre">Nombre o Nick:</label>
-      <input type="text" id="campoNombre" class="input95" placeholder="Ej. BabyGangsta_MX">
+  <main class="win95" id="stepPlayer" hidden>
+    <div class="titlebar"><span>💿 CA7RIEL Y PACO AMOROSO HQ</span><div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><button class="tbtn" id="closeBtn" type="button" aria-label="Cerrar">X</button></div></div>
+    <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
 
-      <label for="campoCumple">Fecha de cumpleaños:</label>
-      <input type="date" id="campoCumple" class="input95">
+    <section class="group-box">
+      <div class="group-title">Now playing · Tu rola 2027</div>
+      <div class="player-top">
+        <div class="cover-wrap"><div id="coverImg" class="album-img" role="img" aria-label="Portada decorativa">CA7RIEL<br>&amp; PACO</div><div class="cd-ring"></div></div>
+        <div class="song-info">
+          <div class="song-name" id="songTitle">DUMBAI</div>
+          <div class="artist-label">CA7RIEL &amp; Paco Amoroso</div>
+          <div class="album-label" id="albumName">BAÑO MARÍA</div>
+          <div class="status-dot-line"><span class="green-box"></span><span>Oracle generated · 2027</span></div>
+        </div>
+      </div>
+      <a class="cta" id="spotifyLink" href="https://open.spotify.com/search/CA7RIEL%20Paco%20Amoroso" target="_blank" rel="noopener noreferrer">▶ BUSCAR CANCIÓN EN SPOTIFY</a>
+    </section>
 
-      <label for="campoCiudad">Ciudad:</label>
-      <input type="text" id="campoCiudad" class="input95" placeholder="Ej. Ciudad de México">
+    <section class="oracle-panel">
+      <div class="oracle-header"><span>✦ YOUR 2027 ORACLE</span><span id="oracleUser">USER.LOG</span></div>
+      <div class="oracle-body">
+        <p>Hola, <strong id="resultNick">player</strong>. Tu señal para 2027 viene desde <strong id="resultCity">tu ciudad</strong>.</p>
+        <p><strong>Tu signo:</strong> <span id="resultSign"></span></p>
+        <p><strong>Tu número de la suerte:</strong> <span id="resultNumber"></span></p>
+        <p><strong>Tu predicción:</strong> <span id="resultPrediction"></span></p>
+        <p><strong>Tu misión del año:</strong> <span id="resultMission"></span></p>
+        <p class="hint">Lectura recreativa creada para este oráculo. El futuro no está escrito. ✦</p>
+      </div>
+    </section>
 
+    <div class="actions">
+      <button class="btn95" type="button" id="shareBtn">↗ SHARE RESULT</button>
+      <button class="btn95" type="button" id="restartBtn">↶ START OVER</button>
+    </div>
+    <p class="error" id="shareStatus" role="status" aria-live="polite" style="margin:0 10px 8px;"></p>
+    <div class="bottom-status"><div class="s-cell"><span class="green-box"></span> Logged in</div><div class="s-cell" id="ageStatus">2027.exe</div></div>
+  </main>
+
+  <div class="taskbar"><div class="task-app-name">▣ CA7RIEL Y PACO AMOROSO HQ · ORACULO 2027</div><div class="clock" id="clock">14:30</div></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const tracks = [
+    { title: "DUMBAI", album: "BAÑO MARÍA" },
+    { title: "BABY GANGSTA", album: "BAÑO MARÍA" },
+    { title: "MI DESEO", album: "BAÑO MARÍA" },
+    { title: "OLA MINA XD", album: "BAÑO MARÍA" },
+    { title: "BAD BITCH", album: "BAÑO MARÍA" },
+    { title: "EL ÚNICO", album: "PAPOTA" },
+    { title: "SUPERSÓNICO", album: "PAPOTA" },
+    { title: "#TETAS", album: "PAPOTA" },
+    { title: "RE FORRO", album: "PAPOTA" }
+  ];
+
+  const predictions = [
+    "Vas a encontrar una oportunidad inesperada cuando te animes a salir de tu zona conocida. Di que sí a algo que te dé curiosidad.",
+    "2027 te pide elegirte sin pedir disculpas. Lo que construyas con paciencia va a tener más fuerza que cualquier atajo.",
+    "Se viene una etapa de conexiones nuevas, ideas raras y planes espontáneos. Mantén cerca a la gente con quien puedes ser tú.",
+    "Este año toca cerrar pestañas mentales. No todo merece una respuesta; guarda tu energía para lo que sí te emociona.",
+    "Tu creatividad va a abrir una puerta. Hazle caso a esa idea que llevas tiempo posponiendo y empieza aunque sea en pequeño.",
+    "El cambio de escenario te va a hacer bien. Una conversación o un viaje puede darte la perspectiva que necesitabas."
+  ];
+  const missions = [
+    "Haz espacio para una aventura que no estaba en tus planes.",
+    "Termina algo que empezaste por ti, no por demostrarle nada a nadie.",
+    "Conoce un lugar nuevo y deja que te sorprenda.",
+    "Cuida tus límites con el mismo entusiasmo con el que persigues tus sueños.",
+    "Comparte una idea antes de sentir que está perfecta.",
+    "Atrévete a cambiar de opinión cuando algo ya no vaya contigo."
+  ];
+
+  function zodiac(month, day) {
+    const signs = [
+      ["Capricornio", [1, 19]], ["Acuario", [2, 18]], ["Piscis", [3, 20]],
+      ["Aries", [4, 19]], ["Tauro", [5, 20]], ["Géminis", [6, 20]],
+      ["Cáncer", [7, 22]], ["Leo", [8, 22]], ["Virgo", [9, 22]],
+      ["Libra", [10, 22]], ["Escorpio", [11, 21]], ["Sagitario", [12, 21]]
+    ];
+    const previous = (month === 1) ? "Capricornio" : signs[month - 2][0];
+    return day <= signs[month - 1][1][1] ? signs[month - 1][0] : (month === 12 ? "Capricornio" : signs[month][0]);
+  }
+
+  function hash(text) {
+    let value = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      value ^= text.charCodeAt(i);
+      value = Math.imul(value, 16777619);
+    }
+    return value >>> 0;
+  }
+
+  $("oracleForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nick = $("userNick").value.trim();
+    const birthValue = $("userBirth").value;
+    const city = $("userCity").value.trim();
+    const error = $("formError");
+    error.textContent = "";
+
+    if (!nick || !birthValue || !city) {
+      error.textContent = "Completa tu nick, fecha de nacimiento y ciudad.";
+      return;
+    }
+    const birth = new Date(birthValue + "T12:00:00");
+    const today = new Date();
+    if (Number.isNaN(birth.getTime()) || birth > today) {
+      error.textContent = "Revisa tu fecha de nacimiento.";
+      return;
+    }
+
+    const seed = hash((nick + "|" + birthValue + "|" + city).toLowerCase());
+    const track = tracks[seed % tracks.length];
+    const sign = zodiac(birth.getMonth() + 1, birth.getDate());
+    const number = (seed % 99) + 1;
+    const prediction = predictions[(seed >>> 3) % predictions.length];
+    const mission = missions[(seed >>> 6) % missions.length];
+
+    $("resultNick").textContent = nick;
+    $("resultCity").textContent = city;
+    $("resultSign").textContent = sign;
+    $("resultNumber").textContent = number;
+    $("resultPrediction").textContent = prediction;
+    $("resultMission").textContent = mission;
+    $("oracleUser").textContent = nick.toUpperCase().slice(0, 18) + ".LOG";
+    $("songTitle").textContent = track.title;
+    $("albumName").textContent = track.album;
+    $("coverImg").innerHTML = "CA7RIEL<br>&amp; PACO<br><small>" + track.album + "</small>";
+    $("spotifyLink").href = "https://open.spotify.com/search/" + encodeURIComponent("CA7RIEL Paco Amoroso " + track.title);
+    const age = today.getFullYear() - birth.getFullYear() -
+      ((today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) ? 1 : 0);
+    $("ageStatus").textContent = age + " YEARS · " + sign.toUpperCase();
+
+    $("stepLogin").hidden = true;
+    $("stepPlayer").hidden = false;
+    $("shareStatus").textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function restart() {
+    $("stepPlayer").hidden = true;
+    $("stepLogin").hidden = false;
+    $("shareStatus").textContent = "";
+    $("userNick").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("restartBtn").addEventListener("click", restart);
+  $("closeBtn").addEventListener("click", restart);
+
+  $("shareBtn").addEventListener("click", async () => {
+    const text = `Mi Oráculo 2027 de CA7RIEL & Paco Amoroso HQ: ${$("songTitle").textContent}, signo ${$("resultSign").textContent}, número de la suerte ${$("resultNumber").textContent}.`;
+    const status = $("shareStatus");
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Mi Oráculo 2027", text });
+        status.textContent = "¡Resultado compartido!";
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "¡Copiado! Ya puedes pegar tu resultado.";
+      } else {
+        status.textContent = "Tu resultado: " + text;
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") status.textContent = "No se pudo compartir. Puedes copiar tu resultado manualmente.";
+    }
+  });
+
+  $("clock").textContent = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+})();
+</script>
+</body>
+</html>
