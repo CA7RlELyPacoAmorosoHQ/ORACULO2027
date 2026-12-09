@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CA7RIEL Y PACO AMOROSO HQ - Oráculo 2027</title>
+<script src="https://cloudflare.com"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -58,7 +59,7 @@
   .artist-label { font: bold 12px Arial,sans-serif; }
   .album-label { font:11px Arial,sans-serif; color:#444; margin:4px 0 7px; }
   .status-dot-line { font:11px Arial,sans-serif; display:flex; align-items:center; gap:5px; }
-  .green-box { width:9px; height:9px; background:#00a800; border:1px solid #004400; display:inline-block; }
+  .green-box { width:9px; height:9px; background:#00a800; border:1px solid #004400; display:inline-block; flex-shrink:0; }
   .oracle-panel { background:#fff; border-top:2px solid #808080; border-left:2px solid #808080;
     border-right:2px solid #fff; border-bottom:2px solid #fff; margin:8px; }
   .oracle-header { background:#c0c0c0; border-bottom:1px solid #808080; padding:5px 7px;
@@ -85,6 +86,12 @@
   .error { color:#900; font:12px Arial,sans-serif; margin-top:8px; min-height:15px; }
   .small-note { font:10px Arial,sans-serif; color:#555; margin:8px; line-height:1.4; }
   [hidden] { display:none !important; }
+  /* Oculta los botones de acción al generar la imagen para Instagram */
+  .capturing #spotifyLink,
+  .capturing .actions,
+  .capturing #shareStatus {
+    display: none !important;
+  }
   @media(max-width:380px) { .top-slogan{font-size:18px}.inner-box{padding:10px}.song-name{font-size:15px} }
 </style>
 </head>
@@ -124,163 +131,22 @@
           <div class="song-name" id="songTitle">DUMBAI</div>
           <div class="artist-label">CA7RIEL &amp; Paco Amoroso</div>
           <div class="album-label" id="albumName">BAÑO MARÍA</div>
-          <div class="status-dot-line"><span class="green-box"></span><span>Oracle generated · 2027</span></div>
+          <div class="status-dot-line"><span class="green-box"></span><span id="userMeta">player · Signo · Ciudad</span></div>
         </div>
       </div>
-      <a class="cta" id="spotifyLink" href="https://open.spotify.com/search/CA7RIEL%20Paco%20Amoroso" target="_blank" rel="noopener noreferrer">▶ BUSCAR CANCIÓN EN SPOTIFY</a>
+      <a class="cta" id="spotifyLink" href="https://spotify.com" target="_blank" rel="noopener noreferrer">▶ BUSCAR CANCIÓN EN SPOTIFY</a>
     </section>
 
     <section class="oracle-panel">
       <div class="oracle-header"><span>✦ YOUR 2027 ORACLE</span><span id="oracleUser">USER.LOG</span></div>
       <div class="oracle-body">
-        <p>Hola, <strong id="resultNick">player</strong>. Tu señal para 2027 viene desde <strong id="resultCity">tu ciudad</strong>.</p>
-        <p><strong>Tu signo:</strong> <span id="resultSign"></span></p>
+        <p>Hola, <strong id="resultNick">player</strong>, <em>esta es tu señal para el 2027</em></p>
         <p><strong>Tu número de la suerte:</strong> <span id="resultNumber"></span></p>
         <p><strong>Tu predicción:</strong> <span id="resultPrediction"></span></p>
         <p><strong>Tu misión del año:</strong> <span id="resultMission"></span></p>
-        <p class="hint">Lectura recreativa creada para este oráculo. El futuro no está escrito. ✦</p>
+        <p class="hint">✦ El futuro no está escrito. ✦</p>
       </div>
     </section>
-
-    <div class="actions">
-      <button class="btn95" type="button" id="shareBtn">↗ SHARE RESULT</button>
-      <button class="btn95" type="button" id="restartBtn">↶ START OVER</button>
-    </div>
-    <p class="error" id="shareStatus" role="status" aria-live="polite" style="margin:0 10px 8px;"></p>
-    <div class="bottom-status"><div class="s-cell"><span class="green-box"></span> Logged in</div><div class="s-cell" id="ageStatus">2027.exe</div></div>
-  </main>
-
-  <div class="taskbar"><div class="task-app-name">▣ CA7RIEL Y PACO AMOROSO HQ · ORACULO 2027</div><div class="clock" id="clock">14:30</div></div>
-
-<script>
-(() => {
-  "use strict";
-
-  const $ = (id) => document.getElementById(id);
-  const tracks = [
-    { title: "DUMBAI", album: "BAÑO MARÍA" },
-    { title: "BABY GANGSTA", album: "BAÑO MARÍA" },
-    { title: "MI DESEO", album: "BAÑO MARÍA" },
-    { title: "OLA MINA XD", album: "BAÑO MARÍA" },
-    { title: "BAD BITCH", album: "BAÑO MARÍA" },
-    { title: "EL ÚNICO", album: "PAPOTA" },
-    { title: "SUPERSÓNICO", album: "PAPOTA" },
-    { title: "#TETAS", album: "PAPOTA" },
-    { title: "RE FORRO", album: "PAPOTA" }
-  ];
-
-  const predictions = [
-    "Vas a encontrar una oportunidad inesperada cuando te animes a salir de tu zona conocida. Di que sí a algo que te dé curiosidad.",
-    "2027 te pide elegirte sin pedir disculpas. Lo que construyas con paciencia va a tener más fuerza que cualquier atajo.",
-    "Se viene una etapa de conexiones nuevas, ideas raras y planes espontáneos. Mantén cerca a la gente con quien puedes ser tú.",
-    "Este año toca cerrar pestañas mentales. No todo merece una respuesta; guarda tu energía para lo que sí te emociona.",
-    "Tu creatividad va a abrir una puerta. Hazle caso a esa idea que llevas tiempo posponiendo y empieza aunque sea en pequeño.",
-    "El cambio de escenario te va a hacer bien. Una conversación o un viaje puede darte la perspectiva que necesitabas."
-  ];
-  const missions = [
-    "Haz espacio para una aventura que no estaba en tus planes.",
-    "Termina algo que empezaste por ti, no por demostrarle nada a nadie.",
-    "Conoce un lugar nuevo y deja que te sorprenda.",
-    "Cuida tus límites con el mismo entusiasmo con el que persigues tus sueños.",
-    "Comparte una idea antes de sentir que está perfecta.",
-    "Atrévete a cambiar de opinión cuando algo ya no vaya contigo."
-  ];
-
-  function zodiac(month, day) {
-    const signs = [
-      ["Capricornio", [1, 19]], ["Acuario", [2, 18]], ["Piscis", [3, 20]],
-      ["Aries", [4, 19]], ["Tauro", [5, 20]], ["Géminis", [6, 20]],
-      ["Cáncer", [7, 22]], ["Leo", [8, 22]], ["Virgo", [9, 22]],
-      ["Libra", [10, 22]], ["Escorpio", [11, 21]], ["Sagitario", [12, 21]]
-    ];
-    const previous = (month === 1) ? "Capricornio" : signs[month - 2][0];
-    return day <= signs[month - 1][1][1] ? signs[month - 1][0] : (month === 12 ? "Capricornio" : signs[month][0]);
-  }
-
-  function hash(text) {
-    let value = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      value ^= text.charCodeAt(i);
-      value = Math.imul(value, 16777619);
-    }
-    return value >>> 0;
-  }
-
-  $("oracleForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const nick = $("userNick").value.trim();
-    const birthValue = $("userBirth").value;
-    const city = $("userCity").value.trim();
-    const error = $("formError");
-    error.textContent = "";
-
-    if (!nick || !birthValue || !city) {
-      error.textContent = "Completa tu nick, fecha de nacimiento y ciudad.";
-      return;
-    }
-    const birth = new Date(birthValue + "T12:00:00");
-    const today = new Date();
-    if (Number.isNaN(birth.getTime()) || birth > today) {
-      error.textContent = "Revisa tu fecha de nacimiento.";
-      return;
-    }
-
-    const seed = hash((nick + "|" + birthValue + "|" + city).toLowerCase());
-    const track = tracks[seed % tracks.length];
-    const sign = zodiac(birth.getMonth() + 1, birth.getDate());
-    const number = (seed % 99) + 1;
-    const prediction = predictions[(seed >>> 3) % predictions.length];
-    const mission = missions[(seed >>> 6) % missions.length];
-
-    $("resultNick").textContent = nick;
-    $("resultCity").textContent = city;
-    $("resultSign").textContent = sign;
-    $("resultNumber").textContent = number;
-    $("resultPrediction").textContent = prediction;
-    $("resultMission").textContent = mission;
-    $("oracleUser").textContent = nick.toUpperCase().slice(0, 18) + ".LOG";
-    $("songTitle").textContent = track.title;
-    $("albumName").textContent = track.album;
-    $("coverImg").innerHTML = "CA7RIEL<br>&amp; PACO<br><small>" + track.album + "</small>";
-    $("spotifyLink").href = "https://open.spotify.com/search/" + encodeURIComponent("CA7RIEL Paco Amoroso " + track.title);
-    const age = today.getFullYear() - birth.getFullYear() -
-      ((today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) ? 1 : 0);
-    $("ageStatus").textContent = age + " YEARS · " + sign.toUpperCase();
-
-    $("stepLogin").hidden = true;
-    $("stepPlayer").hidden = false;
-    $("shareStatus").textContent = "";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  function restart() {
-    $("stepPlayer").hidden = true;
-    $("stepLogin").hidden = false;
-    $("shareStatus").textContent = "";
-    $("userNick").focus();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  $("restartBtn").addEventListener("click", restart);
-  $("closeBtn").addEventListener("click", restart);
-
-  $("shareBtn").addEventListener("click", async () => {
-    const text = `Mi Oráculo 2027 de CA7RIEL & Paco Amoroso HQ: ${$("songTitle").textContent}, signo ${$("resultSign").textContent}, número de la suerte ${$("resultNumber").textContent}.`;
-    const status = $("shareStatus");
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: "Mi Oráculo 2027", text });
-        status.textContent = "¡Resultado compartido!";
-      } else if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        status.textContent = "¡Copiado! Ya puedes pegar tu resultado.";
-      } else {
-        status.textContent = "Tu resultado: " + text;
-      }
-    } catch (err) {
-      if (err.name !== "AbortError") status.textContent = "No se pudo compartir. Puedes copiar tu resultado manualmente.";
-    }
-  });
-
   $("clock").textContent = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit" }).format(new Date());
 })();
 </script>
