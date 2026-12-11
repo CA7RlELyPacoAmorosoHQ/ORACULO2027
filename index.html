@@ -3,100 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CA7RIEL Y PACO AMOROSO HQ - Oráculo 2027</title>
+<meta name="theme-color" content="#008080">
+<title>CA7RIEL Y PACO AMOROSO HQ · Oráculo 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --teal:#008080; --silver:#c0c0c0; --navy:#000080; --blue:#1084d0; }
   body {
-    background: #008080; font-family: "Courier New", Courier, monospace;
-    min-height: 100vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; padding: 18px 14px 48px; color: #000;
+    background:var(--teal); color:#000; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; padding:24px 14px 48px;
+    font-family:"VT323","Courier New",monospace; font-size:20px;
   }
-  .top-slogan { color:#fff; font-size:20px; font-weight:bold; text-align:center;
-    text-shadow:2px 2px 0 #000; margin-bottom:14px; }
-  .win95 { width:100%; max-width:430px; background:#c0c0c0; padding:3px;
+  .top-slogan {
+    color:#fff; font:10px/2 "Press Start 2P",monospace; text-align:center;
+    text-shadow:2px 2px 0 #000; margin:0 0 18px; letter-spacing:.1px;
+  }
+  .win95 {
+    width:100%; max-width:490px; background:var(--silver); padding:3px;
     border-top:2px solid #fff; border-left:2px solid #fff;
     border-right:2px solid #000; border-bottom:2px solid #000;
-    box-shadow:inset -1px -1px 0 #808080, 4px 4px 0 rgba(0,0,0,.45); }
-  .titlebar { background:linear-gradient(90deg,#000080,#1084d0); color:#fff;
-    padding:5px 6px; display:flex; justify-content:space-between; align-items:center;
-    font: bold 11px Arial,sans-serif; }
-  .title-btns { display:flex; gap:2px; }
-  .tbtn { background:#c0c0c0; color:#000; width:17px; height:15px; text-align:center;
-    font:bold 10px/13px Arial,sans-serif; border-top:1px solid #fff;
-    border-left:1px solid #fff; border-right:1px solid #000; border-bottom:1px solid #000; }
-  .menubar { display:flex; gap:13px; padding:5px 8px; font:12px Arial,sans-serif;
-    border-bottom:1px solid #808080; }
+    box-shadow:inset -1px -1px 0 #808080,5px 5px 0 rgba(0,0,0,.42);
+  }
+  .titlebar {
+    background:linear-gradient(90deg,#000080,#1084d0); color:#fff; padding:7px 8px;
+    display:flex; justify-content:space-between; align-items:center;
+    font:8px "Press Start 2P",monospace; min-height:29px; gap:8px;
+  }
+  .titlebar > span:first-child { line-height:1.7; }
+  .title-btns { display:flex; gap:3px; flex-shrink:0; }
+  .tbtn {
+    background:var(--silver); color:#000; width:19px; height:17px; text-align:center;
+    font:bold 11px/14px Arial,sans-serif; border-top:1px solid #fff;
+    border-left:1px solid #fff; border-right:1px solid #000; border-bottom:1px solid #000;
+  }
+  .menubar { display:flex; gap:14px; padding:5px 8px; font:16px "VT323",monospace; border-bottom:1px solid #808080; }
   .menubar span::first-letter { text-decoration:underline; }
-  .btn95 { background:#c0c0c0; color:#000; font:bold 12px Arial,sans-serif;
-    padding:8px 12px; cursor:pointer; border-top:2px solid #fff; border-left:2px solid #fff;
+  .btn95 {
+    background:var(--silver); color:#000; font:7px/1.7 "Press Start 2P",monospace;
+    padding:10px 11px; cursor:pointer; border-top:2px solid #fff; border-left:2px solid #fff;
     border-right:2px solid #000; border-bottom:2px solid #000;
-    box-shadow:inset -1px -1px 0 #808080; touch-action:manipulation; }
-  .btn95:active { border-top:2px solid #000; border-left:2px solid #000;
-    border-right:2px solid #fff; border-bottom:2px solid #fff; }
-  .btn95:focus-visible, input:focus-visible { outline:2px dotted #000080; outline-offset:2px; }
-  .inner-box,.group-box { margin:8px; padding:12px; border:1px solid #808080;
-    box-shadow:inset 1px 1px 0 #fff; }
-  .inner-box label { display:block; font:bold 12px Arial,sans-serif; margin:12px 0 4px; }
-  .input95 { width:100%; padding:7px 8px; font:bold 15px "Courier New",monospace;
-    background:#fff; color:#000; border-top:2px solid #000; border-left:2px solid #000;
-    border-right:2px solid #fff; border-bottom:2px solid #fff; }
-  .hint { font:11px Arial,sans-serif; color:#444; margin-top:4px; }
-  .group-box { padding:9px; }
-  .group-title { font:11px Arial,sans-serif; color:#333; margin-bottom:8px; }
+    box-shadow:inset -1px -1px 0 #808080; touch-action:manipulation;
+  }
+  .btn95:active { border-top:2px solid #000; border-left:2px solid #000; border-right:2px solid #fff; border-bottom:2px solid #fff; }
+  .btn95:focus-visible,input:focus-visible { outline:2px dotted #000080; outline-offset:2px; }
+  .inner-box,.group-box { margin:9px; padding:13px; border:1px solid #808080; box-shadow:inset 1px 1px 0 #fff; }
+  .inner-box label { display:block; font:18px "VT323",monospace; margin:13px 0 4px; }
+  .input95 {
+    width:100%; padding:7px 8px; font:20px "VT323",monospace; background:#fff; color:#000;
+    border-top:2px solid #000; border-left:2px solid #000; border-right:2px solid #fff; border-bottom:2px solid #fff;
+  }
+  .hint { font:16px/1.15 "VT323",monospace; color:#444; margin-top:5px; }
+  .group-box { padding:10px; }
+  .group-title { font:7px/1.8 "Press Start 2P",monospace; color:#333; margin:0 0 10px; }
   .player-top { display:flex; gap:14px; align-items:center; }
-  .cover-wrap { position:relative; width:112px; height:94px; flex-shrink:0; }
-  .album-img { width:94px; height:94px; object-fit:cover; border:2px solid #000;
-    position:relative; z-index:2; background:#222; display:flex; align-items:center; justify-content:center;
-    color:#fff; text-align:center; font:bold 12px Arial,sans-serif; padding:5px; }
-  .cd-ring { width:82px; height:82px; border-radius:50%; position:absolute; right:0; top:6px;
-    z-index:1; background:conic-gradient(#ccc,#fff,#8cf,#f9e,#cfa,#fff,#bbb);
-    border:2px solid #333; display:flex; align-items:center; justify-content:center; }
-  .cd-ring::after { content:""; width:23px; height:23px; border-radius:50%;
-    background:#c0c0c0; border:2px solid #555; }
+  .cover-wrap { position:relative; width:112px; height:98px; flex-shrink:0; }
+  .album-img {
+    width:94px; height:94px; object-fit:cover; border:2px solid #000; position:relative; z-index:2;
+    background:#222; display:flex; align-items:center; justify-content:center; color:#fff;
+    text-align:center; font:8px/1.6 "Press Start 2P",monospace; padding:5px;
+    image-rendering:pixelated; filter:saturate(.82) contrast(1.06);
+  }
+  .cd-ring {
+    width:82px; height:82px; border-radius:50%; position:absolute; right:0; top:7px; z-index:1;
+    background:conic-gradient(#ccc,#fff,#8cf,#f9e,#cfa,#fff,#bbb); border:2px solid #333;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cd-ring::after { content:""; width:23px; height:23px; border-radius:50%; background:var(--silver); border:2px solid #555; }
   .song-info { flex:1; min-width:0; }
-  .song-name { font-size:17px; font-weight:bold; line-height:1.2; margin-bottom:4px; overflow-wrap:anywhere; }
-  .artist-label { font: bold 12px Arial,sans-serif; }
-  .album-label { font:11px Arial,sans-serif; color:#444; margin:4px 0 7px; }
-  .status-dot-line { font:11px Arial,sans-serif; display:flex; align-items:center; gap:5px; }
-  .green-box { width:9px; height:9px; background:#00a800; border:1px solid #004400; display:inline-block; }
-  .oracle-panel { background:#fff; border-top:2px solid #808080; border-left:2px solid #808080;
-    border-right:2px solid #fff; border-bottom:2px solid #fff; margin:8px; }
-  .oracle-header { background:#c0c0c0; border-bottom:1px solid #808080; padding:5px 7px;
-    font:bold 11px Arial,sans-serif; display:flex; justify-content:space-between; }
-  .oracle-body { padding:12px; font-size:13px; line-height:1.5; background:#faf9f5; }
+  .song-name { font:24px/1.1 "VT323",monospace; margin-bottom:4px; overflow-wrap:anywhere; }
+  .artist-label { font:18px/1.1 "VT323",monospace; }
+  .album-label { font:16px/1.1 "VT323",monospace; color:#444; margin:4px 0 7px; }
+  .status-dot-line { font:16px/1.15 "VT323",monospace; display:flex; align-items:flex-start; gap:5px; color:#075c07; overflow-wrap:anywhere; }
+  .green-box { width:9px; height:9px; background:#00a800; border:1px solid #004400; display:inline-block; flex-shrink:0; margin-top:4px; }
+  .oracle-panel { background:#fff; border-top:2px solid #808080; border-left:2px solid #808080; border-right:2px solid #fff; border-bottom:2px solid #fff; margin:8px; }
+  .oracle-header {
+    background:var(--silver); border-bottom:1px solid #808080; padding:7px 8px;
+    font:7px "Press Start 2P",monospace; display:flex; justify-content:space-between; gap:8px;
+  }
+  .oracle-body { padding:13px; font:20px/1.25 "VT323",monospace; background:#faf9f5; }
   .oracle-body p + p { margin-top:8px; }
-  .oracle-body strong { color:#000080; }
-  .cta { display:block; margin-top:10px; padding:9px 8px; background:#000080; color:#fff;
-    text-align:center; text-decoration:none; font:bold 11px Arial,sans-serif;
-    border-top:2px solid #fff; border-left:2px solid #fff; border-right:2px solid #000;
-    border-bottom:2px solid #000; }
-  .cta:hover { background:#1084d0; }
-  .actions { display:flex; gap:7px; flex-wrap:wrap; margin:10px 8px 8px; }
+  .oracle-body strong { color:var(--navy); font-weight:normal; }
+  .oracle-intro { margin-bottom:10px; }
+  .oracle-body .hint { font-size:16px; margin-top:13px; color:#555; }
+  .cta-row { display:grid; grid-template-columns:1fr; gap:8px; margin-top:11px; }
+  .cta {
+    display:block; padding:10px 8px; background:var(--navy); color:#fff; text-align:center;
+    text-decoration:none; font:7px/1.7 "Press Start 2P",monospace;
+    border-top:2px solid #fff; border-left:2px solid #fff; border-right:2px solid #000; border-bottom:2px solid #000;
+  }
+  .cta:hover { background:var(--blue); }
+  .cta:focus-visible { outline:2px dotted #000; outline-offset:3px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 8px 8px; }
   .actions .btn95 { flex:1; min-width:120px; }
-  .bottom-status { margin:6px 8px 4px; display:flex; gap:4px; font:11px Arial,sans-serif; }
-  .s-cell { border-top:1px solid #808080; border-left:1px solid #808080;
-    border-right:1px solid #fff; border-bottom:1px solid #fff; padding:4px 6px;
-    display:flex; align-items:center; gap:5px; flex:1; min-width:0; }
-  .taskbar { position:fixed; bottom:0; left:0; right:0; height:30px; background:#c0c0c0;
-    border-top:2px solid #fff; display:flex; justify-content:space-between; align-items:center;
-    padding:2px 7px; z-index:50; font:11px Arial,sans-serif; }
+  .bottom-status { margin:6px 8px 4px; display:flex; gap:4px; font:16px "VT323",monospace; }
+  .s-cell {
+    border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #fff;
+    border-bottom:1px solid #fff; padding:4px 6px; display:flex; align-items:center; gap:5px; flex:1; min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .creator-signature { color:#fff; font:7px "Press Start 2P",monospace; margin:15px 0 4px; text-shadow:1px 1px #000; opacity:.9; }
+  .taskbar {
+    position:fixed; bottom:0; left:0; right:0; height:30px; background:var(--silver); border-top:2px solid #fff;
+    display:flex; justify-content:space-between; align-items:center; padding:2px 7px; z-index:50;
+    font:16px "VT323",monospace;
+  }
   .task-app-name { font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%; }
-  .clock { border:1px inset #fff; padding:3px 7px; }
-  .error { color:#900; font:12px Arial,sans-serif; margin-top:8px; min-height:15px; }
-  .small-note { font:10px Arial,sans-serif; color:#555; margin:8px; line-height:1.4; }
+  .clock { border:1px inset #fff; padding:2px 7px; }
+  .error { color:#900; font:16px "VT323",monospace; margin-top:8px; min-height:15px; }
   [hidden] { display:none !important; }
-  @media(max-width:380px) { .top-slogan{font-size:18px}.inner-box{padding:10px}.song-name{font-size:15px} }
+  @media(min-width:440px) { .cta-row { grid-template-columns:1fr 1fr; } }
+  @media(max-width:390px) {
+    .top-slogan { font-size:8px; }
+    .inner-box { padding:10px; }
+    .song-name { font-size:21px; }
+    .player-top { gap:9px; }
+    .cover-wrap { width:100px; }
+    .album-img { width:86px; height:86px; }
+    .titlebar { font-size:7px; }
+    .oracle-header { font-size:6px; }
+    .btn95,.cta { font-size:6px; }
+  }
 </style>
 </head>
 <body>
-  <div class="top-slogan">Your 2027 oracle,<br>logged.</div>
+  <div class="top-slogan">Tu oráculo para 2027,<br>registrado.</div>
 
   <main class="win95" id="stepLogin">
     <div class="titlebar"><span>💿 CA7RIEL Y PACO AMOROSO HQ</span><div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">X</span></div></div>
     <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
     <form class="inner-box" id="oracleForm">
-      <div style="font:bold 13px Arial,sans-serif;color:#000080;margin-bottom:5px;">CA7RIEL Y PACO AMOROSO HQ · Oráculo 2027</div>
-      <p style="font:12px Arial,sans-serif;color:#333;line-height:1.4;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
+      <div style="font:7px/1.8 'Press Start 2P',monospace;color:#000080;margin-bottom:8px;">CA7RIEL Y PACO AMOROSO HQ · ORÁCULO 2027</div>
+      <p style="font:18px/1.2 'VT323',monospace;color:#333;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
       <label for="userNick">Screen Name (Nombre o Nick):</label>
       <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" maxlength="32" autocomplete="nickname" required>
       <label for="userBirth">Fecha de nacimiento:</label>
@@ -105,7 +144,7 @@
       <input type="text" id="userCity" class="input95" placeholder="Ej. Ciudad de México" maxlength="50" autocomplete="address-level2" required>
       <div class="hint">Tus datos se usan únicamente en esta página; no se envían a ningún servidor.</div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
-        <span style="font:11px Arial,sans-serif;color:#333;">● Ready to log 2027</span>
+        <span style="font:16px 'VT323',monospace;color:#333;">● Ready to log 2027</span>
         <button type="submit" class="btn95" id="signOnBtn">SIGN ON ►</button>
       </div>
       <p class="error" id="formError" role="alert" aria-live="polite"></p>
@@ -117,28 +156,30 @@
     <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
 
     <section class="group-box">
-      <div class="group-title">Now playing · Tu rola 2027</div>
+      <div class="group-title">NOW PLAYING · TU ROLA 2027</div>
       <div class="player-top">
-        <div class="cover-wrap"><div id="coverImg" class="album-img" role="img" aria-label="Portada decorativa">CA7RIEL<br>&amp; PACO</div><div class="cd-ring"></div></div>
+        <div class="cover-wrap"><img id="coverImg" class="album-img" alt="Portada del álbum"><div class="cd-ring"></div></div>
         <div class="song-info">
           <div class="song-name" id="songTitle">DUMBAI</div>
-          <div class="artist-label">CA7RIEL &amp; Paco Amoroso</div>
-          <div class="album-label" id="albumName">BAÑO MARÍA</div>
-          <div class="status-dot-line"><span class="green-box"></span><span>Oracle generated · 2027</span></div>
+          <div class="artist-label" id="artistName">CA7RIEL &amp; Paco Amoroso</div>
+          <div class="album-label" id="albumName">BAÑO MARIA</div>
+          <div class="status-dot-line"><span class="green-box"></span><span id="identityLine">NOMBRE · SIGNO · CIUDAD</span></div>
         </div>
       </div>
-      <a class="cta" id="spotifyLink" href="https://open.spotify.com/search/CA7RIEL%20Paco%20Amoroso" target="_blank" rel="noopener noreferrer">▶ BUSCAR CANCIÓN EN SPOTIFY</a>
+      <div class="cta-row">
+        <a class="cta" id="songSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR MI CANCIÓN</a>
+        <a class="cta" id="playlistSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR MI PLAYLIST ZODIACAL</a>
+      </div>
     </section>
 
     <section class="oracle-panel">
-      <div class="oracle-header"><span>✦ YOUR 2027 ORACLE</span><span id="oracleUser">USER.LOG</span></div>
+      <div class="oracle-header"><span>✦ ORÁCULO 2027</span><span>ONLINE</span></div>
       <div class="oracle-body">
-        <p>Hola, <strong id="resultNick">player</strong>. Tu señal para 2027 viene desde <strong id="resultCity">tu ciudad</strong>.</p>
-        <p><strong>Tu signo:</strong> <span id="resultSign"></span></p>
+        <p class="oracle-intro">Hola, <strong id="resultNick">player</strong>.<br>Esta es tu señal para el 2027.</p>
         <p><strong>Tu número de la suerte:</strong> <span id="resultNumber"></span></p>
         <p><strong>Tu predicción:</strong> <span id="resultPrediction"></span></p>
         <p><strong>Tu misión del año:</strong> <span id="resultMission"></span></p>
-        <p class="hint">Lectura recreativa creada para este oráculo. El futuro no está escrito. ✦</p>
+        <p class="hint">✦ El futuro no está escrito. ✦</p>
       </div>
     </section>
 
@@ -147,54 +188,38 @@
       <button class="btn95" type="button" id="restartBtn">↶ START OVER</button>
     </div>
     <p class="error" id="shareStatus" role="status" aria-live="polite" style="margin:0 10px 8px;"></p>
-    <div class="bottom-status"><div class="s-cell"><span class="green-box"></span> Logged in</div><div class="s-cell" id="ageStatus">2027.exe</div></div>
+    <div class="bottom-status"><div class="s-cell"><span class="green-box"></span>@ca7rielypacoamorosohq</div><div class="s-cell" id="ageStatus">2027.exe</div></div>
   </main>
 
-  <div class="taskbar"><div class="task-app-name">▣ CA7RIEL Y PACO AMOROSO HQ · ORACULO 2027</div><div class="clock" id="clock">14:30</div></div>
+  <div class="creator-signature">@karlovast</div>
+  <div class="taskbar"><div class="task-app-name">▣ CA7RIEL Y PACO AMOROSO HQ · ORÁCULO 2027</div><div class="clock" id="clock">14:30</div></div>
 
 <script>
 (() => {
   "use strict";
-
+  const DATA = {"tracks":[{"title":"BABY GANGSTA","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/3ZFok6nDttzt0aXk0VRaCX?si=874543a2a7a04efb","cover":"covers/BA_O_MARIA.png"},{"title":"DUMBAI","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/2Fi6RtngvStwsjskvwabVT?si=f09bee49c8d44b4f","cover":"covers/BA_O_MARIA.png"},{"title":"SHEESH","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/6kAMgHOOsuCoHemVEeeRFn?si=54d40f202aea4863","cover":"covers/BA_O_MARIA.png"},{"title":"MI DIOSA","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/0pjE1APVmR00IotHqs2Vwq?si=25566da97c6b4883","cover":"covers/BA_O_MARIA.png"},{"title":"AGUA","artist":"CA7RIEL & PACO AMOROSO, TINI","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/0gTyeWsGE071NCvkq36roh?si=5f9e8997c3384177","cover":"covers/BA_O_MARIA.png"},{"title":"LA QUE PUEDE, PUEDE","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/6gIWpyqE5r0Ebgacpg5i0M?si=553108a2eeb64ecd","cover":"covers/BA_O_MARIA.png"},{"title":"EL UNICO","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/2wuZ3kg5ChBjRKqBYfJ9H7?si=d69c4d6e59bc4bc0","cover":"covers/BA_O_MARIA.png"},{"title":"PIRLO","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/5NXGXxxSsJo2HBZC1brxj4?si=79007232aa1d4cba","cover":"covers/BA_O_MARIA.png"},{"title":"VITAMINA","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/1uatKBsPHbTV5gY3M3sMSK?si=159a61e37a6a476a","cover":"covers/BA_O_MARIA.png"},{"title":"COSAS RICAS","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/6VU4Itrp66sFoD6cMe4ZA7?si=ad495fbd1c2c4508","cover":"covers/BA_O_MARIA.png"},{"title":"SUPERSONICO","artist":"CA7RIEL & PACO AMOROSO, LALI","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/2R6fl47tA6PG6vSBgurvma?si=cfb3ef0c26794d57","cover":"covers/BA_O_MARIA.png"},{"title":"DIABLO","artist":"CA7RIEL & PACO AMOROSO","album":"BAÑO MARIA","url":"https://open.spotify.com/intl-es/track/5Nnw3x52gD1dUsdLwkDnkb?si=d1c9460193544bef","cover":"covers/BA_O_MARIA.png"},{"title":"IMPOSTOR","artist":"CA7RIEL & PACO AMOROSO","album":"PAPOTA","url":"https://open.spotify.com/intl-es/track/4Jx56iDETiOYzYSgW1CcmM?si=5e097d879f414fd5","cover":"covers/PAPOTA.png"},{"title":"#TETAS","artist":"CA7RIEL & PACO AMOROSO","album":"PAPOTA","url":"https://open.spotify.com/intl-es/track/2RAKwOzLiXA8AgA1pFIuFe?si=e6b8f9d823764195","cover":"covers/PAPOTA.png"},{"title":"RE FORRO","artist":"CA7RIEL & PACO AMOROSO","album":"PAPOTA","url":"https://open.spotify.com/intl-es/track/1qB1YwUoz2xrk18SoejACp?si=e5607aeb21f448aa","cover":"covers/PAPOTA.png"},{"title":"EL DIA DEL AMIGO","artist":"CA7RIEL & PACO AMOROSO","album":"PAPOTA","url":"https://open.spotify.com/intl-es/track/74eICpWmMuVmBtaOr3YqPN?si=1d70e31907fe46e0","cover":"covers/PAPOTA.png"},{"title":"EL UNICO","artist":"CA7RIEL & PACO AMOROSO","album":"NPR MUSIC´s Tiny Desk","url":"https://open.spotify.com/intl-es/track/7mUGgxv8KdYSnNyCUdZaro?si=f4cb5fdeaf8d4aba","cover":"covers/NPR_MUSIC_s_Tiny_Desk.png"},{"title":"MI DESEO/BAD BITCH","artist":"CA7RIEL & PACO AMOROSO","album":"NPR MUSIC´s Tiny Desk","url":"https://open.spotify.com/intl-es/track/2LsCkjNlLWTk491kI1GRQV?si=5d30aaf2f3c9413b","cover":"covers/NPR_MUSIC_s_Tiny_Desk.png"},{"title":"BABY GANGSTA","artist":"CA7RIEL & PACO AMOROSO","album":"NPR MUSIC´s Tiny Desk","url":"https://open.spotify.com/intl-es/track/7hBumnvVsoCDZg139MwvTB?si=d567db29cb394ca9","cover":"covers/NPR_MUSIC_s_Tiny_Desk.png"},{"title":"LA QUE PUEDE, PUEDE","artist":"CA7RIEL & PACO AMOROSO","album":"NPR MUSIC´s Tiny Desk","url":"https://open.spotify.com/intl-es/track/5DGnrreTu6ARjwo9tUcwJR?si=ddcfdb0362f94b74","cover":"covers/NPR_MUSIC_s_Tiny_Desk.png"},{"title":"NADA NUEVO","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/artist/6I8TDGeUmmLom8auKPzMdX?si=6d9bb4daa63f4d73","cover":"covers/FREE_SPIRITS.png"},{"title":"GOO GOO GA GA","artist":"CA7RIEL & PACO AMOROSO, JACK BLACK","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/2SbNe9dtR0QnQZLsEcOeuH?si=5e6210e1fd1942b8","cover":"covers/FREE_SPIRITS.png"},{"title":"NO ME SIRVE MAS","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/2lOeZ1UysiCIrmk40XBbWH?si=685db50a2dbe4407","cover":"covers/FREE_SPIRITS.png"},{"title":"AY AY AY","artist":"CA7RIEL & PACO AMOROSO, ANDERSON.PAAK","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/5XI7KiPx9gsgG0QkWlwUfz?si=b79c6beb375d479a","cover":"covers/FREE_SPIRITS.png"},{"title":"VIDA LOCA","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/5dNky6SuEfNBan5perlSGl?si=723e266cb2c7473f","cover":"covers/FREE_SPIRITS.png"},{"title":"MUERO","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/4Y9IOTRm5rEgZ0jSP9KGmM?si=c149f4dc61bb471a","cover":"covers/FREE_SPIRITS.png"},{"title":"HASTA JESUS TUVO UN MAL DIA","artist":"CA7RIEL & PACO AMOROSO, STING","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/3gLpQYAxilANccvd0pabBy?si=e85795a42eab4149","cover":"covers/FREE_SPIRITS.png"},{"title":"HA HA","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/2ef8nibK9jOPm6c23ioyIf?si=6544e80c9a0541ab","cover":"covers/FREE_SPIRITS.png"},{"title":"SOY INCREIBLE","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/62j9HqMqmQZNjW2GtaAhXg?si=7a2ba888e67a438e","cover":"covers/FREE_SPIRITS.png"},{"title":"HIMNO DEL MEDIOCRE","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/684Ss8rlDsMkzduSKIIPYz?si=196e747efded4a55","cover":"covers/FREE_SPIRITS.png"},{"title":"TODO RAY!","artist":"CA7RIEL & PACO AMOROSO","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/0nlmOXNy5Wk8rw46RY6dS0?si=3894667a51bd456a","cover":"covers/FREE_SPIRITS.png"},{"title":"LO QUIERO YA!","artist":"CA7RIEL & PACO AMOROSO, FRED AGAIN..","album":"FREE SPIRITS","url":"https://open.spotify.com/intl-es/track/2UpI3u7oR5cHrHPAaH46hf?si=6b4e377569df43fe","cover":"covers/FREE_SPIRITS.png"},{"title":"BABY GANGSTA","artist":"CA7RIEL & PACO AMOROSO, YU SEKI & KAZUKI ARAI","album":"THE FISRT TAKE","url":"https://open.spotify.com/intl-es/track/3ItxkdirNKMLySDeIIefWr?si=603abacee9544408","cover":"covers/FIRST_TAKE_1.png"},{"title":"MUERO","artist":"CA7RIEL & PACO AMOROSO","album":"THE FISRT TAKE","url":"https://open.spotify.com/intl-es/track/2ZSucc1jTkaRT7lymJ0B29?si=45c13745114b41cc","cover":"covers/FIRST_TAKE_2.png"},{"title":"SEXY MAGIC","artist":"CA7RIEL & PACO AMOROSO, PINKPANTHERESS, FRED AGAIN..","album":"GTAVI: THE ALBUM","url":"https://open.spotify.com/intl-es/track/62hqNk13CuFLOpCw1cPMAF?si=809a9d57eef64226","cover":"covers/GTAVI_THE_ALBUM.png"},{"title":"HAHA","artist":"CA7RIEL & PACO AMOROSO","album":"A COLORS SHOW","url":"https://open.spotify.com/intl-es/track/44TPlRALTl28DEIEH1fhfs?si=66760a3d45864535","cover":"covers/A_COLORS_SHOW_1.png"},{"title":"VIDA LOCA","artist":"CA7RIEL & PACO AMOROSO","album":"A COLORS SHOW","url":"https://open.spotify.com/intl-es/track/7FplGM5j5WQOUlmBGH45IR?si=e57407a8669d45cd","cover":"covers/A_COLORS_SHOW_2.png"},{"title":"BLOW MY MIND","artist":"CA7RIEL & PACO AMOROSO, ROBYN","album":"BLOW MY MIND","url":"https://open.spotify.com/intl-es/track/2Fn0xjZZa6ma1WgwyHM69k?si=95d406e1b762490a","cover":"covers/BLOW_MY_MIND.png"},{"title":"BETO´S HORNS","artist":"CA7RIEL & PACO AMOROSO, FRED AGAIN..,DAPHNI","album":"USB","url":"https://open.spotify.com/intl-es/track/1dKHThOp069C7mVlX0F2cC?si=13d1214ca7904bdd","cover":"covers/USB_1.png"},{"title":"BETO´S HORNS","artist":"CA7RIEL & PACO AMOROSO, FRED AGAIN..","album":"USB","url":"https://open.spotify.com/intl-es/track/53rDh4kB1LJyLgnxm8K6Np?si=85561d52ed50422a","cover":"covers/USB_2.png"},{"title":"BETO´S HORNS","artist":"CA7RIEL & PACO AMOROSO, FRED AGAIN..,EZRA COLLECTIVE","album":"USB","url":"https://open.spotify.com/intl-es/track/39QDO1CMwXHDPdw8cjJpTi?si=80eac0f151c84b84","cover":"covers/USB_3.png"},{"title":"PARA AFUERA","artist":"CA7RIEL & PACO AMOROSO","album":"PARA AFUERA","url":"https://open.spotify.com/intl-es/track/7dhFIt8CxCL8mYajOeW6mt?si=2b31fd877a7a48b3","cover":"covers/PARA_AFUERA.png"},{"title":"EN EL AFTER","artist":"CA7RIEL & PACO AMOROSO","album":"EN EL AFTER","url":"https://open.spotify.com/intl-es/track/40Zi8uJvkk6oQ2DWbT7E0o?si=9cf56ce1dd8d490e","cover":"covers/EN_EL_AFTER.png"},{"title":"PAGA DIOS","artist":"CA7RIEL & PACO AMOROSO","album":"PAGA DIOS","url":"https://open.spotify.com/intl-es/track/3jHqXxXGFTs5J1PKODrVmE?si=accb4e79a4ee4b51","cover":"covers/PAGA_DIOS.png"},{"title":"CONO HIELO","artist":"CA7RIEL & PACO AMOROSO","album":"CONO HIELO","url":"https://open.spotify.com/intl-es/track/13QemvwRKbCP5jf8MEkEQM?si=e91026e6dd32446f","cover":"covers/CONO_HIELO.png"},{"title":"MI SOMBRA","artist":"CA7RIEL & PACO AMOROSO","album":"MI SOMBRA","url":"https://open.spotify.com/intl-es/track/3TRgWynFxYeLD1JIOdPOwa?si=b4ebbef408ba4cd9","cover":"covers/MI_SOMBRA.png"},{"title":"OLA MINA XD","artist":"CA7RIEL & PACO AMOROSO","album":"OLA MINA XD","url":"https://open.spotify.com/intl-es/track/6avV5sCgzny2ImyDM7KkYb?si=85eda5cddf184706","cover":"covers/OLA_MINA_XD.png"},{"title":"OUKE","artist":"CA7RIEL & PACO AMOROSO","album":"OUKE","url":"https://open.spotify.com/intl-es/track/6qirwywrdINSxd22fTcECe?si=9690d3239a784396","cover":"covers/OUKE.png"},{"title":"JALA JALA","artist":"CA7RIEL & PACO AMOROSO","album":"JALA JALA","url":"https://open.spotify.com/intl-es/track/68FsudeGC7AGFBItVxBuA4?si=34589f7f9a1f4a53","cover":"covers/JALA_JALA.png"},{"title":"A MI NO","artist":"CA7RIEL & PACO AMOROSO","album":"A MI NO","url":"https://open.spotify.com/intl-es/track/3Y45HhTEu6ODDEN0s3ceiW?si=61b442c15aed45f2","cover":"covers/A_MI_NO.png"},{"title":"PIOLA","artist":"CA7RIEL & PACO AMOROSO","album":"PIOLA","url":"https://open.spotify.com/intl-es/track/1chSerssgNJ53qm20h4SBb?si=c2a46971eb2a4e01","cover":"covers/PIOLA.png"},{"title":"INTRO","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/54oRbvhZO3xKYZBNo50cw2?si=59dfb36e96124711","cover":"covers/xCVE7Ex.png"},{"title":"LA PRISIÓN","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/6uXK5wKg9HA3sZWWHNutSb?si=329ffad5cc224fe9","cover":"covers/xCVE7Ex.png"},{"title":"ASI ESTOY","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/0uPbVWsTaRuZR91Ic3dfRo?si=ba1092bd7321457f","cover":"covers/xCVE7Ex.png"},{"title":"KOMO MARCIANOS","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/6bW130Gjq744Bty8RDzlSR?si=9cf2ca4b4d944e68","cover":"covers/xCVE7Ex.png"},{"title":"EL SITIO","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/0YKfau0KsRY3awyoLild7E?si=21e19587cc0746ea","cover":"covers/xCVE7Ex.png"},{"title":"SEPARACIÓN","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/5wL4KcJTDv29EY8ylTUKvz?si=82db3c546511437d","cover":"covers/xCVE7Ex.png"},{"title":"NOW MO´RAIS","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/6qJVf30KQD3zN9xPQDr7CX?si=58cbdb6b73fa48d4","cover":"covers/xCVE7Ex.png"},{"title":"LEVEL UP","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/3l2mtunRMyDXz2cQcyt9LB?si=812e1311841148a0","cover":"covers/xCVE7Ex.png"},{"title":"LA ANTROPOLOGIA","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/7mqPMf1AeXAXOQCwUAEOdL?si=f914bb1df20448a0","cover":"covers/xCVE7Ex.png"},{"title":"TATUAJES EN EL ALMA","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/05FYjw3WsxTBgHCZ22QPHw?si=6fa9bdbdb79f4ea4","cover":"covers/xCVE7Ex.png"},{"title":"EXPLOTEMO","artist":"CA7RIEL","album":"xCVE7Ex","url":"https://open.spotify.com/intl-es/track/0dN0TPaBURVMEazcWq9Ola?si=2aa0478664504fee","cover":"covers/xCVE7Ex.png"},{"title":"MUY BIEN","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/1YwhDXlFRKSJX9BqKnuGiE?si=f4fd4d12a60b42a2","cover":"covers/EL_DISKO.png"},{"title":"BAD BITCH","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/11C7aIjyjob24pGzfbxobb?si=322716319d6440e4","cover":"covers/EL_DISKO.png"},{"title":"SHIPEA2","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/5WubwFeDNEzOw9wZm5VKdg?si=16c080c7a0d84e8b","cover":"covers/EL_DISKO.png"},{"title":"U.U","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/3tXCS1DI5nTP8AE3IUntzN?si=e6ca5d4b6a6e4a54","cover":"covers/EL_DISKO.png"},{"title":"CHANEL MACONHA","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/5TZTqBrFV1JgkfaljBKV5p?si=82589bbd1ac4473dd","cover":"covers/EL_DISKO.png"},{"title":"DONDE TAI","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/6fmgHVsrDgDiodh6ElKl95?si=4ab232e7feee43fe","cover":"covers/EL_DISKO.png"},{"title":"KEYHOLE","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/02R7UCuWpRgzm8nmpz9hWC?si=801165ef86524fe1","cover":"covers/EL_DISKO.png"},{"title":"SOUVENIR","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/6H3TEJLezjUhlUiuS96Gmc?si=67cf9dcd855a433f","cover":"covers/EL_DISKO.png"},{"title":"NUNCA ME ATIENDE :(","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/6mZJoyYqBqudf77qp1472T?si=183987f2f0134bed","cover":"covers/EL_DISKO.png"},{"title":"SIN SUBLOW","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/3lMlSynE32bYB7OJVO4okZ?si=127ea5b0865549b6","cover":"covers/EL_DISKO.png"},{"title":"POLVO","artist":"CA7RIEL","album":"EL DISKO","url":"https://open.spotify.com/intl-es/track/4mJ78WZV4nJ8sL1DAINYTp?si=df2485ecc5144dbf","cover":"covers/EL_DISKO.png"},{"title":"DON","artist":"MIRANDA, CA7RIEL","album":"DON","url":"https://open.spotify.com/intl-es/track/1SSQb10Z0XcP8pln4GkjQj?si=a9f21c9a5b4041e3","cover":"covers/DON.png"},{"title":"MCFLY","artist":"CA7RIEL","album":"MCFLY","url":"https://open.spotify.com/intl-es/track/48JcYtQdubnaFz6sFdu6Zu?si=496bf6b8e6554f11","cover":"covers/MCFLY.png"},{"title":"CA7RIEL: BZRP MUSIC SESSIONS, VOL. 14/66","artist":"BIZARRAP, CA7RIEL","album":"CA7RIEL: BZRP MUSIC SESSIONS, VOL. 14/66","url":"https://open.spotify.com/intl-es/track/0qYRQHFvcav8qBhmr7uKlx?si=f0028aff4bf74dbd","cover":"covers/CA7RIEL_BZRP_MUSIC_SESSIONS_VOL._14-66.png"},{"title":"PARA LA FOREVER","artist":"CA7RIEL","album":"LIVRE","url":"https://open.spotify.com/intl-es/track/2A0AJfC9Pjfyp6WXUWVjQf?si=23b840b375d84bbc","cover":"covers/LIVRE.png"},{"title":"GATXS","artist":"CA7RIEL","album":"LIVRE","url":"https://open.spotify.com/intl-es/track/5Ex0E3usZvTNJiYQEKy0KU?si=4124438c617945b2","cover":"covers/LIVRE.png"},{"title":"VIBRA ALTA","artist":"CA7RIEL","album":"LIVRE","url":"https://open.spotify.com/intl-es/track/2qC12kW3NC8wN7Xhhpi370?si=4c9af01a50474174","cover":"covers/LIVRE.png"},{"title":"NO ATERRIZÓ","artist":"CA7RIEL","album":"LIVRE","url":"https://open.spotify.com/intl-es/track/78NAaYSf1p0iDhzVPae9dR?si=9e723ab61b47433d","cover":"covers/LIVRE.png"},{"title":"NOBOKIE","artist":"CA7RIEL","album":"LIVRE","url":"https://open.spotify.com/intl-es/track/1Gr7lAVp0yOirRDyxFLR0o?si=cbdac8a20ed74943","cover":"covers/LIVRE.png"},{"title":"MVSICX","artist":"CA7RIEL","album":"LIVRE","url":"https://open.spotify.com/intl-es/track/4o5D3va3TEr3LAzwm1IgzX?si=fbc7695bb61440fcc","cover":"covers/LIVRE.png"},{"title":"OH SHIT","artist":"CA7RIEL","album":"POVRE","url":"https://open.spotify.com/intl-es/track/2wCRcHVTv4MvRGIok61MUG?si=8b19e8c3fa3a40d2","cover":"covers/POVRE.png"},{"title":"VIBRA BAJA","artist":"CA7RIEL","album":"POVRE","url":"https://open.spotify.com/intl-es/track/7sxLW7IX8Bra557nTzOmNe?si=81a6ec1d042446b5","cover":"covers/POVRE.png"},{"title":"TERRIBLE KIKO","artist":"CA7RIEL","album":"POVRE","url":"https://open.spotify.com/intl-es/track/7yN37NnRZ8mxvyX6sR6Ntk?si=5803095e472b4204","cover":"covers/POVRE.png"},{"title":"TRA FELI","artist":"CA7RIEL","album":"POVRE","url":"https://open.spotify.com/intl-es/track/54XHOTF8KzKmVoUn9rDKjL?si=534afd105a4e47f0","cover":"covers/POVRE.png"},{"title":"DE GÜINTER IS COMIN","artist":"CA7RIEL","album":"POVRE","url":"https://open.spotify.com/intl-es/track/6pR2OI1q1B99dNT2Wb3rlE?si=9cd39aa2dfda4724","cover":"covers/POVRE.png"},{"title":"VIUDA NEGRA","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/1iT5jMsGoXWKm1CNwna2kf?si=d48eec4c227b4747","cover":"covers/SAETA.png"},{"title":"SWITCH","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/6eQ22lLj0aDBvwBQvRsQfe?si=38215c9de55e423e","cover":"covers/SAETA.png"},{"title":"CHINGA SPORT","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/0kzFuZvOKaS2UxTpuq2nnX?si=8ed37fd5ae454391","cover":"covers/SAETA.png"},{"title":"DA IGUAL","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/1KhzCf1TtIRfHBvL9pfXRi?si=9d221e2ed00b41bc","cover":"covers/SAETA.png"},{"title":"PISTOLA DESNUDA","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/5Agwjw1MAK9aCHQtkCzxLP?si=583ac2a96bb04c83","cover":"covers/SAETA.png"},{"title":"ÁNGEL DE LA NOCHE","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/7z15teZaTJFuKsVNfnYQEo?si=70f21c951af14638","cover":"covers/SAETA.png"},{"title":"SUITE 605","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/5tLtew9ffBHsAOXzbuoFqM?si=204e27083f8e49bff","cover":"covers/SAETA.png"},{"title":"CEREBRO","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/41N1wEtDwRGcnnbUzuqbd8?si=aec4c96e7ef84179","cover":"covers/SAETA.png"},{"title":"AIRE","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/0KeLmxmIPuM62Itq9uFOB2?si=d87da0c3fec74c5a","cover":"covers/SAETA.png"},{"title":"IMÁN","artist":"PACO AMOROSO","album":"SAETA","url":"https://open.spotify.com/intl-es/track/7K84IxNi4EjMqcNH7WnwIY?si=485db44731d94050","cover":"covers/SAETA.png"},{"title":"PAQUIRRI","artist":"PACO AMOROSO","album":"PAQUIRRI","url":"https://open.spotify.com/intl-es/track/2xmIbNHKm9fcMRMPvaOCkf?si=340a5d7225f64a8e","cover":"covers/PAQUIRRI.png"},{"title":"LAION SHUFFLE","artist":"PACO AMOROSO","album":"LAION SHUFFLE","url":"https://open.spotify.com/intl-es/track/2YPScN8iwLuWrHBE3rqJtM?si=19bb5d0d218048e1","cover":"covers/LAION_SHUFFLE.png"},{"title":"SABE","artist":"PACO AMOROSO","album":"SABE","url":"https://open.spotify.com/intl-es/track/4AXRSO7Fkff9KAIhUX13PF?si=3d20cb7decc54eec","cover":"covers/SABE.png"},{"title":"CHINGA SPORT","artist":"PACO AMOROSO, TIO LA BOMBA","album":"CHINGA SPORT","url":"https://open.spotify.com/intl-es/track/3r6nvd8HM3Er3et8KoWvgI?si=278d37d7eb674902","cover":"covers/CHINGA_SPORT.png"},{"title":"FATAL","artist":"PACO AMOROSO","album":"FATAL","url":"https://open.spotify.com/intl-es/track/7xDfQ5TZRRmp5QNUVYsDqW?si=ec70f5b268a44d5a","cover":"covers/FATAL.png"},{"title":"MI DESEO","artist":"PACO AMOROSO","album":"MI DESEO/LAS VEGAS STRIP","url":"https://open.spotify.com/intl-es/track/3nWoohHkz34xvQqCAiRftV?si=57ec03582763473a","cover":"covers/MI_DESEOLAS_VEGAS_STRIP.png"},{"title":"LAS VEGAS STRIP","artist":"PACO AMOROSO","album":"MI DESEO/LAS VEGAS STRIP","url":"https://open.spotify.com/intl-es/track/5zbjpznHBQnhGDhO3vlf6P?si=4ddf081ad4ca4901","cover":"covers/MI_DESEOLAS_VEGAS_STRIP.png"},{"title":"TODO EL DIA","artist":"PACO AMOROSO, AXEL FIKS","album":"TODO EL DIA","url":"https://open.spotify.com/intl-es/track/2DpAe2EbjQFwUYBytYMjLi?si=2ff91efb2a7b4788","cover":"covers/TODO_EL_DIA.png"},{"title":"PACO AMOROSO: BZRP MUSIC SESSIONS, VOL.3/66","artist":"PACO AMOROSO, BIZARRAP, AXEL FIKS","album":"PACO AMOROSO: BZRP MUSIC SESSIONS, VOL.3/66","url":"https://open.spotify.com/intl-es/track/51ebj80qWDECmAGfxnxiFh?si=6d9f595e96ba4b86","cover":"covers/PACO_AMOROSO_BZRP_MUSIC_SESSIONS_VOL.3-66.png"},{"title":"GLITTER","artist":"PACO AMOROSO,BHAVI, HALPE","album":"GLITTER","url":"https://open.spotify.com/intl-es/track/7791eaHScobUflcXYVvxpt?si=e4c9c5baea5a4ced","cover":"covers/GLITTER.png"}],"predictions":["Tú ibas por un plan tranqui y vas a acabar en medio de una orgía medieval","Vas a frotar cualquier cosa esperando que salga un genio a resolverte la vida, y lo único que va a aparecer es la vivorita del nokia","Te vas a encontrar una cana, no es el fin del mundo; mejor ponte bloqueador.","AGUAS!!! Vas a pasar de \"quiero ser tu bebé\" a \"quiero hacerte un bebé\" en dos copas","Te va a dar miedo que la gente te olvide si no subes historia cada cinco minutos; bájele dos rayitas, un detox digital esta bien tambien","Vas a querer volver a nacer para empezar de cero; mejor duerme ocho horas y toma agua.","no confundas química con presupuesto, porque el amor no paga intereses, porque vas a decir \"take my money\" como si fueras rico y al tercer día vas a andar preguntando \"where is my wallet?\"","Vas a querer estar pegado siete días a la semana, todo el día, como si no tuvieras vida propia; deja tantito aire, porque hasta lo más rico empalaga sin descanso.","Vas a tener el best sex of your life y vas a salir con cara de iluminación espiritual; disfrútalo","Por quedarte a la segunda ronda vas a perder el vuelo, la junta o el último transporte; decide antes si prefieres llegar puntual o llegar feliz.","El sábado te vas a sentir en Hollywood y el lunes vas a bajar al pueblo a que te recuerden quién eres; disfruta la racha, pero no trates mal a los que estaban antes del aplauso.","vas a culpar a tu \"cerebro peligroso\"; no es destino, es falta de freno, así que no te hagas el místico para justificarte.","De la nada vas a decir que te vas a volver religioso o hippie para curarte.","Cuando te sientas rebasado por el drama que tú mismo armaste, vas a querer un remedio mágico para apagarte la cabeza; mejor baja el ritmo a tiempo y pide ayuda de verdad en vez de improvisar.","Cuando andes desvelado vas a jurar que todos quieren arruinarte o chuparte la sangre; la mitad de tus enemigos imaginarios se quitan cenando bien y apagando el cel.","Le vas a echar la culpa hasta a los Illuminatis de un desmadre que tú mismo te estás disfrutando; admite que te gusta el caos y así al menos decides con cabeza fría","para, duerme, nadie quiere matarte, ni arruinarte, ni chuparte la sangre, ni volverte loco, inhala y exala 3 veces","Cuando sientas que el mundo se te viene encima por una tontería, acéptalo y suéltalo; acuérdate que hasta Jesús tuvo un mal día","Te va a tocar seguir tu corazón para resolver ese pendiente que traes cargando; confía en tu intuición, porque aunque hoy parezca un enredo, todo tiene solución si dejas de darle tantas vueltas.","Vas a atravesar una etapa donde los pequeños gestos valen más que cualquier lujo. Ni Cartier ni Dior van a acompañarte en tu dolor; quédate con lo verdadero.","Vas a sentir que \"no hay conciertos si no hay fotos\" y vas a querer documentar hasta cuando respiras; goza el momento sin vivir pegado a la cámara, que los mejores recuerdos no necesitan evidencia.","Vas a traer un diablito hablándote al oído para que sigas de largo, pero por suerte también te cuida tu ángel de la guarda.","Se te va a juntar tanto el éxito que \"no se termina esta gira y ya vendiste la otra gira\"; celebra que te vaya increíble, pero deja espacios libres en tu agenda porque si no descansas entre proyectos, vas a sentir que explotas","Te va a ir tan bien que vas a poder cumplirle un gustazo o un viaje pendiente a tu mamá","Vas a andar pidiendo \"más, más, más, más\" porque por fin sientes que estás disfrutando la vida como pensaste que no se podía.","Vas a tener un millón y vas a querer dos, convencido de que en tu cuenta ya no entra otro cero; está increíble querer crecer, pero si tenerla llena tampoco te sirve, el problema no es tu banco, es que no sabes disfrutar lo que ya ganaste.","Eso por lo que tanto rezaste hace un año hoy se te va a hacer aburrido; haz una pausa para acordarte de cuánto te costó llegar ahí, porque convertir un sueño en fastidio es el peor desperdicio.","Vas a tenerlo todo y aun así vas a mirar el plato de al lado pensando \"quiero lo que tenés vos\"; deja de medir tu vida con la regla de los demás","Vas a sentir que estás en un eterno \"casi\" —casi donde quieres, casi satisfecho— y te va a desesperar no llegar; disfruta el camino y celebra ese \"casi\", que mucha gente daría todo por estar donde tú ya estás parado hoy.","Vas a aplicar el clásico \"mejor mal acompañado que solo\" con tal de llenar el cuarto; cuidado con meter a cualquiera a tu vida por pánico al abandono","Vas a pasar de sentirte el súper sexy del lugar a cantar \"solo-lo-lo, tan solo-lo-lo\" en cuestión de minutos; cuando te llegue ese bajón de golpe, respira y recuerda que estar contigo mismo también es un buen plan.","Apenas caiga la noche y se ponga oscuro, tu cabeza va a empezar a inventar escenarios trágicos de abandono; no tomes decisiones sentimentales después de medianoche ni mandes mensajes desesperados buscando validación.","Tu relación con las finanzas y el tequila anda en etapa tóxica pero divertida; está buenísimo brindar diciendo \"vamos bien\", nomás trata de que los shots de hoy no te dejen comiendo aire el resto de la quincena.","El universo te va a juntar con puro ansioso y desvelado como tú para que hagan terapia de grupo; aprovecha la plática para reírte de tus dramas.","Vas a descubrir que decir \"vamos bien, vamos bien\" aunque estés en llamas tiene su magia.","Vas a andar con una prisa absurda por ver resultados hoy mismo; relájate tantito","Te van a dar ganas de comprarte la vida entera de un jalón aunque no tengas ni dónde guardarlo; date tus gustos.","Vas a andar pidiendo fantasías de película cuando ni siquiera tienes ganas de lidiar con alguien real; diviértete y no te compliques","Te van a dar ganas de salir corriendo en cuanto veas que las cosas sí están pegando, creetela tantito","Vas a pasar de pedir algo con todas tus fuerzas a pensar \"pedí tanto y me arrepentí\"","Vas a andar obsesionado con los números y buscando la fórmula mágica para pegar usando puro truco reciclado; suelta tantito el personaje, porque la gente nota rápido cuando estás actuando para el algoritmo.","Te va a pegar duro el modo \"Chad\" queriendo presumir tus avances a cada rato y pidiendo que todos te aplaudan el progreso; disfruta sentirte fuerte y seguro","Te vas a topar con gente que jura tener el secreto del éxito y te quiere vender humo para \"hacerte una estrella\"; filtra bien a quién le haces caso","Vas a traer el olfato tan afinado para los negocios que vas a sentir que hueles dinero.","Te van a llover reacciones con fueguitos en tus historias y mensajes diciéndote que estás buenísimo.","Vas a tachar por fin ese sueño que tanto perseguías","Vas a entrar en una etapa de cero paciencia donde te va a caer mal medio mundo —incluidos los bebés y los humanos en general—","Te vas a poner una coraza tan gruesa que vas a sentir que ya nada te mueve ni te afecta, disfrutando tus victorias","Vas a protagonizar un escándalo memorable en el que alguien va a terminar con la ropa arruinada por una bebida, pero al día siguiente lo van a recordar como la mejor noche del año.","Te vas a poner tan territorial con tus compas que vas a declarar que nadie los va a alejar de ti","El espíritu de manada te va a pegar tan fuerte que si a uno de tus amigos se le ocurre una idea absurda, tú vas a ser el primero en seguirle el juego sin preguntar.","La confianza entre ustedes va a cruzar líneas peligrosas y van a terminar metidos en el mismo triángulo amoroso jurando que todo queda en familia","Vas a andar tan solicitado que vas a traer a cuatro en la mira al mismo tiempo","Te va a ganar la gula por completo y vas a decidir que ya no importa dónde, no importa el lugar.","Te va a atrapar alguien con unos atributos tan imposibles de disimular que vas a perder el hilo de la plática a mitad de la frase.","vas a llegar al lugar tan arreglado y brillante que las miradas se van a voltear solas","La noche va a arrancar tranqui en el club y va a dar un giro VIP directo a un hotel cinco estrellas","Vas a vivir un encuentro tan intenso que va a dejar su marca clavada en la habitación y en tu cabeza","Te vas a clavar tanto con alguien que no quiere nada serio que vas a cambiar el romance por la adrenalina","Veo en tu futuro una noche que empieza tranqui, pero dos tragos van a bastar para que pierdas la timidez","La temperatura va a subir tanto en el plan privado que vas a sentir que te vuelves puro vapor","La fiesta va a cerrar en tu habitación con una botella de vino y el ambiente por las nubes.","Te va a caer una racha buena de lana y la vas a estrenar exactamente como se debe: comprando cosas que no necesitas.","Vas a andar en modo súper pícaro, apagando la lámpara a tiempo para dejar las sábanas hechas un desastre en una noche tan intensa que te va a dejar literalmente sin oxígeno.","Vas a cambiar el drama por puro lujo, pasándote la tarde tomando el sol en una terraza con sashimi y sake.","Vas a notar detalles sospechosos —como un olor a tabaco en alguien que jura que no fuma o una llegada súper tarde con cara de distracción— que te van a prender el sexto sentido al instante.","Vas a llamar a tu amigo para desahogarte por alguien que te trae vuelto loco y vas a terminar descubriendo llevan semanas saliendo con la misma persona sin saberlo.","El destino te va a meter en un triángulo amoroso bien absurdo donde tú y un amigo estan enredados","Vas a romper tu promesa de fin de semana tranqui y vas a terminar borracho un domingo recordando a alguien que jurabas ya tener bloqueado de tu mente.","Te va a dar un ataque de nostalgia bien intenso, pero vas a preferir tragarte el orgullo entero antes que admitir que todavía extrañas a tu ex","Te vas a poner poético en medio de la peda comparando tu corazón roto con \"Italia sin Pirlo\" o \"Khal Drogo sin su Khaleesi\"","Vas a avisar desde el día uno que no estás para noviazgos y que el que se enamora pierde.","Te vas a juntar con alguien que quiere plan tranqui de postre cuando tú traes vibra de desmadre total.","Te van a querer sacar reclamos del pasado y tú te vas a hacer el que no escucha.","Vas a volver con esa persona con la que sabes que todo sale mal, nomás porque la química sigue intacta.","Vas a bailar tan pegadito con alguien que se te va a olvidar el espacio personal y hasta cómo te llamas.","Te va a atrapar alguien con carita de inocente pero puro modo bad bitch que te va a traer haciendo fila.","Vas a jurar que solo vas por \"un ratito\" y vas a terminar pidiendo una noche más porque no te vas a querer despegar.","Vas a andar con el autoestima tan arriba que vas a salir de fiesta solo para festejar lo bien que te ves.","Vas a traer un porte tan llamativo que la gente se va a voltear a verte como si fueras una celebridad","Vas a aplicar la ley de cero compromisos y pura diversión, dejando a varios esperando. \"tranqui, después te aviso\".","Te vas a enterar de que tienes gente envidiándote a tus espaldas.","Te va a jalar un diablito al oído para que te portes mal y le vas a hacer caso sin pensarlo","Vas a andar en modo gigoló con regla estricta de cero fotos y mucha acción","Todo se va a mover rapidísimo a tu alrededor, pero tú vas a sentir que traes una vida de 100 y que te cuida tu ángel de los envidiosos.","Vas a tropezar exactamente con la misma piedra que te encanta y, lejos de llorar, vas a admitir que lo volverías a hacer","veo una racha de borrón y cuenta nueva, donde por fin se te va a salir todo el veneno atrasado y vas a andar probando todo lo que te pongan enfrente.","Vas a amanecer sintiéndote como nuevo y con una energía tan atractiva que todo va a fluir en automático, como por arte de \"sexy magic\".","Vas a entrar en modo \"lo que me den lo pruebo\", dejando atrás los miedos y entrando a planes nuevos sin darle tantas vueltas.","Vas a andar tan enfocado en ti mismo que sin querer vas a romper un par de corazones abiertos por ahí","Vas a terminar rodeado de pura gente de cinco estrellas, gozando tanto el momento que te vas a acordar de lo que hiciste hasta al día siguiente día.","Vas a comprobar que sigues sin aprender la lección, repitiendo exactamente el mismo tipo de aventuras nomás porque se sienten demasiado bien.","vas a tener un flechazo tan fuerte y intenso que te va a volar la cabeza por completo y te va a dejar haciendo cualquier cosa por esa persona","Vas a andar flotando en las nubes, completamente obsesionado con una carita linda que te tiene en modo devoción total","Vas a sacar tu lado más intenso y juguetón, dejando el orgullo en casa y portándote como cachorrito enamorado con tal de llamar su atención.","Te va a encantar tanto cómo habla y la vibra de esa persona que vas a decir \"haría lo que fuera por ti\" sin pensarlo dos veces.","Te vas a emocionar tanto intentando lucirte que te vas a dar un buen tropezón","Vas a andar tan inflado de éxito que hasta los rucos van a estar comentando tus movimientos","Vas a traer una racha tan buena con los billetes que te vas a ir a relajar en modo zen como si estuvieras de vacaciones en Grecia.","Vas a tener reglas exclusivas donde tú sí puedes decir cualquier barbaridad con total libertad, pero a los demás les vas a marcar el alto al instante.","Alguien va a acelerar el ambiente con un solo movimiento y vas a aplicar el clásico \"vamos para afuera\" sin mirar atrás","Vas a andar tan seguro de tu suerte que te vas a sentir legendario como un Beatle, cruzando la calle sin mirar y cumpliéndote cada gusto.","Vas a empezar la noche haciéndote el malo e inalcanzable, pero en cuanto bailen apretados vas a caer derechito en sus redes como esclavo voluntario.","Si se acaba la fiesta y no tienen a dónde ir, vas a decir vamos pal auto si no hay sede con tal de seguir el cotorreo.","Te van a aplicar un \"visto en la vida real\" enfrente de todo el lugar","Te va a hipnotizar alguien con tanta actitud que vas a sentir que te quema el sol aunque todavía sea de madrugada.","Vas a descubrir que ese romance tan intenso era pura ficción, cerrando la historia antes de que siquiera empiece.","Vas a huir del frío emocional y de la rutina metiéndote en aventuras nuevas","vas a curar toda tu angustia a base de fernet con hielo","La atracción va a ir tan en serio (o tan rápido), que tu conquista va a pasar de decorar tu habitación a recibir la bendición oficial de tu mamá.","Te van a detener en la calle jurando que eres Paco y vas a repartir autógrafos","Vas a mandar un taxi pagado al otro lado de la ciudad solo para que llegue esa persona.","Vas a guardar una botella de champán para festejar un plan secreto que ni tú mismo sabes cuándo empieza.","Vas a terminar hablando un idioma inventado con tu amigo de confianza","Vas a amanecer sintiéndote horrendo frente al espejo, pero en cuanto te des tu primer respiro antiestrés se te va a quitar lo feo en automático.","Vas a cambiar las fiestas elegantes por un torneo clandestino de bingo","Te vas a meter en un agujero negro lleno de líos solo para llenar tu vacío y asegurarte de no volver a tener frío.","Vas a descubrir que esa persona que te tira tanta onda no está enamorada de ti, sino de tu estilo y de tu vibra","Vas a sufrir un poquito para juntar la lana, pero cuando te subas a un avión vas a exigir primera clase.","Vas a entrar en modo Marty McFly, metiéndote en líos temporales para salvar a tu familia y presumiendo que llevas mil años haciendo arte.","Te va a dar un ataque de estilo tan extraño que te vas a autoproclamar la persona más friki del lugar, con todo y bendición papal incluida.","Vas a pasar los días enteros comiendo caramelos y tomando Coca...                                                                                                          ...Cola"],"missions":["Baila solo en tu cuarto a todo volumen con Beto's Horns hasta que se te olvide el estrés.","Haz una lista de tres cosas que te hacen increíble y léela cada vez que dudes de ti.","no te rindas todavía, hasta Jesús tuvo un mal día.","Haz algo puramente por diversión y sin tomarte tan en serio para recordarte que tu mejor etapa apenas empieza.","Hazte un glow up a tu manera y tómate una foto sin filtros sintiéndote más fuerte que nunca.","Trágate el orgullo por un minuto y dile de frente a alguien lo que realmente sientes o extrañas, antes de quedártelo guardado.","Escribe una lista con tus metas más ambiciosas sin miedo a sonar exagerado.","Coquetea con alguien que te atraiga. No importa que no consigas nada","Haz una lista de todas las cosas que antes soñabas tener y que hoy ya forman parte de tu vida. Date un momento para reconocer cuánto has avanzado.","Atrévete a repetir una experiencia que te hizo muy feliz. No todo lo que vale la pena tiene que suceder una sola vez.","Date un gusto que normalmente considerarías demasiado lujoso o innecesario. Disfrútalo sin culpa, siempre que no comprometas tu cartera.","Tómate una selfies sin ningún filtro y súbelas presumiendo tu mejor ángulo","Haz un dab en público con total seguridad como si estuvieras reviviendo la mejor moda de la historia.","Presume un logro súper cotidiano como tender tu cama o tomar agua","Manda un mensaje diciendo \"tranqui, después te aviso\" para hacerte el misterioso","Ponte tu mejor outfit para ir al lugar más sencillo posible","Convence a tu grupo de amigos de seguir una idea completamente improvisada sin dar explicaciones.","Pide la canción más bizarra posible en una fiesta o reunión (ola mina xd)","Inventa un idioma o palabra absurda con un amigo y úsenla en público como si todos entendieran.","Finge demencia durante diez minutos sobre un pendiente aburrido antes de ponerte a resolverlo.","Mandale un mensaje que diga únicamente \"ola mina XD\" y mira qué pasa.","Reacciona con un fueguito a la historia de alguien que te guste sin escribir nada más.","Haz contacto visual intenso con alguien en una reunión hasta que sea esa persona quien aparte la mirada","Cancela un plan aburrido para alargar una buena cita o plática interesante.","Manda un audio de máximo 5 segundos diciendo \"nos vemos en un rato\"","Dile a un amigo que describa a su ligue actual solo para comprobar que no están saliendo con la misma persona.","Márcale de sorpresa a un amigo con el que lleves tiempo sin hablar solo para decirle \"¡te amo, amigo!\" y cuelga","Esconde un billete en una bolsa o pantalón que casi no uses para darle una sorpresa a tu yo del futuro","Cómprate algo totalmente innecesario que te haga feliz por puro capricho.","Haz un detox digital de al menos 4 horas sin subir historias ni revisar redes sociales.","Cena algo ligero y apaga el celular media hora antes de dormir para evitar sueños raros.","Relaja la mandíbula ahora mismo si traes estrés acumulado y respira profundo.","Saluda a los perros o mascotas que te encuentres en la calle con más respeto que a los humanos.","Si hoy sientes síndrome del impostor, escribe tres cosas en las que eres buenísimo y léelas en voz alta.","Si algo te sale fácil hoy, acéptalo sin buscarle complicaciones innecesarias.","Haz una lista de las cosas por las que rezabas hace un año y que hoy ya son parte de tu rutina.","Deja de comparar tu proceso con el de los demás en redes sociales durante todo el día.","Manda un sticker random al último chat con el que hablaste.","Escucha tu canción favorita de este álbum a todo volumen mientras te arreglas.","Haz un cumplido súper sincero y directo a alguien que admires.","Apaga las notificaciones de una app que te robe paz mental por 24 horas.","Di \"todo tiene solución\" en voz alta antes de abrir un mensaje difícil.","Escucha una canción nueva sin hacer nada más al mismo tiempo.","Ve una pelicula entera sin pararte o voltear a ver el celular.","Haz una lista de 3 personas que siempre están ahí cuando se apaga la fiesta."],"playlists":{"ARIES":{"name":"ARIES","url":"https://open.spotify.com/playlist/7m44j6IBK1NgfWQJV7J2BG?si=AdAar_ReS7i8cQFFwfHO9A"},"TAURO":{"name":"TAURO","url":"https://open.spotify.com/playlist/4RTO5y90q8Cu1PLbDwVl2T?si=i5YZanGLT4ivSclzWxTEdA"},"GÉMINIS":{"name":"GÉMINIS","url":"https://open.spotify.com/playlist/1J8OfNtDzHoimw6ovfCVOL?si=MTJOCXcWSlWWb4n0ym26HA"},"CÁNCER":{"name":"CÁNCER","url":"https://open.spotify.com/playlist/4t2M13fS9hWGeNF8lvUoWN?si=pBz54yfcTb6t0NLLMdbb8A"},"LEO":{"name":"LEO","url":"https://open.spotify.com/playlist/54woQZRZOLxXDYhtFV1TZW?si=u0A07WgKSAauE794GoTZxw"},"VIRGO":{"name":"VIRGO","url":"https://open.spotify.com/playlist/0TVlZLOcKEKlMJs5QAuUr2?si=6KO6tLCYSTu4FRYTBPAlgg"},"LIBRA":{"name":"LIBRA","url":"https://open.spotify.com/playlist/4lUPVxa0IoGC5PAW3kzPIV?si=eZsGoWuMQs6rbDakq_HoGQ"},"ESCORPIO":{"name":"ESCORPIO","url":"https://open.spotify.com/playlist/1uVBE2xrb8IjiOzIhNSoSQ?si=2yvgL9hATfiVQWVxKH3_LQ"},"SAGITARIO":{"name":"SAGITARIO","url":"https://open.spotify.com/playlist/2WyUdfdV5chuS8pMLf0hwc?si=zuTFBvofTzq8I1cW0ljhbw"},"CAPRICORNI":{"name":"CAPRICORNIO","url":"https://open.spotify.com/playlist/5MpHGyJbwZUtcXVWDydMxo?si=7z0knmb1SMCXaabHw2a3dw"},"ACUARIO":{"name":"ACUARIO","url":"https://open.spotify.com/playlist/1a6eEt4M7PTeN8dFXmSb9G?si=ufYmx9aDRhmPfVD_5wLLEg"},"PISCIS":{"name":"PISCIS","url":"https://open.spotify.com/playlist/2w8REHJpBK1SywB0FB1Vhr?si=3j2O0E5lQhS4brAskn18cg"},"CAPRICORNIO":{"name":"CAPRICORNIO","url":"https://open.spotify.com/playlist/5MpHGyJbwZUtcXVWDydMxo?si=7z0knmb1SMCXaabHw2a3dw"}}};
   const $ = (id) => document.getElementById(id);
-  const tracks = [
-    { title: "DUMBAI", album: "BAÑO MARÍA" },
-    { title: "BABY GANGSTA", album: "BAÑO MARÍA" },
-    { title: "MI DESEO", album: "BAÑO MARÍA" },
-    { title: "OLA MINA XD", album: "BAÑO MARÍA" },
-    { title: "BAD BITCH", album: "BAÑO MARÍA" },
-    { title: "EL ÚNICO", album: "PAPOTA" },
-    { title: "SUPERSÓNICO", album: "PAPOTA" },
-    { title: "#TETAS", album: "PAPOTA" },
-    { title: "RE FORRO", album: "PAPOTA" }
-  ];
-
-  const predictions = [
-    "Vas a encontrar una oportunidad inesperada cuando te animes a salir de tu zona conocida. Di que sí a algo que te dé curiosidad.",
-    "2027 te pide elegirte sin pedir disculpas. Lo que construyas con paciencia va a tener más fuerza que cualquier atajo.",
-    "Se viene una etapa de conexiones nuevas, ideas raras y planes espontáneos. Mantén cerca a la gente con quien puedes ser tú.",
-    "Este año toca cerrar pestañas mentales. No todo merece una respuesta; guarda tu energía para lo que sí te emociona.",
-    "Tu creatividad va a abrir una puerta. Hazle caso a esa idea que llevas tiempo posponiendo y empieza aunque sea en pequeño.",
-    "El cambio de escenario te va a hacer bien. Una conversación o un viaje puede darte la perspectiva que necesitabas."
-  ];
-  const missions = [
-    "Haz espacio para una aventura que no estaba en tus planes.",
-    "Termina algo que empezaste por ti, no por demostrarle nada a nadie.",
-    "Conoce un lugar nuevo y deja que te sorprenda.",
-    "Cuida tus límites con el mismo entusiasmo con el que persigues tus sueños.",
-    "Comparte una idea antes de sentir que está perfecta.",
-    "Atrévete a cambiar de opinión cuando algo ya no vaya contigo."
-  ];
+  let currentResult = null;
 
   function zodiac(month, day) {
-    const signs = [
-      ["Capricornio", [1, 19]], ["Acuario", [2, 18]], ["Piscis", [3, 20]],
-      ["Aries", [4, 19]], ["Tauro", [5, 20]], ["Géminis", [6, 20]],
-      ["Cáncer", [7, 22]], ["Leo", [8, 22]], ["Virgo", [9, 22]],
-      ["Libra", [10, 22]], ["Escorpio", [11, 21]], ["Sagitario", [12, 21]]
+    const dates = [
+      ["Capricornio", 1, 19], ["Acuario", 2, 18], ["Piscis", 3, 20],
+      ["Aries", 4, 19], ["Tauro", 5, 20], ["Géminis", 6, 20],
+      ["Cáncer", 7, 22], ["Leo", 8, 22], ["Virgo", 9, 22],
+      ["Libra", 10, 22], ["Escorpio", 11, 21], ["Sagitario", 12, 21]
     ];
-    const previous = (month === 1) ? "Capricornio" : signs[month - 2][0];
-    return day <= signs[month - 1][1][1] ? signs[month - 1][0] : (month === 12 ? "Capricornio" : signs[month][0]);
+    if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Capricornio";
+    if (month === 1 || (month === 2 && day <= 18)) return "Acuario";
+    if (month === 2 || (month === 3 && day <= 20)) return "Piscis";
+    if (month === 3 || (month === 4 && day <= 19)) return "Aries";
+    if (month === 4 || (month === 5 && day <= 20)) return "Tauro";
+    if (month === 5 || (month === 6 && day <= 20)) return "Géminis";
+    if (month === 6 || (month === 7 && day <= 22)) return "Cáncer";
+    if (month === 7 || (month === 8 && day <= 22)) return "Leo";
+    if (month === 8 || (month === 9 && day <= 22)) return "Virgo";
+    if (month === 9 || (month === 10 && day <= 22)) return "Libra";
+    if (month === 10 || (month === 11 && day <= 21)) return "Escorpio";
+    return "Sagitario";
   }
 
   function hash(text) {
@@ -203,7 +228,31 @@
       value ^= text.charCodeAt(i);
       value = Math.imul(value, 16777619);
     }
-    return value >>> 0;
+    return (value >>> 0).toString(36);
+  }
+
+  function shuffle(array) {
+    const copy = array.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function drawWithoutRepeat(type, pool, identity) {
+    if (!pool.length) return null;
+    const key = "oracle2027_" + type + "_" + hash(identity);
+    try {
+      let bag = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!Array.isArray(bag) || bag.some(i => !Number.isInteger(i) || i < 0 || i >= pool.length)) bag = [];
+      if (!bag.length) bag = shuffle(pool.map((_, i) => i));
+      const picked = bag.pop();
+      localStorage.setItem(key, JSON.stringify(bag));
+      return pool[picked];
+    } catch (error) {
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
   }
 
   $("oracleForm").addEventListener("submit", (event) => {
@@ -225,27 +274,45 @@
       return;
     }
 
-    const seed = hash((nick + "|" + birthValue + "|" + city).toLowerCase());
-    const track = tracks[seed % tracks.length];
     const sign = zodiac(birth.getMonth() + 1, birth.getDate());
-    const number = (seed % 99) + 1;
-    const prediction = predictions[(seed >>> 3) % predictions.length];
-    const mission = missions[(seed >>> 6) % missions.length];
+    const identity = (nick + "|" + birthValue + "|" + city).toLowerCase();
+    const track = drawWithoutRepeat("track", DATA.tracks, identity);
+    const prediction = drawWithoutRepeat("prediction", DATA.predictions, identity);
+    const mission = drawWithoutRepeat("mission", DATA.missions, identity);
+    const number = Math.floor(Math.random() * 1000) + 1;
+    const playlist = DATA.playlists[sign.toLocaleUpperCase("es-MX")] || DATA.playlists[sign.toUpperCase()];
+
+    if (!track || !prediction || !mission) {
+      error.textContent = "No se pudo generar el oráculo. Revisa las listas de datos.";
+      return;
+    }
 
     $("resultNick").textContent = nick;
-    $("resultCity").textContent = city;
-    $("resultSign").textContent = sign;
     $("resultNumber").textContent = number;
     $("resultPrediction").textContent = prediction;
     $("resultMission").textContent = mission;
-    $("oracleUser").textContent = nick.toUpperCase().slice(0, 18) + ".LOG";
     $("songTitle").textContent = track.title;
+    $("artistName").textContent = track.artist;
     $("albumName").textContent = track.album;
-    $("coverImg").innerHTML = "CA7RIEL<br>&amp; PACO<br><small>" + track.album + "</small>";
-    $("spotifyLink").href = "https://open.spotify.com/search/" + encodeURIComponent("CA7RIEL Paco Amoroso " + track.title);
+    $("identityLine").textContent = nick + " · " + sign + " · " + city;
+    $("songSpotifyLink").href = track.url;
+    $("playlistSpotifyLink").href = playlist && playlist.url ? playlist.url : "https://open.spotify.com/";
+    $("playlistSpotifyLink").setAttribute("aria-label", "Escuchar playlist zodiacal de " + sign);
+    const cover = $("coverImg");
+    if (track.cover) {
+      cover.src = track.cover;
+      cover.alt = "Portada de " + track.album;
+      cover.style.display = "block";
+      cover.onerror = () => { cover.removeAttribute("src"); cover.style.display = "none"; };
+    } else {
+      cover.removeAttribute("src");
+      cover.style.display = "none";
+    }
+
     const age = today.getFullYear() - birth.getFullYear() -
       ((today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) ? 1 : 0);
     $("ageStatus").textContent = age + " YEARS · " + sign.toUpperCase();
+    currentResult = { nick, city, sign, number, track, prediction, mission };
 
     $("stepLogin").hidden = true;
     $("stepPlayer").hidden = false;
@@ -263,21 +330,104 @@
   $("restartBtn").addEventListener("click", restart);
   $("closeBtn").addEventListener("click", restart);
 
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, font) {
+    ctx.font = font;
+    const words = String(text).split(/\s+/);
+    let line = "";
+    const lines = [];
+    for (const word of words) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else line = test;
+    }
+    if (line) lines.push(line);
+    lines.forEach((part, i) => ctx.fillText(part, x, y + i * lineHeight));
+    return y + lines.length * lineHeight;
+  }
+
+  async function createShareImage() {
+    await document.fonts.ready;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#008080"; ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = "#c0c0c0"; ctx.fillRect(54, 54, 972, 1242);
+    ctx.fillStyle = "#fff"; ctx.fillRect(54, 54, 972, 8); ctx.fillRect(54, 54, 8, 1242);
+    ctx.fillStyle = "#000"; ctx.fillRect(1018, 54, 8, 1242); ctx.fillRect(54, 1288, 972, 8);
+    ctx.fillStyle = "#000080"; ctx.fillRect(70, 70, 940, 72);
+    ctx.fillStyle = "#fff"; ctx.font = '24px "Press Start 2P"';
+    ctx.fillText("CA7RIEL Y PACO AMOROSO HQ", 94, 116);
+    ctx.fillStyle = "#000"; ctx.font = '22px "Press Start 2P"';
+    ctx.fillText("ORACULO 2027", 88, 190);
+    ctx.fillStyle = "#fff"; ctx.font = '28px "VT323"';
+    ctx.fillText("TU ORACULO PARA 2027", 88, 235);
+
+    const img = $("coverImg");
+    if (img && img.complete && img.naturalWidth) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(img, 88, 275, 260, 260);
+    } else {
+      ctx.fillStyle = "#222"; ctx.fillRect(88, 275, 260, 260);
+      ctx.fillStyle = "#fff"; ctx.font = '18px "Press Start 2P"'; ctx.fillText("NO COVER", 118, 410);
+    }
+
+    const r = currentResult;
+    ctx.fillStyle = "#000"; ctx.font = '42px "VT323"';
+    wrapCanvasText(ctx, r.track.title, 390, 320, 560, 48, '42px "VT323"');
+    ctx.font = '30px "VT323"'; ctx.fillText(r.track.artist, 390, 374);
+    ctx.font = '26px "VT323"'; wrapCanvasText(ctx, r.track.album, 390, 416, 560, 32, '26px "VT323"');
+
+    ctx.fillStyle = "#075c07"; ctx.font = '24px "VT323"';
+    wrapCanvasText(ctx, r.nick + " · " + r.sign + " · " + r.city, 88, 590, 890, 32, '24px "VT323"');
+    ctx.fillStyle = "#fff"; ctx.fillRect(88, 630, 904, 2);
+    ctx.fillStyle = "#000080"; ctx.font = '26px "Press Start 2P"';
+    ctx.fillText("HOLA, " + r.nick.toUpperCase().slice(0, 20), 88, 690);
+    ctx.fillStyle = "#000"; ctx.font = '30px "VT323"';
+    ctx.fillText("Esta es tu señal para el 2027.", 88, 740);
+    ctx.font = '27px "VT323"';
+    ctx.fillText("TU NUMERO DE LA SUERTE: " + r.number, 88, 800);
+
+    ctx.fillStyle = "#000080"; ctx.font = '22px "Press Start 2P"';
+    ctx.fillText("TU PREDICCION", 88, 865);
+    ctx.fillStyle = "#000"; 
+    let y = wrapCanvasText(ctx, r.prediction, 88, 910, 900, 34, '27px "VT323"');
+    y += 28;
+    ctx.fillStyle = "#000080"; ctx.font = '22px "Press Start 2P"';
+    ctx.fillText("TU MISION DEL ANO", 88, y);
+    y = wrapCanvasText(ctx, r.mission, 88, y + 45, 900, 34, '27px "VT323"');
+    ctx.fillStyle = "#000"; ctx.font = '24px "VT323"';
+    ctx.fillText("✦ El futuro no está escrito. ✦", 88, Math.min(y + 55, 1220));
+    ctx.font = '18px "Press Start 2P"';
+    ctx.fillText("@karlovast", 88, 1260);
+    ctx.textAlign = "right"; ctx.fillText("@ca7rielypacoamorosohq", 992, 1260); ctx.textAlign = "left";
+
+    return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
+  }
+
   $("shareBtn").addEventListener("click", async () => {
-    const text = `Mi Oráculo 2027 de CA7RIEL & Paco Amoroso HQ: ${$("songTitle").textContent}, signo ${$("resultSign").textContent}, número de la suerte ${$("resultNumber").textContent}.`;
     const status = $("shareStatus");
+    if (!currentResult) return;
+    status.textContent = "Generando tu imagen...";
     try {
-      if (navigator.share) {
-        await navigator.share({ title: "Mi Oráculo 2027", text });
-        status.textContent = "¡Resultado compartido!";
-      } else if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        status.textContent = "¡Copiado! Ya puedes pegar tu resultado.";
+      const blob = await createShareImage();
+      if (!blob) throw new Error("No se pudo crear la imagen.");
+      const file = new File([blob], "mi-oraculo-2027.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        await navigator.share({ title: "Mi Oráculo 2027", files: [file] });
+        status.textContent = "¡Imagen lista para compartir!";
       } else {
-        status.textContent = "Tu resultado: " + text;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "mi-oraculo-2027.png"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        status.textContent = "¡Tu imagen se descargó!";
       }
     } catch (err) {
-      if (err.name !== "AbortError") status.textContent = "No se pudo compartir. Puedes copiar tu resultado manualmente.";
+      if (err.name !== "AbortError") status.textContent = "No se pudo generar o compartir la imagen. Intenta de nuevo.";
+      else status.textContent = "";
     }
   });
 
