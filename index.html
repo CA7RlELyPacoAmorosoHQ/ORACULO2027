@@ -39,6 +39,7 @@
   .inner-box,.group-box{margin:10px;padding:16px;border:1px solid #808080;box-shadow:inset 1px 1px 0 #fff}
   .inner-box label{display:block;font:20px "VT323",monospace;margin:15px 0 5px}
   .input95{width:100%;padding:8px 9px;font:22px "VT323",monospace;background:#fff;color:#000;border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #fff;border-bottom:2px solid #fff}
+  .input95[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;inline-size:100%;}
   .hint{font:18px/1.15 "VT323",monospace;color:#444;margin-top:6px}
   .group-box{padding:13px}
   .group-title{font:8px/1.8 "Press Start 2P",monospace;color:#333;margin:0 0 12px}
@@ -83,14 +84,15 @@
   .is-minimized{display:none!important}
   .is-maximized{max-width:calc(100vw - 170px)!important}
   @media(max-width:700px){
-    .desktop{display:block;padding:10px 10px 58px}
-    .desktop-icons{position:relative;left:auto;top:auto;bottom:auto;width:100%;height:auto;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0 auto 12px}
-    .desktop-icon{width:68px;min-height:58px;font-size:14px;gap:1px}
-    .desktop-icon svg{width:35px;height:35px}
-    .desktop-icon.folder svg{width:38px;height:34px}
-    .desktop-icon.disc svg{width:36px;height:36px}
-    .desktop-icon.recycle svg{width:34px;height:38px}
-    .app-stage{width:100%;max-width:590px;margin:0 auto;gap:12px}
+    /* En móvil, conserva el escritorio a la izquierda de la ventana */
+    .desktop{display:flex;align-items:flex-start;justify-content:center;gap:7px;padding:10px 7px 58px}
+    .desktop-icons{position:relative;left:auto;top:auto;bottom:auto;flex:0 0 62px;width:62px;height:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:7px;margin:0}
+    .desktop-icon{width:62px;min-height:54px;font-size:12px;gap:1px;line-height:1.02}
+    .desktop-icon svg,.desktop-icon img{width:34px;height:34px}
+    .desktop-icon.folder svg,.desktop-icon.folder img{width:37px;height:33px}
+    .desktop-icon.disc svg,.desktop-icon.disc img{width:34px;height:34px}
+    .desktop-icon.recycle svg,.desktop-icon.recycle img{width:32px;height:36px}
+    .app-stage{flex:1 1 auto;width:calc(100% - 69px);min-width:0;max-width:590px;margin:0;gap:12px}
     .top-slogan{font-size:10px;line-height:1.8}
     .win95{width:100%}
     .inner-box,.group-box{margin:7px;padding:11px}
@@ -111,7 +113,11 @@
     .is-maximized{max-width:100%!important}
   }
   @media(max-width:390px){
-    .desktop-icon{width:58px;font-size:12px}
+    .desktop{gap:5px;padding-left:5px;padding-right:5px}
+    .desktop-icons{flex-basis:54px;width:54px;gap:6px}
+    .desktop-icon{width:54px;min-height:51px;font-size:11px}
+    .app-stage{width:calc(100% - 59px)}
+    .input95[type="date"]{width:100%;min-width:0;max-width:100%;font-size:18px;padding-left:5px;padding-right:5px}
     .top-slogan{font-size:8px}
     .inner-box label{font-size:18px}
     .input95{font-size:20px}
