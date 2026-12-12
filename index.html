@@ -8,191 +8,250 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --teal:#008080; --silver:#c0c0c0; --navy:#000080; --blue:#1084d0; }
-  body {
-    background:var(--teal); color:#000; min-height:100vh; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; padding:24px 14px 48px;
-    font-family:"VT323","Courier New",monospace; font-size:20px;
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--teal:#008080;--silver:#c0c0c0;--navy:#000080;--blue:#1084d0}
+  html,body{min-height:100%;width:100%}
+  body{min-height:100vh;background:var(--teal);color:#000;font-family:"VT323","Courier New",monospace;font-size:22px;overflow-x:hidden;padding:0 0 48px}
+  .desktop{min-height:100vh;position:relative;padding:26px 18px 58px;display:flex;align-items:center;justify-content:center}
+  .desktop-icons{position:fixed;left:18px;top:26px;bottom:52px;width:112px;display:flex;flex-direction:column;align-items:center;gap:18px;z-index:2}
+  .desktop-icon{width:100%;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center;font:16px/1.05 "VT323",monospace;text-shadow:1px 2px #000;user-select:none}
+  .desktop-icon svg,.desktop-icon img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.35))}
+  .desktop-icon.folder svg,.desktop-icon.folder img{width:58px;height:52px}
+  .desktop-icon.disc svg,.desktop-icon.disc img{width:54px;height:54px}
+  .desktop-icon.recycle svg,.desktop-icon.recycle img{width:52px;height:58px}
+  .secret-folder{display:none}
+  #desktop.desktop-closed .secret-folder{display:flex}
+  .app-stage{width:min(680px,calc(100% - 150px));margin-left:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:3}
+  .top-slogan{color:#fff;font:12px/1.9 "Press Start 2P",monospace;text-align:center;text-shadow:2px 2px #000;letter-spacing:.1px;margin:0 0 2px}
+  .win95{width:100%;background:var(--silver);padding:4px;border-top:3px solid #fff;border-left:3px solid #fff;border-right:3px solid #000;border-bottom:3px solid #000;box-shadow:inset -1px -1px 0 #808080,6px 6px 0 rgba(0,0,0,.42)}
+  .titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:8px 9px;display:flex;justify-content:space-between;align-items:center;font:8px/1.5 "Press Start 2P",monospace;min-height:36px;gap:8px}
+  .titlebar>span:first-child{line-height:1.7;overflow-wrap:anywhere}
+  .title-btns{display:flex;gap:4px;flex-shrink:0}
+  .tbtn{background:var(--silver);color:#000;width:23px;height:21px;text-align:center;font:bold 13px/18px Arial,sans-serif;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #000;border-bottom:2px solid #000;cursor:pointer}
+  .tbtn:active{border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #fff;border-bottom:2px solid #fff}
+  .menubar{display:flex;gap:17px;padding:6px 10px;font:18px "VT323",monospace;border-bottom:1px solid #808080}
+  .menubar span::first-letter{text-decoration:underline}
+  .btn95{background:var(--silver);color:#000;font:8px/1.7 "Press Start 2P",monospace;padding:11px 13px;cursor:pointer;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #000;border-bottom:2px solid #000;box-shadow:inset -1px -1px 0 #808080;touch-action:manipulation}
+  .btn95:active{border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #fff;border-bottom:2px solid #fff}
+  .btn95:focus-visible,input:focus-visible{outline:2px dotted #000080;outline-offset:2px}
+  .inner-box,.group-box{margin:10px;padding:16px;border:1px solid #808080;box-shadow:inset 1px 1px 0 #fff}
+  .inner-box label{display:block;font:20px "VT323",monospace;margin:15px 0 5px}
+  .input95{width:100%;padding:8px 9px;font:22px "VT323",monospace;background:#fff;color:#000;border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #fff;border-bottom:2px solid #fff}
+  .hint{font:18px/1.15 "VT323",monospace;color:#444;margin-top:6px}
+  .group-box{padding:13px}
+  .group-title{font:8px/1.8 "Press Start 2P",monospace;color:#333;margin:0 0 12px}
+  .player-top{display:flex;gap:16px;align-items:center}
+  .cover-wrap{position:relative;width:124px;height:108px;flex-shrink:0}
+  .album-img{width:104px;height:104px;object-fit:cover;border:2px solid #000;position:relative;z-index:2;background:#222;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;font:8px/1.6 "Press Start 2P",monospace;padding:5px;image-rendering:pixelated;filter:saturate(.82) contrast(1.06)}
+  .cd-ring{width:90px;height:90px;border-radius:50%;position:absolute;right:0;top:7px;z-index:1;background:conic-gradient(#ccc,#fff,#8cf,#f9e,#cfa,#fff,#bbb);border:2px solid #333;display:flex;align-items:center;justify-content:center}
+  .cd-ring::after{content:"";width:25px;height:25px;border-radius:50%;background:var(--silver);border:2px solid #555}
+  .song-info{flex:1;min-width:0}
+  .song-name{font:27px/1.08 "VT323",monospace;margin-bottom:7px;overflow-wrap:anywhere}
+  .artist-label{font:21px/1.1 "VT323",monospace}
+  .album-label{font:19px/1.1 "VT323",monospace;color:#333;margin:5px 0 8px}
+  .status-dot-line{font:21px/1.12 "VT323",monospace;display:flex;align-items:flex-start;gap:5px;color:#000;overflow-wrap:anywhere}
+  .green-box{display:none}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .cta{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 9px;background:var(--navy);color:#fff;text-align:center;text-decoration:none;font:7px/1.65 "Press Start 2P",monospace;border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #000;border-bottom:2px solid #000;box-shadow:inset -1px -1px 0 #555}
+  .cta:hover{background:var(--blue)}
+  .cta:focus-visible{outline:2px dotted #000;outline-offset:3px}
+  .oracle-panel{background:#fff;border-top:2px solid #808080;border-left:2px solid #808080;border-right:2px solid #fff;border-bottom:2px solid #fff;margin:9px}
+  .oracle-header{background:var(--silver);border-bottom:1px solid #808080;padding:8px 10px;font:8px "Press Start 2P",monospace;display:flex;justify-content:space-between;gap:8px}
+  .oracle-body{padding:15px;font:22px/1.25 "VT323",monospace;background:#faf9f5}
+  .oracle-body p+p{margin-top:9px}
+  .oracle-body strong{color:var(--navy);font-weight:normal}
+  .oracle-intro{margin-bottom:12px}
+  .oracle-body .hint{font-size:19px;margin-top:16px;color:#222}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:11px 9px 8px}
+  .actions .btn95{flex:1;min-width:150px;min-height:48px}
+  .bottom-status{margin:7px 9px 5px;display:flex;gap:5px;font:18px "VT323",monospace}
+  .s-cell{border-top:1px solid #808080;border-left:1px solid #808080;border-right:1px solid #fff;border-bottom:1px solid #fff;padding:5px 8px;display:flex;align-items:center;gap:5px;flex:1;min-width:0;overflow-wrap:anywhere}
+  .creator-signature{color:#fff;font:8px "Press Start 2P",monospace;margin:0;text-shadow:1px 1px #000;opacity:.95;text-align:center}
+  .taskbar{position:fixed;bottom:0;left:0;right:0;height:44px;background:var(--silver);border-top:3px solid #fff;display:flex;align-items:center;gap:9px;padding:4px 9px;z-index:50;font:18px "VT323",monospace;box-shadow:0 -1px 0 #808080}
+  .start-button{height:32px;padding:2px 9px;background:var(--silver);border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #000;border-bottom:2px solid #000;font:bold 18px "VT323",monospace;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .start-flag{width:23px;height:22px;object-fit:contain;image-rendering:pixelated}
+  .task-app{height:32px;min-width:0;flex:1;max-width:440px;padding:3px 8px;background:#d4d0c8;border-top:1px solid #808080;border-left:1px solid #808080;border-right:1px solid #fff;border-bottom:1px solid #fff;display:flex;align-items:center;gap:7px;text-align:left;font:18px "VT323",monospace;cursor:pointer;overflow:hidden}
+  .task-app.active{border-top:2px solid #404040;border-left:2px solid #404040;border-right:1px solid #fff;border-bottom:1px solid #fff;background:#bdbdbd}
+  .task-app span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-app img{width:25px;height:23px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+  .tray{margin-left:auto;display:flex;align-items:center;gap:8px;border-top:1px solid #808080;border-left:1px solid #808080;border-right:1px solid #fff;border-bottom:1px solid #fff;padding:3px 7px;height:32px;white-space:nowrap}
+  .speaker{border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center}.speaker img{width:25px;height:24px;object-fit:contain;image-rendering:pixelated}
+  .clock{font:18px "VT323",monospace}
+  .error{color:#900;font:18px "VT323",monospace;margin-top:9px;min-height:15px}
+  [hidden]{display:none!important}
+  .is-minimized{display:none!important}
+  .is-maximized{max-width:calc(100vw - 170px)!important}
+  @media(max-width:700px){
+    .desktop{display:block;padding:10px 10px 58px}
+    .desktop-icons{position:relative;left:auto;top:auto;bottom:auto;width:100%;height:auto;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0 auto 12px}
+    .desktop-icon{width:68px;min-height:58px;font-size:14px;gap:1px}
+    .desktop-icon svg{width:35px;height:35px}
+    .desktop-icon.folder svg{width:38px;height:34px}
+    .desktop-icon.disc svg{width:36px;height:36px}
+    .desktop-icon.recycle svg{width:34px;height:38px}
+    .app-stage{width:100%;max-width:590px;margin:0 auto;gap:12px}
+    .top-slogan{font-size:10px;line-height:1.8}
+    .win95{width:100%}
+    .inner-box,.group-box{margin:7px;padding:11px}
+    .menubar{gap:12px;font-size:16px}
+    .titlebar{font-size:7px}
+    .song-name{font-size:23px}
+    .artist-label,.status-dot-line{font-size:18px}
+    .album-label{font-size:17px}
+    .oracle-body{font-size:20px}
+    .cta-row{grid-template-columns:1fr}
+    .cta{min-height:48px;font-size:7px}
+    .creator-signature{font-size:7px}
+    .taskbar{gap:5px;padding:3px 5px;height:42px}
+    .start-button{font-size:16px;padding:2px 6px}
+    .task-app{font-size:15px;padding:3px 5px}
+    .tray{gap:5px;padding:3px 5px}
+    .clock{font-size:16px}
+    .is-maximized{max-width:100%!important}
   }
-  .top-slogan {
-    color:#fff; font:10px/2 "Press Start 2P",monospace; text-align:center;
-    text-shadow:2px 2px 0 #000; margin:0 0 18px; letter-spacing:.1px;
-  }
-  .win95 {
-    width:100%; max-width:490px; background:var(--silver); padding:3px;
-    border-top:2px solid #fff; border-left:2px solid #fff;
-    border-right:2px solid #000; border-bottom:2px solid #000;
-    box-shadow:inset -1px -1px 0 #808080,5px 5px 0 rgba(0,0,0,.42);
-  }
-  .titlebar {
-    background:linear-gradient(90deg,#000080,#1084d0); color:#fff; padding:7px 8px;
-    display:flex; justify-content:space-between; align-items:center;
-    font:8px "Press Start 2P",monospace; min-height:29px; gap:8px;
-  }
-  .titlebar > span:first-child { line-height:1.7; }
-  .title-btns { display:flex; gap:3px; flex-shrink:0; }
-  .tbtn {
-    background:var(--silver); color:#000; width:19px; height:17px; text-align:center;
-    font:bold 11px/14px Arial,sans-serif; border-top:1px solid #fff;
-    border-left:1px solid #fff; border-right:1px solid #000; border-bottom:1px solid #000;
-  }
-  .menubar { display:flex; gap:14px; padding:5px 8px; font:16px "VT323",monospace; border-bottom:1px solid #808080; }
-  .menubar span::first-letter { text-decoration:underline; }
-  .btn95 {
-    background:var(--silver); color:#000; font:7px/1.7 "Press Start 2P",monospace;
-    padding:10px 11px; cursor:pointer; border-top:2px solid #fff; border-left:2px solid #fff;
-    border-right:2px solid #000; border-bottom:2px solid #000;
-    box-shadow:inset -1px -1px 0 #808080; touch-action:manipulation;
-  }
-  .btn95:active { border-top:2px solid #000; border-left:2px solid #000; border-right:2px solid #fff; border-bottom:2px solid #fff; }
-  .btn95:focus-visible,input:focus-visible { outline:2px dotted #000080; outline-offset:2px; }
-  .inner-box,.group-box { margin:9px; padding:13px; border:1px solid #808080; box-shadow:inset 1px 1px 0 #fff; }
-  .inner-box label { display:block; font:18px "VT323",monospace; margin:13px 0 4px; }
-  .input95 {
-    width:100%; padding:7px 8px; font:20px "VT323",monospace; background:#fff; color:#000;
-    border-top:2px solid #000; border-left:2px solid #000; border-right:2px solid #fff; border-bottom:2px solid #fff;
-  }
-  .hint { font:16px/1.15 "VT323",monospace; color:#444; margin-top:5px; }
-  .group-box { padding:10px; }
-  .group-title { font:7px/1.8 "Press Start 2P",monospace; color:#333; margin:0 0 10px; }
-  .player-top { display:flex; gap:14px; align-items:center; }
-  .cover-wrap { position:relative; width:112px; height:98px; flex-shrink:0; }
-  .album-img {
-    width:94px; height:94px; object-fit:cover; border:2px solid #000; position:relative; z-index:2;
-    background:#222; display:flex; align-items:center; justify-content:center; color:#fff;
-    text-align:center; font:8px/1.6 "Press Start 2P",monospace; padding:5px;
-    image-rendering:pixelated; filter:saturate(.82) contrast(1.06);
-  }
-  .cd-ring {
-    width:82px; height:82px; border-radius:50%; position:absolute; right:0; top:7px; z-index:1;
-    background:conic-gradient(#ccc,#fff,#8cf,#f9e,#cfa,#fff,#bbb); border:2px solid #333;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .cd-ring::after { content:""; width:23px; height:23px; border-radius:50%; background:var(--silver); border:2px solid #555; }
-  .song-info { flex:1; min-width:0; }
-  .song-name { font:24px/1.1 "VT323",monospace; margin-bottom:4px; overflow-wrap:anywhere; }
-  .artist-label { font:18px/1.1 "VT323",monospace; }
-  .album-label { font:16px/1.1 "VT323",monospace; color:#444; margin:4px 0 7px; }
-  .status-dot-line { font:16px/1.15 "VT323",monospace; display:flex; align-items:flex-start; gap:5px; color:#075c07; overflow-wrap:anywhere; }
-  .green-box { width:9px; height:9px; background:#00a800; border:1px solid #004400; display:inline-block; flex-shrink:0; margin-top:4px; }
-  .oracle-panel { background:#fff; border-top:2px solid #808080; border-left:2px solid #808080; border-right:2px solid #fff; border-bottom:2px solid #fff; margin:8px; }
-  .oracle-header {
-    background:var(--silver); border-bottom:1px solid #808080; padding:7px 8px;
-    font:7px "Press Start 2P",monospace; display:flex; justify-content:space-between; gap:8px;
-  }
-  .oracle-body { padding:13px; font:20px/1.25 "VT323",monospace; background:#faf9f5; }
-  .oracle-body p + p { margin-top:8px; }
-  .oracle-body strong { color:var(--navy); font-weight:normal; }
-  .oracle-intro { margin-bottom:10px; }
-  .oracle-body .hint { font-size:16px; margin-top:13px; color:#555; }
-  .cta-row { display:grid; grid-template-columns:1fr; gap:8px; margin-top:11px; }
-  .cta {
-    display:block; padding:10px 8px; background:var(--navy); color:#fff; text-align:center;
-    text-decoration:none; font:7px/1.7 "Press Start 2P",monospace;
-    border-top:2px solid #fff; border-left:2px solid #fff; border-right:2px solid #000; border-bottom:2px solid #000;
-  }
-  .cta:hover { background:var(--blue); }
-  .cta:focus-visible { outline:2px dotted #000; outline-offset:3px; }
-  .actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 8px 8px; }
-  .actions .btn95 { flex:1; min-width:120px; }
-  .bottom-status { margin:6px 8px 4px; display:flex; gap:4px; font:16px "VT323",monospace; }
-  .s-cell {
-    border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #fff;
-    border-bottom:1px solid #fff; padding:4px 6px; display:flex; align-items:center; gap:5px; flex:1; min-width:0;
-    overflow-wrap:anywhere;
-  }
-  .creator-signature { color:#fff; font:7px "Press Start 2P",monospace; margin:15px 0 4px; text-shadow:1px 1px #000; opacity:.9; }
-  .taskbar {
-    position:fixed; bottom:0; left:0; right:0; height:30px; background:var(--silver); border-top:2px solid #fff;
-    display:flex; justify-content:space-between; align-items:center; padding:2px 7px; z-index:50;
-    font:16px "VT323",monospace;
-  }
-  .task-app-name { font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:70%; }
-  .clock { border:1px inset #fff; padding:2px 7px; }
-  .error { color:#900; font:16px "VT323",monospace; margin-top:8px; min-height:15px; }
-  [hidden] { display:none !important; }
-  @media(min-width:440px) { .cta-row { grid-template-columns:1fr 1fr; } }
-  @media(max-width:390px) {
-    .top-slogan { font-size:8px; }
-    .inner-box { padding:10px; }
-    .song-name { font-size:21px; }
-    .player-top { gap:9px; }
-    .cover-wrap { width:100px; }
-    .album-img { width:86px; height:86px; }
-    .titlebar { font-size:7px; }
-    .oracle-header { font-size:6px; }
-    .btn95,.cta { font-size:6px; }
+  @media(max-width:390px){
+    .desktop-icon{width:58px;font-size:12px}
+    .top-slogan{font-size:8px}
+    .inner-box label{font-size:18px}
+    .input95{font-size:20px}
+    .song-name{font-size:21px}
+    .player-top{gap:9px}
+    .cover-wrap{width:98px}
+    .album-img{width:84px;height:84px}
+    .cd-ring{width:76px;height:76px}
+    .titlebar{font-size:6px}
+    .oracle-header{font-size:6px}
+    .btn95{font-size:6px}
+    .task-app{max-width:44vw}
+    .start-button{font-size:14px}
+    .tray{gap:3px}
   }
 </style>
+
 </head>
+
 <body>
-  <div class="top-slogan">Tu oráculo para 2027,<br>registrado.</div>
-
-  <main class="win95" id="stepLogin">
-    <div class="titlebar"><span>💿 CA7RIEL Y PACO AMOROSO HQ</span><div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">X</span></div></div>
-    <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
-    <form class="inner-box" id="oracleForm">
-      <div style="font:7px/1.8 'Press Start 2P',monospace;color:#000080;margin-bottom:8px;">CA7RIEL Y PACO AMOROSO HQ · ORÁCULO 2027</div>
-      <p style="font:18px/1.2 'VT323',monospace;color:#333;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
-      <label for="userNick">Screen Name (Nombre o Nick):</label>
-      <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" maxlength="32" autocomplete="nickname" required>
-      <label for="userBirth">Fecha de nacimiento:</label>
-      <input type="date" id="userBirth" class="input95" required>
-      <label for="userCity">Ciudad:</label>
-      <input type="text" id="userCity" class="input95" placeholder="Ej. Ciudad de México" maxlength="50" autocomplete="address-level2" required>
-      <div class="hint">Tus datos se usan únicamente en esta página; no se envían a ningún servidor.</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
-        <span style="font:16px 'VT323',monospace;color:#333;">● Ready to log 2027</span>
-        <button type="submit" class="btn95" id="signOnBtn">SIGN ON ►</button>
+  <div class="desktop" id="desktop">
+    <aside class="desktop-icons" aria-label="Iconos del escritorio">
+      <div class="desktop-icon">
+        <img src="icons/mi-pc.png" alt="">
+        <span>Mi PC</span>
       </div>
-      <p class="error" id="formError" role="alert" aria-live="polite"></p>
-    </form>
-  </main>
+      <div class="desktop-icon folder">
+        <img src="icons/carpeta.png" alt="">
+        <span>BAÑO MARÍA</span>
+      </div>
+      <div class="desktop-icon folder">
+        <img src="icons/carpeta.png" alt="">
+        <span>PAPOTA</span>
+      </div>
+      <div class="desktop-icon folder">
+        <img src="icons/carpeta.png" alt="">
+        <span>FREE SPIRITS</span>
+      </div>
+      <div class="desktop-icon folder secret-folder" aria-hidden="true">
+        <img src="icons/carpeta.png" alt="">
+        <span>TOP OF THE HILLS</span>
+      </div>
+      <div class="desktop-icon disc">
+        <img src="icons/musica.png" alt="">
+        <span>Música</span>
+      </div>
+      <div class="desktop-icon recycle">
+        <img src="icons/papelera.png" alt="">
+        <span>Papelera<br>de reciclaje</span>
+      </div>
+</aside>
 
-  <main class="win95" id="stepPlayer" hidden>
-    <div class="titlebar"><span>💿 CA7RIEL Y PACO AMOROSO HQ</span><div class="title-btns"><span class="tbtn">_</span><span class="tbtn">□</span><button class="tbtn" id="closeBtn" type="button" aria-label="Cerrar">X</button></div></div>
-    <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
+    <div class="app-stage" id="appStage">
+      <div class="top-slogan" id="topSlogan">Tu señal para el 2027<br>está lista.</div>
 
-    <section class="group-box">
-      <div class="group-title">NOW PLAYING · TU ROLA 2027</div>
-      <div class="player-top">
-        <div class="cover-wrap"><img id="coverImg" class="album-img" alt="Portada del álbum"><div class="cd-ring"></div></div>
-        <div class="song-info">
-          <div class="song-name" id="songTitle">DUMBAI</div>
-          <div class="artist-label" id="artistName">CA7RIEL &amp; Paco Amoroso</div>
-          <div class="album-label" id="albumName">BAÑO MARIA</div>
-          <div class="status-dot-line"><span class="green-box"></span><span id="identityLine">NOMBRE · SIGNO · CIUDAD</span></div>
+      <main class="win95" id="stepLogin">
+        <div class="titlebar">
+          <span>@CA7RIELYPACOAMOROSOHQ · TU FUTURO EN 2027</span>
+          <div class="title-btns">
+            <button class="tbtn" id="minLogin" type="button" aria-label="Minimizar">_</button>
+            <button class="tbtn" id="maxLogin" type="button" aria-label="Maximizar">□</button>
+            <button class="tbtn" id="closeLogin" type="button" aria-label="Cerrar">X</button>
+          </div>
         </div>
-      </div>
-      <div class="cta-row">
-        <a class="cta" id="songSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR MI CANCIÓN</a>
-        <a class="cta" id="playlistSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR MI PLAYLIST ZODIACAL</a>
-      </div>
-    </section>
+        <div class="menubar"><span>Archivo</span><span>Editar</span><span>Ver</span><span>Opciones</span><span>Ayuda</span></div>
+        <form class="inner-box" id="oracleForm">
+          <div style="font:8px/1.8 'Press Start 2P',monospace;color:#000080;margin-bottom:10px;">@CA7RIELYPACOAMOROSOHQ · TU FUTURO EN 2027</div>
+          <p style="font:20px/1.2 'VT323',monospace;color:#333;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
+          <label for="userNick">Nombre o Nick:</label>
+          <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" maxlength="32" autocomplete="nickname" required>
+          <label for="userBirth">Fecha de nacimiento:</label>
+          <input type="date" id="userBirth" class="input95" required>
+          <label for="userCity">Ciudad:</label>
+          <input type="text" id="userCity" class="input95" placeholder="Ej. Ciudad de México" maxlength="50" autocomplete="address-level2" required>
+          <div class="hint">Tus datos se usan únicamente en esta página; no se envían a ningún servidor.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;">
+            <span style="font:18px 'VT323',monospace;color:#333;">● Listo para iniciar 2027</span>
+            <button type="submit" class="btn95" id="signOnBtn">INICIAR SESIÓN ►</button>
+          </div>
+          <p class="error" id="formError" role="alert" aria-live="polite"></p>
+        </form>
+      </main>
 
-    <section class="oracle-panel">
-      <div class="oracle-header"><span>✦ ORÁCULO 2027</span><span>ONLINE</span></div>
-      <div class="oracle-body">
-        <p class="oracle-intro">Hola, <strong id="resultNick">player</strong>.<br>Esta es tu señal para el 2027.</p>
-        <p><strong>Tu número de la suerte:</strong> <span id="resultNumber"></span></p>
-        <p><strong>Tu predicción:</strong> <span id="resultPrediction"></span></p>
-        <p><strong>Tu misión del año:</strong> <span id="resultMission"></span></p>
-        <p class="hint">✦ El futuro no está escrito. ✦</p>
-      </div>
-    </section>
-
-    <div class="actions">
-      <button class="btn95" type="button" id="shareBtn">↗ SHARE RESULT</button>
-      <button class="btn95" type="button" id="restartBtn">↶ START OVER</button>
+      <main class="win95" id="stepPlayer" hidden>
+        <div class="titlebar">
+          <span>@CA7RIELYPACOAMOROSOHQ · MI 2027</span>
+          <div class="title-btns">
+            <button class="tbtn" id="minPlayer" type="button" aria-label="Minimizar">_</button>
+            <button class="tbtn" id="maxPlayer" type="button" aria-label="Maximizar">□</button>
+            <button class="tbtn" id="closeBtn" type="button" aria-label="Cerrar">X</button>
+          </div>
+        </div>
+        <div class="menubar"><span>Archivo</span><span>Editar</span><span>Ver</span><span>Opciones</span><span>Ayuda</span></div>
+        <section class="group-box">
+          <div class="group-title">NOW PLAYING · TU ROLA 2027</div>
+          <div class="player-top">
+            <div class="cover-wrap"><img id="coverImg" class="album-img" alt="Portada del álbum"><div class="cd-ring"></div></div>
+            <div class="song-info">
+              <div class="song-name" id="songTitle">DUMBAI</div>
+              <div class="artist-label" id="artistName">CA7RIEL &amp; Paco Amoroso</div>
+              <div class="album-label" id="albumName">BAÑO MARÍA</div>
+              <div class="status-dot-line"><span id="identityLine">NOMBRE · SIGNO · CIUDAD</span></div>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a class="cta" id="songSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR MI CANCIÓN</a>
+            <a class="cta" id="playlistSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR MI PLAYLIST ZODIACAL</a>
+          </div>
+        </section>
+        <section class="oracle-panel">
+          <div class="oracle-header"><span>✦ MI 2027</span><span>ONLINE</span></div>
+          <div class="oracle-body">
+            <p class="oracle-intro">Hola, <strong id="resultNick">player</strong>.<br>Esta es tu señal para el 2027.</p>
+            <p><strong>Tu número de la suerte:</strong> <span id="resultNumber"></span></p>
+            <p><strong>Tu predicción:</strong> <span id="resultPrediction"></span></p>
+            <p><strong>Tu misión:</strong> <span id="resultMission"></span></p>
+            <p class="hint">✦ Recuerda que el futuro aún no está escrito. ✦</p>
+          </div>
+        </section>
+        <div class="actions">
+          <button class="btn95" type="button" id="shareBtn">↗ COMPARTIR RESULTADO</button>
+          <button class="btn95" type="button" id="restartBtn">↶ VOLVER A EMPEZAR</button>
+        </div>
+        <p class="error" id="shareStatus" role="status" aria-live="polite" style="margin:0 10px 8px;"></p>
+        <div class="bottom-status"><div class="s-cell" id="ageStatus">2027.exe</div></div>
+      </main>
+      <div class="creator-signature" id="creatorSignature">@karlovast</div>
     </div>
-    <p class="error" id="shareStatus" role="status" aria-live="polite" style="margin:0 10px 8px;"></p>
-    <div class="bottom-status"><div class="s-cell"><span class="green-box"></span>@ca7rielypacoamorosohq</div><div class="s-cell" id="ageStatus">2027.exe</div></div>
-  </main>
+  </div>
 
-  <div class="creator-signature">@karlovast</div>
-  <div class="taskbar"><div class="task-app-name">▣ CA7RIEL Y PACO AMOROSO HQ · ORÁCULO 2027</div><div class="clock" id="clock">14:30</div></div>
+  <div class="taskbar">
+    <div class="start-button" aria-hidden="true"><img class="start-flag" src="icons/inicio.png" alt="">Inicio</div>
+    <button class="task-app active" id="taskApp" type="button" aria-label="Mostrar ORÁCULO 2027">
+      <img src="icons/programa.png" alt=""><span>ORÁCULO 2027</span>
+    </button>
+    <div class="tray">
+      <button class="speaker" id="speakerBtn" type="button" aria-label="Silenciar sonido" aria-pressed="false"><img id="volumeIcon" src="icons/volumen.png" alt=""></button>
+      <span class="clock" id="clock">12:00</span>
+    </div>
+  </div>
 
 <script>
 (() => {
@@ -316,19 +375,92 @@
 
     $("stepLogin").hidden = true;
     $("stepPlayer").hidden = false;
+    $("topSlogan").hidden = true;
+    $("creatorSignature").hidden = true;
     $("shareStatus").textContent = "";
+    setTaskState(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  function setTaskState(active) {
+    $("taskApp").classList.toggle("active", !!active);
+    $("taskApp").setAttribute("aria-label", active ? "ORÁCULO 2027 está abierto" : "Abrir ORÁCULO 2027");
+  }
+
+  function clearMaximize() {
+    $("stepLogin").classList.remove("is-maximized");
+    $("stepPlayer").classList.remove("is-maximized");
+  }
+
   function restart() {
+    $("desktop").classList.remove("desktop-closed");
     $("stepPlayer").hidden = true;
     $("stepLogin").hidden = false;
+    $("topSlogan").hidden = false;
+    $("creatorSignature").hidden = false;
+    $("stepLogin").classList.remove("is-minimized");
+    clearMaximize();
     $("shareStatus").textContent = "";
-    $("userNick").focus();
+    setTaskState(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  function closeToDesktop() {
+    $("desktop").classList.add("desktop-closed");
+    $("stepLogin").hidden = true;
+    $("stepPlayer").hidden = true;
+    $("topSlogan").hidden = true;
+    $("creatorSignature").hidden = true;
+    clearMaximize();
+    setTaskState(false);
+  }
+
+  function minimizeCurrent() {
+    const current = $("stepPlayer").hidden ? $("stepLogin") : $("stepPlayer");
+    current.classList.add("is-minimized");
+    setTaskState(false);
+  }
+
+  function maximizeCurrent() {
+    const current = $("stepPlayer").hidden ? $("stepLogin") : $("stepPlayer");
+    current.classList.toggle("is-maximized");
+  }
+
   $("restartBtn").addEventListener("click", restart);
   $("closeBtn").addEventListener("click", restart);
+  $("closeLogin").addEventListener("click", closeToDesktop);
+  $("minLogin").addEventListener("click", () => { $("stepLogin").classList.add("is-minimized"); setTaskState(false); });
+  $("minPlayer").addEventListener("click", () => { $("stepPlayer").classList.add("is-minimized"); setTaskState(false); });
+  $("maxLogin").addEventListener("click", maximizeCurrent);
+  $("maxPlayer").addEventListener("click", maximizeCurrent);
+
+  $("taskApp").addEventListener("click", () => {
+    if ($("stepPlayer").classList.contains("is-minimized")) {
+      $("stepPlayer").classList.remove("is-minimized");
+      $("stepLogin").hidden = true;
+      $("topSlogan").hidden = true;
+      $("creatorSignature").hidden = true;
+    } else if ($("stepLogin").classList.contains("is-minimized")) {
+      $("stepLogin").classList.remove("is-minimized");
+      $("topSlogan").hidden = false;
+      $("creatorSignature").hidden = false;
+    } else if ($("stepLogin").hidden && $("stepPlayer").hidden) {
+      $("desktop").classList.remove("desktop-closed");
+      $("stepLogin").hidden = false;
+      $("topSlogan").hidden = false;
+      $("creatorSignature").hidden = false;
+    } else if (!$("stepPlayer").hidden) {
+      $("stepPlayer").classList.remove("is-minimized");
+    }
+    setTaskState(true);
+  });
+
+  $("speakerBtn").addEventListener("click", () => {
+    const muted = $("speakerBtn").getAttribute("aria-pressed") !== "true";
+    $("speakerBtn").setAttribute("aria-pressed", String(muted));
+    $("speakerBtn").setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
+    $("volumeIcon").style.opacity = muted ? "0.45" : "1";
+  });
 
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, font) {
     ctx.font = font;
@@ -348,61 +480,71 @@
   }
 
   async function createShareImage() {
-    await document.fonts.ready;
+    await Promise.all([
+      document.fonts.load('30px "VT323"', "áéíóúÁÉÍÓÚñÑüÜ"),
+      document.fonts.load('22px "Press Start 2P"', "áéíóúÁÉÍÓÚñÑüÜ"),
+      document.fonts.ready
+    ]);
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
-    canvas.height = 1350;
+    canvas.height = 1580;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#008080"; ctx.fillRect(0, 0, 1080, 1350);
-    ctx.fillStyle = "#c0c0c0"; ctx.fillRect(54, 54, 972, 1242);
-    ctx.fillStyle = "#fff"; ctx.fillRect(54, 54, 972, 8); ctx.fillRect(54, 54, 8, 1242);
-    ctx.fillStyle = "#000"; ctx.fillRect(1018, 54, 8, 1242); ctx.fillRect(54, 1288, 972, 8);
-    ctx.fillStyle = "#000080"; ctx.fillRect(70, 70, 940, 72);
-    ctx.fillStyle = "#fff"; ctx.font = '24px "Press Start 2P"';
-    ctx.fillText("CA7RIEL Y PACO AMOROSO HQ", 94, 116);
-    ctx.fillStyle = "#000"; ctx.font = '22px "Press Start 2P"';
-    ctx.fillText("ORACULO 2027", 88, 190);
-    ctx.fillStyle = "#fff"; ctx.font = '28px "VT323"';
-    ctx.fillText("TU ORACULO PARA 2027", 88, 235);
+    ctx.fillStyle = "#008080"; ctx.fillRect(0, 0, 1080, 1580);
+    ctx.fillStyle = "#c0c0c0"; ctx.fillRect(48, 48, 984, 1484);
+    ctx.fillStyle = "#fff"; ctx.fillRect(48, 48, 984, 9); ctx.fillRect(48, 48, 9, 1484);
+    ctx.fillStyle = "#000"; ctx.fillRect(1023, 48, 9, 1484); ctx.fillRect(48, 1523, 984, 9);
+    ctx.fillStyle = "#000080"; ctx.fillRect(66, 66, 948, 78);
+    ctx.fillStyle = "#fff"; ctx.font = '21px "Press Start 2P", Arial, sans-serif';
+    ctx.fillText("@CA7RIELYPACOAMOROSOHQ", 88, 116);
+    ctx.fillStyle = "#000"; ctx.font = '26px "Press Start 2P", Arial, sans-serif';
+    ctx.fillText("MI 2027", 88, 198);
+    ctx.fillStyle = "#fff"; ctx.font = '34px "VT323", Arial, sans-serif';
+    ctx.fillText("TU SEÑAL PARA EL 2027 ESTÁ LISTA", 88, 250);
 
     const img = $("coverImg");
     if (img && img.complete && img.naturalWidth) {
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(img, 88, 275, 260, 260);
+      ctx.drawImage(img, 88, 292, 270, 270);
     } else {
-      ctx.fillStyle = "#222"; ctx.fillRect(88, 275, 260, 260);
-      ctx.fillStyle = "#fff"; ctx.font = '18px "Press Start 2P"'; ctx.fillText("NO COVER", 118, 410);
+      ctx.fillStyle = "#222"; ctx.fillRect(88, 292, 270, 270);
+      ctx.fillStyle = "#fff"; ctx.font = '18px "Press Start 2P", Arial, sans-serif'; ctx.fillText("NO COVER", 118, 430);
     }
 
     const r = currentResult;
-    ctx.fillStyle = "#000"; ctx.font = '42px "VT323"';
-    wrapCanvasText(ctx, r.track.title, 390, 320, 560, 48, '42px "VT323"');
-    ctx.font = '30px "VT323"'; ctx.fillText(r.track.artist, 390, 374);
-    ctx.font = '26px "VT323"'; wrapCanvasText(ctx, r.track.album, 390, 416, 560, 32, '26px "VT323"');
-
-    ctx.fillStyle = "#075c07"; ctx.font = '24px "VT323"';
-    wrapCanvasText(ctx, r.nick + " · " + r.sign + " · " + r.city, 88, 590, 890, 32, '24px "VT323"');
-    ctx.fillStyle = "#fff"; ctx.fillRect(88, 630, 904, 2);
-    ctx.fillStyle = "#000080"; ctx.font = '26px "Press Start 2P"';
-    ctx.fillText("HOLA, " + r.nick.toUpperCase().slice(0, 20), 88, 690);
-    ctx.fillStyle = "#000"; ctx.font = '30px "VT323"';
-    ctx.fillText("Esta es tu señal para el 2027.", 88, 740);
-    ctx.font = '27px "VT323"';
-    ctx.fillText("TU NUMERO DE LA SUERTE: " + r.number, 88, 800);
-
-    ctx.fillStyle = "#000080"; ctx.font = '22px "Press Start 2P"';
-    ctx.fillText("TU PREDICCION", 88, 865);
+    let titleY = wrapCanvasText(ctx, r.track.title, 400, 338, 570, 52, '46px "VT323", Arial, sans-serif');
     ctx.fillStyle = "#000"; 
-    let y = wrapCanvasText(ctx, r.prediction, 88, 910, 900, 34, '27px "VT323"');
-    y += 28;
-    ctx.fillStyle = "#000080"; ctx.font = '22px "Press Start 2P"';
-    ctx.fillText("TU MISION DEL ANO", 88, y);
-    y = wrapCanvasText(ctx, r.mission, 88, y + 45, 900, 34, '27px "VT323"');
-    ctx.fillStyle = "#000"; ctx.font = '24px "VT323"';
-    ctx.fillText("✦ El futuro no está escrito. ✦", 88, Math.min(y + 55, 1220));
-    ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("@karlovast", 88, 1260);
-    ctx.textAlign = "right"; ctx.fillText("@ca7rielypacoamorosohq", 992, 1260); ctx.textAlign = "left";
+    let artistY = wrapCanvasText(ctx, r.track.artist, 400, titleY + 24, 570, 39, '32px "VT323", Arial, sans-serif');
+    let albumY = wrapCanvasText(ctx, r.track.album, 400, artistY + 15, 570, 36, '29px "VT323", Arial, sans-serif');
+
+    ctx.fillStyle = "#000";
+    let y = Math.max(610, albumY + 48);
+    y = wrapCanvasText(ctx, r.nick + " · " + r.sign + " · " + r.city, 88, y, 900, 38, '29px "VT323", Arial, sans-serif');
+    y += 18;
+    ctx.fillStyle = "#fff"; ctx.fillRect(88, y, 904, 2);
+    y += 58;
+
+    ctx.fillStyle = "#000080"; ctx.font = '25px "Press Start 2P", Arial, sans-serif';
+    y = wrapCanvasText(ctx, "HOLA, " + r.nick.toUpperCase(), 88, y, 900, 40, '25px "Press Start 2P", Arial, sans-serif') + 12;
+    ctx.fillStyle = "#000"; 
+    y = wrapCanvasText(ctx, "Esta es tu señal para el 2027.", 88, y, 900, 40, '32px "VT323", Arial, sans-serif') + 28;
+
+    ctx.fillStyle = "#000080"; ctx.font = '24px "Press Start 2P", Arial, sans-serif';
+    y = wrapCanvasText(ctx, "TU NÚMERO DE LA SUERTE: " + r.number, 88, y, 900, 38, '24px "Press Start 2P", Arial, sans-serif') + 20;
+    ctx.fillStyle = "#000080";
+    y = wrapCanvasText(ctx, "TU PREDICCIÓN", 88, y, 900, 36, '24px "Press Start 2P", Arial, sans-serif') + 12;
+    ctx.fillStyle = "#000";
+    y = wrapCanvasText(ctx, r.prediction, 88, y, 900, 38, '30px "VT323", Arial, sans-serif') + 24;
+    ctx.fillStyle = "#000080";
+    y = wrapCanvasText(ctx, "TU MISIÓN DEL AÑO", 88, y, 900, 36, '24px "Press Start 2P", Arial, sans-serif') + 12;
+    ctx.fillStyle = "#000";
+    y = wrapCanvasText(ctx, r.mission, 88, y, 900, 38, '30px "VT323", Arial, sans-serif') + 28;
+    ctx.fillStyle = "#000"; 
+    y = Math.min(y, 1440);
+    ctx.font = '30px "VT323", Arial, sans-serif';
+    ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦", 88, y);
+    ctx.font = '18px "Press Start 2P", Arial, sans-serif';
+    ctx.fillText("@karlovast", 88, 1490);
+    ctx.textAlign = "right"; ctx.fillText("@ca7rielypacoamorosohq", 992, 1490); ctx.textAlign = "left";
 
     return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
   }
@@ -431,7 +573,11 @@
     }
   });
 
-  $("clock").textContent = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  function updateClock() {
+    $("clock").textContent = new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
 })();
 </script>
 </body>
