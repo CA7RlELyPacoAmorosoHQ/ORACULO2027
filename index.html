@@ -23,7 +23,7 @@
   .desktop-icon.recycle svg,.desktop-icon.recycle img{width:52px;height:58px}
   .secret-folder{display:none}
   #desktop.desktop-closed .secret-folder{display:flex}
-  .app-stage{width:min(680px,calc(100% - 150px));margin-left:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:3}
+  .app-stage{width:min(680px,calc(100% - 150px));margin-left:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:3}
   .top-slogan{color:#fff;font:12px/1.9 "Press Start 2P",monospace;text-align:center;text-shadow:2px 2px #000;letter-spacing:.1px;margin:0 0 2px}
   .win95{width:100%;background:var(--silver);padding:4px;border-top:3px solid #fff;border-left:3px solid #fff;border-right:3px solid #000;border-bottom:3px solid #000;box-shadow:inset -1px -1px 0 #808080,6px 6px 0 rgba(0,0,0,.42)}
   .titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:8px 9px;display:flex;justify-content:space-between;align-items:center;font:8px/1.5 "Press Start 2P",monospace;min-height:36px;gap:8px}
@@ -41,6 +41,19 @@
   .input95{width:100%;padding:8px 9px;font:22px "VT323",monospace;background:#fff;color:#000;border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #fff;border-bottom:2px solid #fff}
   .input95[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;inline-size:100%;}
   .hint{font:18px/1.15 "VT323",monospace;color:#444;margin-top:6px}
+  /* Ventana de inicio: referencia visual Windows 95 */
+  #stepLogin .titlebar{font:9px/1.5 "VT323",monospace;letter-spacing:.3px;padding:8px 10px;min-height:40px}
+  #stepLogin .titlebar>span:first-child{font:18px/1 "VT323",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #stepLogin .menubar{gap:17px;padding:6px 10px;font:22px/1 "VT323",monospace}
+  #stepLogin .inner-box{margin:10px;padding:20px 25px 18px}
+  #stepLogin .login-heading{font:18px/1.45 "Press Start 2P",monospace;color:#000080;margin:3px 0 23px}
+  #stepLogin .login-intro{font:25px/1.18 "VT323",monospace;color:#111;margin-bottom:23px}
+  #stepLogin .inner-box label{font:22px/1 "VT323",monospace;margin:19px 0 6px}
+  #stepLogin .input95{height:48px;padding:7px 10px;font:25px/1 "VT323",monospace}
+  #stepLogin .hint{font:21px/1.18 "VT323",monospace;color:#222;margin-top:12px}
+  #stepLogin .login-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:38px}
+  #stepLogin .login-ready{font:22px/1 "VT323",monospace;color:#111;white-space:nowrap}
+  #stepLogin #signOnBtn{font:9px/1.7 "Press Start 2P",monospace;min-width:148px;min-height:58px;padding:12px 14px}
   .group-box{padding:13px}
   .group-title{font:8px/1.8 "Press Start 2P",monospace;color:#333;margin:0 0 12px}
   .player-top{display:flex;gap:16px;align-items:center}
@@ -94,6 +107,15 @@
     .desktop-icon.recycle svg,.desktop-icon.recycle img{width:32px;height:36px}
     .app-stage{flex:1 1 auto;width:calc(100% - 69px);min-width:0;max-width:590px;margin:0;gap:12px}
     .top-slogan{font-size:10px;line-height:1.8}
+    #stepLogin .inner-box{padding:13px 12px}
+    #stepLogin .login-heading{font-size:7px;line-height:1.8;margin-bottom:14px}
+    #stepLogin .login-intro{font-size:20px;line-height:1.15;margin-bottom:14px}
+    #stepLogin .inner-box label{font-size:18px;margin:14px 0 5px}
+    #stepLogin .input95{font-size:20px;height:43px}
+    #stepLogin .hint{font-size:17px}
+    #stepLogin .login-footer{margin-top:22px}
+    #stepLogin .login-ready{font-size:17px}
+    #stepLogin #signOnBtn{font-size:6px;min-width:112px;min-height:48px;padding:9px 7px}
     .win95{width:100%}
     .inner-box,.group-box{margin:7px;padding:11px}
     .menubar{gap:12px;font-size:16px}
@@ -120,6 +142,12 @@
     .input95[type="date"]{width:100%;min-width:0;max-width:100%;font-size:18px;padding-left:5px;padding-right:5px}
     .top-slogan{font-size:8px}
     .inner-box label{font-size:18px}
+    #stepLogin .menubar{gap:9px;font-size:15px}
+    #stepLogin .login-heading{font-size:6px}
+    #stepLogin .login-intro{font-size:18px}
+    #stepLogin .login-footer{gap:5px}
+    #stepLogin .login-ready{font-size:15px}
+    #stepLogin #signOnBtn{min-width:100px;font-size:5px}
     .input95{font-size:20px}
     .song-name{font-size:21px}
     .player-top{gap:9px}
@@ -171,31 +199,31 @@
 </aside>
 
     <div class="app-stage" id="appStage">
-      <div class="top-slogan" id="topSlogan">Tu señal para el 2027<br>está lista.</div>
+      <div class="top-slogan" id="topSlogan">Tu oráculo para 2027,<br>registrado.</div>
 
       <main class="win95" id="stepLogin">
         <div class="titlebar">
-          <span>@CA7RIELYPACOAMOROSOHQ · TU FUTURO EN 2027</span>
+          <span>CA7RIEL Y PACO AMOROSO HQ</span>
           <div class="title-btns">
             <button class="tbtn" id="minLogin" type="button" aria-label="Minimizar">_</button>
             <button class="tbtn" id="maxLogin" type="button" aria-label="Maximizar">□</button>
             <button class="tbtn" id="closeLogin" type="button" aria-label="Cerrar">X</button>
           </div>
         </div>
-        <div class="menubar"><span>Archivo</span><span>Editar</span><span>Ver</span><span>Opciones</span><span>Ayuda</span></div>
+        <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
         <form class="inner-box" id="oracleForm">
-          <div style="font:8px/1.8 'Press Start 2P',monospace;color:#000080;margin-bottom:10px;">@CA7RIELYPACOAMOROSOHQ · TU FUTURO EN 2027</div>
-          <p style="font:20px/1.2 'VT323',monospace;color:#333;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
-          <label for="userNick">Nombre o Nick:</label>
+          <div class="login-heading">CA7RIEL Y PACO AMOROSO HQ - ORÁCULO 2027</div>
+          <p class="login-intro">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
+          <label for="userNick">Screen Name (Nombre o Nick):</label>
           <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" maxlength="32" autocomplete="nickname" required>
           <label for="userBirth">Fecha de nacimiento:</label>
           <input type="date" id="userBirth" class="input95" required>
           <label for="userCity">Ciudad:</label>
           <input type="text" id="userCity" class="input95" placeholder="Ej. Ciudad de México" maxlength="50" autocomplete="address-level2" required>
           <div class="hint">Tus datos se usan únicamente en esta página; no se envían a ningún servidor.</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;">
-            <span style="font:18px 'VT323',monospace;color:#333;">● Listo para iniciar 2027</span>
-            <button type="submit" class="btn95" id="signOnBtn">INICIAR SESIÓN ►</button>
+          <div class="login-footer">
+            <span class="login-ready">● Ready to log 2027</span>
+            <button type="submit" class="btn95" id="signOnBtn">SIGN ON →</button>
           </div>
           <p class="error" id="formError" role="alert" aria-live="polite"></p>
         </form>
