@@ -84,17 +84,17 @@
   .is-minimized{display:none!important}
   .is-maximized{max-width:calc(100vw - 170px)!important}
   @media(max-width:700px){
-    /* En móvil, conserva el escritorio a la izquierda de la ventana */
-    .desktop{display:flex;align-items:flex-start;justify-content:center;gap:7px;padding:10px 7px 58px}
-    .desktop-icons{position:relative;left:auto;top:auto;bottom:auto;flex:0 0 62px;width:62px;height:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:7px;margin:0}
+    /* En móvil, los iconos permanecen fijos a la izquierda y la ventana usa el alto disponible */
+    .desktop{display:block;height:calc(100dvh - 42px);min-height:0;overflow:hidden;padding:8px 7px 8px 72px}
+    .desktop-icons{position:fixed;left:5px;top:10px;bottom:50px;flex:0 0 62px;width:62px;height:auto;overflow-y:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:7px;margin:0}
     .desktop-icon{width:62px;min-height:54px;font-size:12px;gap:1px;line-height:1.02}
     .desktop-icon svg,.desktop-icon img{width:34px;height:34px}
     .desktop-icon.folder svg,.desktop-icon.folder img{width:37px;height:33px}
     .desktop-icon.disc svg,.desktop-icon.disc img{width:34px;height:34px}
     .desktop-icon.recycle svg,.desktop-icon.recycle img{width:32px;height:36px}
-    .app-stage{flex:1 1 auto;width:calc(100% - 69px);min-width:0;max-width:590px;margin:0;gap:12px}
-    .top-slogan{font-size:10px;line-height:1.8}
-    .win95{width:100%}
+    .app-stage{display:flex;flex:1 1 auto;width:100%;min-width:0;max-width:590px;height:calc(100dvh - 58px);max-height:calc(100dvh - 58px);min-height:0;margin:0 auto;gap:12px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:3px 0 12px;scrollbar-width:thin}
+    .top-slogan{font-size:10px;line-height:1.8;flex-shrink:0}
+    .win95{width:100%;flex-shrink:0}
     .inner-box,.group-box{margin:7px;padding:11px}
     .menubar{gap:12px;font-size:16px}
     .titlebar{font-size:7px}
@@ -113,10 +113,10 @@
     .is-maximized{max-width:100%!important}
   }
   @media(max-width:390px){
-    .desktop{gap:5px;padding-left:5px;padding-right:5px}
+    .desktop{padding-left:64px;padding-right:5px}
     .desktop-icons{flex-basis:54px;width:54px;gap:6px}
     .desktop-icon{width:54px;min-height:51px;font-size:11px}
-    .app-stage{width:calc(100% - 59px)}
+    .app-stage{width:100%;max-width:none}
     .input95[type="date"]{width:100%;min-width:0;max-width:100%;font-size:18px;padding-left:5px;padding-right:5px}
     .top-slogan{font-size:8px}
     .inner-box label{font-size:18px}
@@ -273,6 +273,13 @@
         </section>
         <section class="oracle-panel">
           <div class="oracle-header"><span>✦ MI TIRADA · 2027</span><span>78 CARTAS</span></div>
+          <div class="oracle-body">
+            <p class="oracle-intro">Hola, <strong id="resultNick">player</strong>.<br>Esta es tu señal para el 2027.</p>
+            <div class="fortune-grid">
+              <div class="fortune-cell"><div class="fortune-label">NÚMERO DE LA SUERTE</div><div class="fortune-value" id="resultNumber"></div></div>
+              <div class="fortune-cell"><div class="fortune-label">COLOR DEL AÑO</div><div class="fortune-value"><span class="color-chip" id="colorChip"></span><span id="resultColor"></span></div></div>
+            </div>
+          </div>
           <div class="tarot-section">
             <div class="tarot-kicker">TAROT SPREAD · PASADO / PRESENTE / FUTURO</div>
             <p class="tarot-loading" id="tarotLoading" aria-live="polite">Barajando las cartas...</p>
@@ -283,14 +290,7 @@
             </div>
           </div>
           <div class="tarot-reading"><strong>LO QUE CUENTAN LAS CARTAS</strong><p id="tarotInterpretation" style="margin-top:8px"></p></div>
-          <div class="oracle-body">
-            <p class="oracle-intro">Hola, <strong id="resultNick">player</strong>.<br>Esta es tu señal para el 2027.</p>
-            <div class="fortune-grid">
-              <div class="fortune-cell"><div class="fortune-label">NÚMERO DE LA SUERTE</div><div class="fortune-value" id="resultNumber"></div></div>
-              <div class="fortune-cell"><div class="fortune-label">COLOR DEL AÑO</div><div class="fortune-value"><span class="color-chip" id="colorChip"></span><span id="resultColor"></span></div></div>
-            </div>
-            <p class="tarot-legend">Recuerda que el futuro no está escrito.</p>
-          </div>
+          <p class="tarot-legend">Recuerda que el futuro no está escrito.</p>
         </section>
         <div class="actions">
           <button class="btn95" type="button" id="shareBtn">↗ COMPARTIR RESULTADO</button>
