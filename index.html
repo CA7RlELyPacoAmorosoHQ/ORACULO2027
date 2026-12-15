@@ -23,7 +23,7 @@
   .desktop-icon.recycle svg,.desktop-icon.recycle img{width:52px;height:58px}
   .secret-folder{display:none}
   #desktop.desktop-closed .secret-folder{display:flex}
-  .app-stage{width:min(680px,calc(100% - 150px));margin-left:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:3}
+  .app-stage{width:min(680px,calc(100% - 150px));margin-left:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:3}
   .top-slogan{color:#fff;font:12px/1.9 "Press Start 2P",monospace;text-align:center;text-shadow:2px 2px #000;letter-spacing:.1px;margin:0 0 2px}
   .win95{width:100%;background:var(--silver);padding:4px;border-top:3px solid #fff;border-left:3px solid #fff;border-right:3px solid #000;border-bottom:3px solid #000;box-shadow:inset -1px -1px 0 #808080,6px 6px 0 rgba(0,0,0,.42)}
   .titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:8px 9px;display:flex;justify-content:space-between;align-items:center;font:8px/1.5 "Press Start 2P",monospace;min-height:36px;gap:8px}
@@ -41,19 +41,6 @@
   .input95{width:100%;padding:8px 9px;font:22px "VT323",monospace;background:#fff;color:#000;border-top:2px solid #000;border-left:2px solid #000;border-right:2px solid #fff;border-bottom:2px solid #fff}
   .input95[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;inline-size:100%;}
   .hint{font:18px/1.15 "VT323",monospace;color:#444;margin-top:6px}
-  /* Ventana de inicio: referencia visual Windows 95 */
-  #stepLogin .titlebar{font:9px/1.5 "VT323",monospace;letter-spacing:.3px;padding:8px 10px;min-height:40px}
-  #stepLogin .titlebar>span:first-child{font:18px/1 "VT323",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #stepLogin .menubar{gap:17px;padding:6px 10px;font:22px/1 "VT323",monospace}
-  #stepLogin .inner-box{margin:10px;padding:20px 25px 18px}
-  #stepLogin .login-heading{font:18px/1.45 "Press Start 2P",monospace;color:#000080;margin:3px 0 23px}
-  #stepLogin .login-intro{font:25px/1.18 "VT323",monospace;color:#111;margin-bottom:23px}
-  #stepLogin .inner-box label{font:22px/1 "VT323",monospace;margin:19px 0 6px}
-  #stepLogin .input95{height:48px;padding:7px 10px;font:25px/1 "VT323",monospace}
-  #stepLogin .hint{font:21px/1.18 "VT323",monospace;color:#222;margin-top:12px}
-  #stepLogin .login-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:38px}
-  #stepLogin .login-ready{font:22px/1 "VT323",monospace;color:#111;white-space:nowrap}
-  #stepLogin #signOnBtn{font:9px/1.7 "Press Start 2P",monospace;min-width:148px;min-height:58px;padding:12px 14px}
   .group-box{padding:13px}
   .group-title{font:8px/1.8 "Press Start 2P",monospace;color:#333;margin:0 0 12px}
   .player-top{display:flex;gap:16px;align-items:center}
@@ -107,15 +94,6 @@
     .desktop-icon.recycle svg,.desktop-icon.recycle img{width:32px;height:36px}
     .app-stage{flex:1 1 auto;width:calc(100% - 69px);min-width:0;max-width:590px;margin:0;gap:12px}
     .top-slogan{font-size:10px;line-height:1.8}
-    #stepLogin .inner-box{padding:13px 12px}
-    #stepLogin .login-heading{font-size:7px;line-height:1.8;margin-bottom:14px}
-    #stepLogin .login-intro{font-size:20px;line-height:1.15;margin-bottom:14px}
-    #stepLogin .inner-box label{font-size:18px;margin:14px 0 5px}
-    #stepLogin .input95{font-size:20px;height:43px}
-    #stepLogin .hint{font-size:17px}
-    #stepLogin .login-footer{margin-top:22px}
-    #stepLogin .login-ready{font-size:17px}
-    #stepLogin #signOnBtn{font-size:6px;min-width:112px;min-height:48px;padding:9px 7px}
     .win95{width:100%}
     .inner-box,.group-box{margin:7px;padding:11px}
     .menubar{gap:12px;font-size:16px}
@@ -142,12 +120,6 @@
     .input95[type="date"]{width:100%;min-width:0;max-width:100%;font-size:18px;padding-left:5px;padding-right:5px}
     .top-slogan{font-size:8px}
     .inner-box label{font-size:18px}
-    #stepLogin .menubar{gap:9px;font-size:15px}
-    #stepLogin .login-heading{font-size:6px}
-    #stepLogin .login-intro{font-size:18px}
-    #stepLogin .login-footer{gap:5px}
-    #stepLogin .login-ready{font-size:15px}
-    #stepLogin #signOnBtn{min-width:100px;font-size:5px}
     .input95{font-size:20px}
     .song-name{font-size:21px}
     .player-top{gap:9px}
@@ -161,6 +133,50 @@
     .start-button{font-size:14px}
     .tray{gap:3px}
   }
+
+  /* Tirada de tarot: misma interfaz clásica, cartas en una fila compacta */
+  .tarot-section{margin:9px;background:#d4d0c8;border:1px solid #808080;padding:12px;box-shadow:inset 1px 1px 0 #fff}
+  .tarot-kicker{font:8px/1.7 "Press Start 2P",monospace;color:#000080;margin-bottom:10px}
+  .tarot-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,2vw,14px);align-items:start}
+  .tarot-slot{min-width:0;text-align:center}
+  .tarot-position{font:7px/1.6 "Press Start 2P",monospace;color:#000080;margin-bottom:7px;min-height:23px}
+  .tarot-card{width:100%;max-width:142px;aspect-ratio:2/3;margin:0 auto;perspective:900px;position:relative}
+  .tarot-card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+  .tarot-card.revealed .tarot-card-inner{transform:rotateY(180deg)}
+  .tarot-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #202020;box-shadow:2px 3px 0 rgba(0,0,0,.35);background:#111;overflow:hidden}
+  .tarot-back img,.tarot-front img{width:100%;height:100%;display:block;object-fit:cover}
+  .tarot-front{transform:rotateY(180deg);background:#f4ead7}
+  .tarot-front img{object-fit:fill}
+  .tarot-front.reversed img{transform:rotate(180deg)}
+  .tarot-card-name{font:17px/1.05 "VT323",monospace;margin-top:6px;min-height:34px;overflow-wrap:anywhere}
+  .tarot-orientation{font:15px/1.1 "VT323",monospace;color:#444}
+  .tarot-reading{margin:10px 9px 9px;padding:13px;background:#faf9f5;border:2px inset #fff;font:22px/1.22 "VT323",monospace}
+  .tarot-reading strong{color:#000080;font-weight:normal}
+  .fortune-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+  .fortune-cell{border:2px inset #fff;background:#e8e6df;padding:9px;min-width:0}
+  .fortune-label{font:7px/1.6 "Press Start 2P",monospace;color:#000080;margin-bottom:6px}
+  .fortune-value{font:24px/1.1 "VT323",monospace;overflow-wrap:anywhere}
+  .color-chip{display:inline-block;width:18px;height:18px;border:1px solid #333;vertical-align:middle;margin-right:6px}
+  .tarot-legend{font:18px/1.2 "VT323",monospace;text-align:center;margin-top:15px;color:#222}
+  .tarot-loading{font:18px "VT323",monospace;text-align:center;margin:7px 0;color:#333}
+  @media(max-width:700px){
+    .tarot-section{margin:7px;padding:8px}
+    .tarot-card{max-width:100%;}
+    .tarot-position{font-size:6px;line-height:1.5}
+    .tarot-card-name{font-size:15px;min-height:30px}
+    .tarot-orientation{font-size:13px}
+    .tarot-reading{font-size:20px;padding:10px}
+    .fortune-value{font-size:21px}
+  }
+  @media(max-width:390px){
+    .tarot-spread{gap:4px}
+    .tarot-position{font-size:5px;letter-spacing:-.3px}
+    .tarot-card-name{font-size:13px}
+    .tarot-orientation{font-size:12px}
+    .tarot-kicker,.fortune-label{font-size:6px}
+  }
+  @media(prefers-reduced-motion:reduce){.tarot-card-inner{transition:none}}
+
 </style>
 
 </head>
@@ -199,31 +215,31 @@
 </aside>
 
     <div class="app-stage" id="appStage">
-      <div class="top-slogan" id="topSlogan">Tu oráculo para 2027,<br>registrado.</div>
+      <div class="top-slogan" id="topSlogan">Tu señal para el 2027<br>está lista.</div>
 
       <main class="win95" id="stepLogin">
         <div class="titlebar">
-          <span>CA7RIEL Y PACO AMOROSO HQ</span>
+          <span>@CA7RIELYPACOAMOROSOHQ · TU FUTURO EN 2027</span>
           <div class="title-btns">
             <button class="tbtn" id="minLogin" type="button" aria-label="Minimizar">_</button>
             <button class="tbtn" id="maxLogin" type="button" aria-label="Maximizar">□</button>
             <button class="tbtn" id="closeLogin" type="button" aria-label="Cerrar">X</button>
           </div>
         </div>
-        <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Options</span><span>Help</span></div>
+        <div class="menubar"><span>Archivo</span><span>Editar</span><span>Ver</span><span>Opciones</span><span>Ayuda</span></div>
         <form class="inner-box" id="oracleForm">
-          <div class="login-heading">CA7RIEL Y PACO AMOROSO HQ - ORÁCULO 2027</div>
-          <p class="login-intro">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
-          <label for="userNick">Screen Name (Nombre o Nick):</label>
+          <div style="font:8px/1.8 'Press Start 2P',monospace;color:#000080;margin-bottom:10px;">@CA7RIELYPACOAMOROSOHQ · TU FUTURO EN 2027</div>
+          <p style="font:20px/1.2 'VT323',monospace;color:#333;">Escribe tus datos para sintonizar tu canción, tu playlist y tu oráculo para 2027:</p>
+          <label for="userNick">Nombre o Nick:</label>
           <input type="text" id="userNick" class="input95" placeholder="Ej. BabyGangsta_MX" maxlength="32" autocomplete="nickname" required>
           <label for="userBirth">Fecha de nacimiento:</label>
           <input type="date" id="userBirth" class="input95" required>
           <label for="userCity">Ciudad:</label>
           <input type="text" id="userCity" class="input95" placeholder="Ej. Ciudad de México" maxlength="50" autocomplete="address-level2" required>
           <div class="hint">Tus datos se usan únicamente en esta página; no se envían a ningún servidor.</div>
-          <div class="login-footer">
-            <span class="login-ready">● Ready to log 2027</span>
-            <button type="submit" class="btn95" id="signOnBtn">SIGN ON →</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;">
+            <span style="font:18px 'VT323',monospace;color:#333;">● Listo para iniciar 2027</span>
+            <button type="submit" class="btn95" id="signOnBtn">INICIAR SESIÓN ►</button>
           </div>
           <p class="error" id="formError" role="alert" aria-live="polite"></p>
         </form>
@@ -256,13 +272,24 @@
           </div>
         </section>
         <section class="oracle-panel">
-          <div class="oracle-header"><span>✦ MI 2027</span><span>ONLINE</span></div>
+          <div class="oracle-header"><span>✦ MI TIRADA · 2027</span><span>78 CARTAS</span></div>
+          <div class="tarot-section">
+            <div class="tarot-kicker">TAROT SPREAD · PASADO / PRESENTE / FUTURO</div>
+            <p class="tarot-loading" id="tarotLoading" aria-live="polite">Barajando las cartas...</p>
+            <div class="tarot-spread" aria-label="Tirada de tres cartas">
+              <div class="tarot-slot"><div class="tarot-position">PASADO</div><div class="tarot-card" id="tarotCard0"><div class="tarot-card-inner"><div class="tarot-face tarot-back"><img src="tarot/reverso.png" alt="Carta boca abajo"></div><div class="tarot-face tarot-front" id="tarotFront0"><img id="tarotImage0" alt=""></div></div></div><div class="tarot-card-name" id="tarotName0">•••</div><div class="tarot-orientation" id="tarotOrientation0"></div></div>
+              <div class="tarot-slot"><div class="tarot-position">PRESENTE</div><div class="tarot-card" id="tarotCard1"><div class="tarot-card-inner"><div class="tarot-face tarot-back"><img src="tarot/reverso.png" alt="Carta boca abajo"></div><div class="tarot-face tarot-front" id="tarotFront1"><img id="tarotImage1" alt=""></div></div></div><div class="tarot-card-name" id="tarotName1">•••</div><div class="tarot-orientation" id="tarotOrientation1"></div></div>
+              <div class="tarot-slot"><div class="tarot-position">FUTURO</div><div class="tarot-card" id="tarotCard2"><div class="tarot-card-inner"><div class="tarot-face tarot-back"><img src="tarot/reverso.png" alt="Carta boca abajo"></div><div class="tarot-face tarot-front" id="tarotFront2"><img id="tarotImage2" alt=""></div></div></div><div class="tarot-card-name" id="tarotName2">•••</div><div class="tarot-orientation" id="tarotOrientation2"></div></div>
+            </div>
+          </div>
+          <div class="tarot-reading"><strong>LO QUE CUENTAN LAS CARTAS</strong><p id="tarotInterpretation" style="margin-top:8px"></p></div>
           <div class="oracle-body">
             <p class="oracle-intro">Hola, <strong id="resultNick">player</strong>.<br>Esta es tu señal para el 2027.</p>
-            <p><strong>Tu número de la suerte:</strong> <span id="resultNumber"></span></p>
-            <p><strong>Tu predicción:</strong> <span id="resultPrediction"></span></p>
-            <p><strong>Tu misión:</strong> <span id="resultMission"></span></p>
-            <p class="hint">✦ Recuerda que el futuro aún no está escrito. ✦</p>
+            <div class="fortune-grid">
+              <div class="fortune-cell"><div class="fortune-label">NÚMERO DE LA SUERTE</div><div class="fortune-value" id="resultNumber"></div></div>
+              <div class="fortune-cell"><div class="fortune-label">COLOR DEL AÑO</div><div class="fortune-value"><span class="color-chip" id="colorChip"></span><span id="resultColor"></span></div></div>
+            </div>
+            <p class="tarot-legend">Recuerda que el futuro no está escrito.</p>
           </div>
         </section>
         <div class="actions">
@@ -333,6 +360,98 @@
     return copy;
   }
 
+  // Mazo completo de 78 cartas. Las imágenes viven en /tarot/.
+  const MAJOR = [
+    ["El Loco","un salto de fe, libertad y ganas de empezar sin tener todo resuelto","imprudencia, dispersión o miedo a dar el primer paso"],
+    ["El Mago","iniciativa, ingenio y recursos para convertir una idea en algo real","talento desperdiciado, promesas vacías o manipulación"],
+    ["La Sacerdotisa","intuición, silencio y una verdad que todavía se está revelando","ruido externo, secretos o desconexión de tu intuición"],
+    ["La Emperatriz","creatividad, placer, abundancia y algo que empieza a florecer","bloqueo creativo, exceso de comodidad o descuidarte"],
+    ["El Emperador","estructura, límites y tomar las riendas con responsabilidad","rigidez, control excesivo o falta de dirección"],
+    ["El Hierofante","aprendizaje, tradición y encontrar una guía o comunidad","cuestionar reglas heredadas y dejar de hacer algo por pura costumbre"],
+    ["Los Enamorados","una elección importante, vínculos y actuar en coherencia con tus valores","indecisión, desalineación o una relación que pide honestidad"],
+    ["El Carro","avance, determinación y movimiento después de tomar el volante","prisa, fuerzas opuestas o intentar controlar cada detalle"],
+    ["La Justicia","equilibrio, consecuencias y decisiones tomadas con claridad","evasión, sesgos o una situación que necesita hacerse responsable"],
+    ["El Ermitaño","introspección, paciencia y respuestas que aparecen al bajar el ruido","aislamiento, darle demasiadas vueltas o evitar pedir apoyo"],
+    ["La Rueda de la Fortuna","un cambio de ciclo, movimiento y oportunidades inesperadas","resistencia al cambio o sensación de repetir el mismo patrón"],
+    ["La Fuerza","valentía serena, autocontrol y ternura sin perder firmeza","agotamiento, inseguridad o reaccionar desde el impulso"],
+    ["El Colgado","pausa voluntaria, otra perspectiva y soltar lo que ya no avanza","estancamiento, sacrificio inútil o aferrarte a una espera"],
+    ["La Muerte","cierre profundo, transformación y espacio para algo nuevo","apego, transición postergada o negarte a cerrar una etapa"],
+    ["La Templanza","moderación, integración y recuperar el ritmo","desbalance, impaciencia o mezclar cosas que necesitan tiempo"],
+    ["El Diablo","deseo, tentaciones y reconocer qué te tiene enganchado","recuperar autonomía, romper una dependencia o dejar una culpa"],
+    ["La Torre","una verdad que rompe una estructura falsa y libera espacio","evitar un cambio inevitable o vivir anticipando el desastre"],
+    ["La Estrella","esperanza, renovación y confianza después de una etapa pesada","desánimo, expectativas bajas o perder de vista lo que te inspira"],
+    ["La Luna","emociones intensas, intuición y cosas que aún no se ven completas","confusión que empieza a disiparse o miedo alimentado por suposiciones"],
+    ["El Sol","claridad, alegría, vitalidad y disfrutar lo que sí está funcionando","optimismo forzado, cansancio o dificultad para reconocer tus logros"],
+    ["El Juicio","despertar, revisar el pasado y responder a una llamada pendiente","autocrítica, postergar una decisión o no escuchar lo que ya sabes"],
+    ["El Mundo","culminación, integración y una meta que por fin toma forma","cierre incompleto, asuntos pendientes o miedo al siguiente capítulo"]
+  ];
+  const SUITS = {
+    bastos:{theme:"tu energía, creatividad y ambición",noun:"impulso"},
+    copas:{theme:"tus emociones, vínculos y deseos",noun:"corazón"},
+    espadas:{theme:"tus ideas, conversaciones y decisiones",noun:"mente"},
+    oros:{theme:"tu trabajo, dinero y estabilidad",noun:"mundo material"}
+  };
+  const RANKS = [
+    ["As","una oportunidad nueva y una semilla con potencial","una oportunidad que necesita atención antes de crecer"],
+    ["Dos","una decisión entre dos caminos y la necesidad de equilibrarlos","dudas, postergación o falta de coordinación"],
+    ["Tres","colaboración, expansión y resultados que empiezan a notarse","desencuentros, retrasos o esfuerzo poco coordinado"],
+    ["Cuatro","una pausa para consolidar lo conseguido y crear estabilidad","comodidad excesiva o una estructura que se volvió rígida"],
+    ["Cinco","una prueba, tensión o cambio que obliga a ajustar el rumbo","recuperación después del conflicto o resistencia a aceptar ayuda"],
+    ["Seis","avance, apoyo y una mejora que llega después del esfuerzo","comparación, demoras o dificultad para recibir lo que te ofrecen"],
+    ["Siete","evaluar lo que construiste y defender tu posición con paciencia","impaciencia, dudas o invertir energía en lo que no corresponde"],
+    ["Ocho","práctica, movimiento y progreso gracias a la constancia","dispersión, prisa o perfeccionismo que frena el avance"],
+    ["Nueve","autonomía, madurez y disfrutar lo que ya has conseguido","cansancio, reserva excesiva o miedo a perder el control"],
+    ["Diez","un ciclo completo, responsabilidad y resultados acumulados","sobrecarga, exceso de responsabilidades o final que pesa"],
+    ["Sota","curiosidad, aprendizaje y una noticia que despierta interés","inmadurez, distracción o una noticia que todavía no se concreta"],
+    ["Caballero","acción decidida y perseguir una meta con determinación","impulsividad, inconsistencia o avanzar sin medir consecuencias"],
+    ["Reina","confianza, sensibilidad y dominio tranquilo de tus recursos","inseguridad, agotamiento o descuidar tus propias necesidades"],
+    ["Rey","liderazgo, dominio y capacidad de sostener lo que has creado","terquedad, exceso de control o autoridad mal utilizada"]
+  ];
+  const CARDS = [];
+  MAJOR.forEach((m,i)=>CARDS.push({name:m[0],file:String(i).padStart(2,"0")+"-"+[
+    "el-loco","el-mago","la-sacerdotisa","la-emperatriz","el-emperador","el-hierofante","los-enamorados","el-carro","la-justicia","el-ermitano","la-rueda-de-la-fortuna","la-fuerza","el-colgado","la-muerte","la-templanza","el-diablo","la-torre","la-estrella","la-luna","el-sol","el-juicio","el-mundo"][i]+".jpg",up:m[1],rev:m[2]}));
+  Object.entries(SUITS).forEach(([suit,info])=>{
+    RANKS.forEach((r,i)=>{
+      const rankName=r[0], fileRank=i===0?"as":i>=10?["","","","","","","","","","","sota","caballero","reina","rey"][i]:String(i+1).padStart(2,"0");
+      CARDS.push({name:rankName+" de "+suit,file:suit+"-"+fileRank+".jpg",up:r[1]+" en "+info.theme,rev:r[2]+" en "+info.theme});
+    });
+  });
+  const YEAR_COLORS = [
+    ["Verde jade","#3F8F78"],["Azul cobalto","#3157A4"],["Rosa chicle","#E78AAE"],
+    ["Amarillo mantequilla","#E9CF70"],["Lila eléctrico","#9A7BC1"],["Naranja mandarina","#E58B45"],
+    ["Rojo cereza","#B94755"],["Turquesa","#43AFA8"],["Lavanda","#B6A0D5"],
+    ["Verde pistache","#A8BD73"],["Azul cielo","#77AEDD"],["Plateado","#AEB4BC"]
+  ];
+  function drawTarot(){
+    const chosen=shuffle(CARDS).slice(0,3).map(card=>({...card,reversed:Math.random()<0.5}));
+    const positions=["pasado","presente","futuro"];
+    chosen.forEach((card,i)=>{
+      const image=$("tarotImage"+i), front=$("tarotFront"+i);
+      image.src="tarot/"+card.file;
+      image.alt=card.name+(card.reversed?", invertida":", derecha");
+      image.onerror=()=>{image.alt="No se encontró la imagen de "+card.name;};
+      front.classList.toggle("reversed",card.reversed);
+      $("tarotName"+i).textContent=card.name;
+      $("tarotOrientation"+i).textContent=card.reversed?"INVERTIDA":"AL DERECHO";
+      const node=$("tarotCard"+i); node.classList.remove("revealed");
+      setTimeout(()=>node.classList.add("revealed"),650+i*1050);
+    });
+    const [past,present,future]=chosen;
+    const pastText=past.reversed?past.rev:past.up;
+    const presentText=present.reversed?present.rev:present.up;
+    const futureText=future.reversed?future.rev:future.up;
+    const bridge = past.reversed || present.reversed || future.reversed
+      ? "Hay algo que pide ajustar el ritmo antes de querer resolverlo todo de golpe. "
+      : "La tirada viene con bastante movimiento: lo que ya aprendiste puede convertirse en impulso real. ";
+    const tension = (past.reversed!==present.reversed || present.reversed!==future.reversed)
+      ? "La diferencia entre cartas marca el cambio de tono: no tienes que repetir el patrón del pasado para llegar al futuro. "
+      : "Las tres cartas hablan en un tono parecido: la clave será sostener esa energía sin irte a los extremos. ";
+    const interpretation="Vienes de una etapa marcada por "+pastText+". Ahora el centro de la historia es "+presentText+", así que lo que hagas en este momento puede cambiar cómo se acomoda todo. "+bridge+tension+"Si sigues esa pista, el camino que se abre apunta a "+futureText+". En resumen: escucha las señales, pero no le entregues el volante al caos.";
+    $("tarotInterpretation").textContent=interpretation;
+    $("tarotLoading").textContent="Tirada completada · 3 cartas de 78";
+    return {cards:chosen,interpretation};
+  }
+
   function drawWithoutRepeat(type, pool, identity) {
     if (!pool.length) return null;
     const key = "oracle2027_" + type + "_" + hash(identity);
@@ -370,20 +489,20 @@
     const sign = zodiac(birth.getMonth() + 1, birth.getDate());
     const identity = (nick + "|" + birthValue + "|" + city).toLowerCase();
     const track = drawWithoutRepeat("track", DATA.tracks, identity);
-    const prediction = drawWithoutRepeat("prediction", DATA.predictions, identity);
-    const mission = drawWithoutRepeat("mission", DATA.missions, identity);
+    const tarot = drawTarot();
     const number = Math.floor(Math.random() * 1000) + 1;
+    const color = YEAR_COLORS[Math.floor(Math.random() * YEAR_COLORS.length)];
     const playlist = DATA.playlists[sign.toLocaleUpperCase("es-MX")] || DATA.playlists[sign.toUpperCase()];
 
-    if (!track || !prediction || !mission) {
+    if (!track || !tarot) {
       error.textContent = "No se pudo generar el oráculo. Revisa las listas de datos.";
       return;
     }
 
     $("resultNick").textContent = nick;
     $("resultNumber").textContent = number;
-    $("resultPrediction").textContent = prediction;
-    $("resultMission").textContent = mission;
+    $("resultColor").textContent = color[0];
+    $("colorChip").style.backgroundColor = color[1];
     $("songTitle").textContent = track.title;
     $("artistName").textContent = track.artist;
     $("albumName").textContent = track.album;
@@ -405,7 +524,7 @@
     const age = today.getFullYear() - birth.getFullYear() -
       ((today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) ? 1 : 0);
     $("ageStatus").textContent = age + " YEARS · " + sign.toUpperCase();
-    currentResult = { nick, city, sign, number, track, prediction, mission };
+    currentResult = { nick, city, sign, number, color, track, tarot };
 
     $("stepLogin").hidden = true;
     $("stepPlayer").hidden = false;
@@ -563,19 +682,16 @@
     y = wrapCanvasText(ctx, "Esta es tu señal para el 2027.", 88, y, 900, 40, '32px "VT323", Arial, sans-serif') + 28;
 
     ctx.fillStyle = "#000080"; ctx.font = '24px "Press Start 2P", Arial, sans-serif';
-    y = wrapCanvasText(ctx, "TU NÚMERO DE LA SUERTE: " + r.number, 88, y, 900, 38, '24px "Press Start 2P", Arial, sans-serif') + 20;
+    y = wrapCanvasText(ctx, "NÚMERO DE LA SUERTE: " + r.number, 88, y, 900, 38, '24px "Press Start 2P", Arial, sans-serif') + 18;
+    y = wrapCanvasText(ctx, "COLOR DEL AÑO: " + r.color[0], 88, y, 900, 38, '24px "Press Start 2P", Arial, sans-serif') + 24;
     ctx.fillStyle = "#000080";
-    y = wrapCanvasText(ctx, "TU PREDICCIÓN", 88, y, 900, 36, '24px "Press Start 2P", Arial, sans-serif') + 12;
+    y = wrapCanvasText(ctx, "PASADO · PRESENTE · FUTURO", 88, y, 900, 36, '22px "Press Start 2P", Arial, sans-serif') + 12;
     ctx.fillStyle = "#000";
-    y = wrapCanvasText(ctx, r.prediction, 88, y, 900, 38, '30px "VT323", Arial, sans-serif') + 24;
-    ctx.fillStyle = "#000080";
-    y = wrapCanvasText(ctx, "TU MISIÓN DEL AÑO", 88, y, 900, 36, '24px "Press Start 2P", Arial, sans-serif') + 12;
+    y = wrapCanvasText(ctx, r.tarot.interpretation, 88, y, 900, 38, '30px "VT323", Arial, sans-serif') + 28;
     ctx.fillStyle = "#000";
-    y = wrapCanvasText(ctx, r.mission, 88, y, 900, 38, '30px "VT323", Arial, sans-serif') + 28;
-    ctx.fillStyle = "#000"; 
     y = Math.min(y, 1440);
     ctx.font = '30px "VT323", Arial, sans-serif';
-    ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦", 88, y);
+    ctx.fillText("Recuerda que el futuro no está escrito.", 88, y);
     ctx.font = '18px "Press Start 2P", Arial, sans-serif';
     ctx.fillText("@karlovast", 88, 1490);
     ctx.textAlign = "right"; ctx.fillText("@ca7rielypacoamorosohq", 992, 1490); ctx.textAlign = "left";
