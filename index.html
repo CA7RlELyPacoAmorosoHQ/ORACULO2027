@@ -676,14 +676,20 @@
     ctx.fillStyle = "#000"; ctx.font = '30px "VT323"';
     ctx.fillText("HOLA, " + r.nick + " · TU SEÑAL PARA EL 2027",82,190);
 
-    // Canción asignada
+    // Canción asignada: portada del álbum + título + intérprete, sin datos personales ni botones
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
     ctx.fillText("TU CANCIÓN",82,250);
     ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,270,916,112);
-    ctx.fillStyle = "#000"; ctx.font = '38px "VT323"';
-    ctx.fillText(r.track.title,108,318);
-    ctx.font = '25px "VT323"';
-    wrapCanvasText(ctx,r.track.artist,108,354,860,28,'25px "VT323"');
+    const songCover = new Image();
+    const coverReady = new Promise(resolve => { songCover.onload=()=>resolve(true); songCover.onerror=()=>resolve(false); songCover.src=r.track.cover || ""; });
+    if (await coverReady) {
+      ctx.drawImage(songCover,94,278,96,96);
+      ctx.strokeStyle="#000"; ctx.lineWidth=3; ctx.strokeRect(94,278,96,96);
+    }
+    ctx.fillStyle = "#000"; ctx.font = '42px "VT323"';
+    ctx.fillText(r.track.title,218,320);
+    ctx.font = '29px "VT323"';
+    wrapCanvasText(ctx,r.track.artist,218,354,750,28,'29px "VT323"');
 
     // Número de la suerte y color del año
     ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,414,430,112); ctx.fillRect(530,414,468,112);
