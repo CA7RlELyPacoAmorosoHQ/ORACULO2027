@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#008080">
 <title>CA7RIEL Y PACO AMOROSO HQ · Oráculo 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,6 +176,33 @@
     .start-button{font-size:14px}
     .tray{gap:3px}
   }
+
+  /* Compatibilidad adicional: Safari/iOS, Chrome/Android y navegadores de escritorio. */
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{ min-height:100vh; min-height:100svh; padding-bottom:calc(48px + env(safe-area-inset-bottom, 0px)); }
+  .desktop{ min-height:100vh; min-height:100svh; padding-bottom:calc(58px + env(safe-area-inset-bottom, 0px)); }
+  .taskbar{ padding-bottom:calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .tarot-card{ -webkit-perspective:1100px; perspective:1100px; -webkit-tap-highlight-color:transparent; }
+  .tarot-card-inner{ -webkit-transform-style:preserve-3d; transform-style:preserve-3d; -webkit-transition:-webkit-transform .95s cubic-bezier(.18,.72,.22,1); transition:transform .95s cubic-bezier(.18,.72,.22,1); }
+  .tarot-back,.tarot-front{ -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  .tarot-front{ -webkit-transform:rotateY(180deg); transform:rotateY(180deg); }
+  .tarot-card.is-revealed .tarot-card-inner{ -webkit-transform:rotateY(180deg); transform:rotateY(180deg); }
+  .fortune-box{ height:auto; min-height:0; overflow:visible; }
+  .fortune-box>strong,.color-value span{ min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; word-break:normal; }
+  .color-value{ min-width:0; max-width:100%; }
+  img{ -webkit-user-drag:none; }
+  @supports (height:100dvh){ body,.desktop{ min-height:100dvh; } }
+  @media(max-width:700px){
+    .desktop{ padding-bottom:calc(58px + env(safe-area-inset-bottom, 0px)); }
+    .app-stage,.win95,.oracle-panel,.oracle-body,.tarot-section{ min-width:0; max-width:100%; }
+    .tarot-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .tarot-card{ width:100%; }
+    .fortune-box{ min-width:0; overflow:visible; }
+    .fortune-box>strong,.color-value span{ overflow-wrap:anywhere; word-break:break-word; }
+    .taskbar{ height:calc(42px + env(safe-area-inset-bottom, 0px)); padding-bottom:env(safe-area-inset-bottom, 0px); }
+  }
+  @media(hover:none){ .desktop-icon:hover,.cta:hover{ filter:none; } }
+  @media(prefers-reduced-motion:reduce){ .tarot-card-inner{ -webkit-transition:none!important; transition:none!important; } }
 </style>
 
 </head>
