@@ -106,7 +106,7 @@
   .tarot-back,.tarot-front{position:absolute;inset:0;display:block;backface-visibility:hidden;border:2px solid #171717;background:#f2e8d5;overflow:hidden}
   .tarot-back img,.tarot-front img{width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;background:#f2e8d5}
   /* El reverso llena el marco en todos los dispositivos; la carta revelada conserva su ajuste completo. */
-  .tarot-back img{object-fit:cover;object-position:center}
+  .tarot-back img{width:100%!important;height:100%!important;object-fit:fill!important;object-position:center!important;display:block!important}
   .tarot-front img{object-fit:contain}
   .tarot-front{transform:rotateY(180deg)}
   .tarot-front img.is-reversed{transform:rotate(180deg)}
@@ -119,7 +119,7 @@
   .reading-section p{font:21px/1.2 "VT323",monospace}
   .reading-section p+p{margin-top:10px}
   .mission-amulet-grid{margin-top:12px;margin-bottom:14px}
-  .mission-amulet-grid .fortune-box>strong{font:25px/1.05 "VT323",monospace;font-weight:normal;overflow-wrap:anywhere}
+  .mission-amulet-grid .fortune-box>strong{font:25px/1.05 "VT323",monospace;font-weight:normal;overflow-wrap:anywhere} .fortune-box{min-width:0;max-width:100%;align-items:stretch} .fortune-box>strong{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.08} .color-value{display:flex;align-items:flex-start;min-width:0;max-width:100%;gap:9px} .color-value span{display:block;flex:1 1 0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.08} .mission-amulet-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch} @media(max-width:700px){.oracle-fortune-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fortune-box{min-width:0;width:100%;max-width:100%}.fortune-box>strong,.color-value span{overflow-wrap:anywhere;word-break:break-word}} .fortune-box{min-width:0;max-width:100%;overflow:hidden;align-items:stretch} .fortune-box>strong{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.08} .color-value{display:flex;align-items:flex-start;min-width:0;max-width:100%;gap:9px} .color-value span{display:block;flex:1 1 0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.08} .mission-amulet-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch} @media(max-width:700px){.oracle-fortune-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fortune-box{min-width:0;width:100%;max-width:100%}.fortune-box>strong,.color-value span{overflow-wrap:anywhere;word-break:break-word}}
   @media(max-width:390px){.tarot-grid{gap:6px}.tarot-card-name{font-size:16px}.tarot-slot h3{font-size:6px}.tarot-orientation{font-size:12px}.oracle-fortune-grid{gap:6px}.fortune-box{padding:8px 7px}.mini-label{font-size:6px}}
   .error{color:#900;font:18px "VT323",monospace;margin-top:9px;min-height:15px}
   [hidden]{display:none!important}
