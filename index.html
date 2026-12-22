@@ -660,72 +660,77 @@
   }
 
   async function createShareImage() {
-    await Promise.all([document.fonts.ready, document.fonts.load('30px "VT323"'), document.fonts.load('18px "Press Start 2P"')]);
+    await Promise.all([document.fonts.ready, document.fonts.load('64px "VT323"'), document.fonts.load('42px "VT323"'), document.fonts.load('18px "Press Start 2P"')]);
     const canvas = document.createElement("canvas");
-    canvas.width = 1080; canvas.height = 1320;
+    canvas.width = 1080; canvas.height = 1480;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#008080"; ctx.fillRect(0,0,1080,1320);
-    ctx.fillStyle = "#c0c0c0"; ctx.fillRect(42,42,996,1236);
-    ctx.fillStyle = "#fff"; ctx.fillRect(42,42,996,8); ctx.fillRect(42,42,8,1236);
-    ctx.fillStyle = "#000"; ctx.fillRect(1030,42,8,1236); ctx.fillRect(42,1270,996,8);
+    ctx.fillStyle = "#008080"; ctx.fillRect(0,0,1080,1480);
+    ctx.fillStyle = "#c0c0c0"; ctx.fillRect(42,42,996,1396);
+    ctx.fillStyle = "#fff"; ctx.fillRect(42,42,996,8); ctx.fillRect(42,42,8,1396);
+    ctx.fillStyle = "#000"; ctx.fillRect(1030,42,8,1396); ctx.fillRect(42,1430,996,8);
     ctx.fillStyle = "#000080"; ctx.fillRect(62,62,956,72);
     ctx.fillStyle = "#fff"; ctx.font = '20px "Press Start 2P"'; ctx.fillText("MI 2027",82,108);
     const r = currentResult;
 
-    // Ficha musical con la misma jerarquía visual del reproductor; sin datos personales ni botones
+    // La canción es la protagonista de la ficha: portada y datos en grande.
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
     ctx.fillText("REPRODUCIENDO · MI ROLA 2027",82,210);
-    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,232,916,154);
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,232,916,190);
     const songCover = new Image();
     const coverReady = new Promise(resolve => { songCover.onload=()=>resolve(true); songCover.onerror=()=>resolve(false); songCover.src=r.track.cover || ""; });
     if (await coverReady) {
-      ctx.drawImage(songCover,96,244,130,130);
-      ctx.strokeStyle="#000"; ctx.lineWidth=4; ctx.strokeRect(96,244,130,130);
+      ctx.drawImage(songCover,98,247,160,160);
+      ctx.strokeStyle="#000"; ctx.lineWidth=4; ctx.strokeRect(98,247,160,160);
     }
-    ctx.fillStyle = "#000"; ctx.font = '48px "VT323"';
-    ctx.fillText(r.track.title,252,286);
-    ctx.font = '32px "VT323"';
-    wrapCanvasText(ctx,r.track.artist,252,326,720,30,'32px "VT323"');
-    ctx.font = '30px "VT323"';
-    ctx.fillText(r.track.album || "",252,368);
+    ctx.fillStyle = "#000"; ctx.font = '64px "VT323"';
+    const titleEnd = wrapCanvasText(ctx,r.track.title,286,300,690,48,'64px "VT323"');
+    ctx.font = '42px "VT323"';
+    const artistEnd = wrapCanvasText(ctx,r.track.artist,286,Math.max(350,titleEnd+2),690,34,'42px "VT323"');
+    ctx.font = '38px "VT323"';
+    wrapCanvasText(ctx,r.track.album || "",286,Math.max(398,artistEnd+2),690,30,'38px "VT323"');
 
-    // Amuleto del año: incluido en la imagen compartida
+    // Misión y amuleto en recuadros propios, con el mismo tratamiento visual.
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("MI AMULETO PARA EL 2027",82,438);
-    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,456,916,76);
-    ctx.fillStyle = "#000"; ctx.font = '34px "VT323"';
-    wrapCanvasText(ctx, r.amulet, 104, 502, 870, 34, '34px "VT323"');
+    ctx.fillText("MI MISIÓN PARA EL 2027",82,478);
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,496,916,76);
+    ctx.fillStyle = "#000"; ctx.font = '36px "VT323"';
+    wrapCanvasText(ctx, r.mission, 104, 545, 870, 36, '36px "VT323"');
 
-    // Número de la suerte y color del año
-    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,548,430,112); ctx.fillRect(530,548,468,112);
+    ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
+    ctx.fillText("MI AMULETO PARA EL 2027",82,626);
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,644,916,76);
+    ctx.fillStyle = "#000"; ctx.font = '36px "VT323"';
+    wrapCanvasText(ctx, r.amulet, 104, 693, 870, 36, '36px "VT323"');
+
+    // Número de la suerte y color del año.
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,738,430,112); ctx.fillRect(530,738,468,112);
     ctx.fillStyle = "#000080"; ctx.font = '17px "Press Start 2P"';
-    ctx.fillText("NÚMERO DE LA SUERTE",100,584);
-    ctx.fillText("COLOR DEL AÑO",548,584);
+    ctx.fillText("NÚMERO DE LA SUERTE",100,774);
+    ctx.fillText("COLOR DEL AÑO",548,774);
     ctx.fillStyle = "#000"; ctx.font = '40px "VT323"';
-    ctx.fillText(String(r.number),100,634);
-    ctx.fillStyle = r.yearColor.hex; ctx.fillRect(550,600,36,36);
+    ctx.fillText(String(r.number),100,824);
+    ctx.fillStyle = r.yearColor.hex; ctx.fillRect(550,790,36,36);
     ctx.fillStyle = "#000"; ctx.font = '34px "VT323"';
-    ctx.fillText(r.yearColor.name,600,634);
+    ctx.fillText(r.yearColor.name,600,824);
 
-    // Tirada de tarot: título breve, posiciones y nombre de cada carta; sin orientación escrita.
+    // Tirada de tarot.
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("MI TIRADA",82,738);
+    ctx.fillText("MI TIRADA",82,918);
     const positions = ["PASADO","PRESENTE","FUTURO"];
     const cardImages = await Promise.all(r.tarot.map(card => new Promise(resolve => {
       const img = new Image(); img.onload=()=>resolve(img); img.onerror=()=>resolve(null); img.src="tarot/"+card.file;
     })));
     r.tarot.forEach((card,i) => {
-      const x=112+i*310, y=784, w=210, h=315, img=cardImages[i];
+      const x=112+i*310, y=964, w=210, h=315, img=cardImages[i];
       if(img){ctx.save();if(card.reversed){ctx.translate(x+w/2,y+h/2);ctx.rotate(Math.PI);ctx.drawImage(img,-w/2,-h/2,w,h);}else ctx.drawImage(img,x,y,w,h);ctx.restore();}
       else {ctx.fillStyle="#eee";ctx.fillRect(x,y,w,h);}
       ctx.strokeStyle="#111";ctx.lineWidth=5;ctx.strokeRect(x,y,w,h);
       ctx.fillStyle="#000080";ctx.font='16px "Press Start 2P"';ctx.fillText(positions[i],x,y-18);
       ctx.fillStyle="#000";ctx.font='24px "VT323"';wrapCanvasText(ctx,card.name,x,y+h+34,w,25,'24px "VT323"');
-
     });
-    ctx.fillStyle="#000";ctx.font='24px "VT323"';ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦",82,1190);
-    ctx.font='16px "Press Start 2P"';ctx.fillText("@karlovast",82,1220);
-    ctx.textAlign="right";ctx.fillText("@ca7rielypacoamorosohq",998,1220);ctx.textAlign="left";
+    ctx.fillStyle="#000";ctx.font='24px "VT323"';ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦",82,1370);
+    ctx.font='16px "Press Start 2P"';ctx.fillText("@karlovast",82,1405);
+    ctx.textAlign="right";ctx.fillText("@ca7rielypacoamorosohq",998,1405);ctx.textAlign="left";
     return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
   }
 
