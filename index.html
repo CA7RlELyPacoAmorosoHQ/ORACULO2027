@@ -111,11 +111,12 @@
   .tarot-card-name{font:18px/1.05 "VT323",monospace;font-weight:normal;min-height:19px;overflow-wrap:anywhere}
   .tarot-orientation{font:14px "VT323",monospace;color:#444;min-height:16px}
   .tarot-help{text-align:center;font:17px/1.2 "VT323",monospace;margin-top:11px;color:#333}
-  .reading-section,.mission-section,.amulet-section{margin:12px 0;padding:12px;border-left:1px solid #aaa;background:#fff}
-  .reading-section h2,.mission-section h2,.amulet-section h2{margin-bottom:8px}
-  .reading-section p,.mission-section p,.amulet-section p{font:21px/1.2 "VT323",monospace}
-  .mission-section{background:#f0efe9;border:1px solid #c5c3bc}
-  .amulet-section{background:#eef3e8;border:1px solid #aeb99f}
+  .reading-section{margin:12px 0;padding:12px;border-left:1px solid #aaa;background:#fff}
+  .reading-section h2{font:8px/1.8 "Press Start 2P",monospace;color:#000080;margin-bottom:8px}
+  .reading-section p{font:21px/1.2 "VT323",monospace}
+  .reading-section p+p{margin-top:10px}
+  .mission-amulet-grid{margin-top:12px;margin-bottom:14px}
+  .mission-amulet-grid .fortune-box>strong{font:25px/1.05 "VT323",monospace;font-weight:normal;overflow-wrap:anywhere}
   @media(max-width:390px){.tarot-grid{gap:6px}.tarot-card-name{font-size:16px}.tarot-slot h3{font-size:6px}.tarot-orientation{font-size:12px}.oracle-fortune-grid{gap:6px}.fortune-box{padding:8px 7px}.mini-label{font-size:6px}}
   .error{color:#900;font:18px "VT323",monospace;margin-top:9px;min-height:15px}
   [hidden]{display:none!important}
@@ -305,14 +306,10 @@
               <h2>LO QUE CUENTAN LAS CARTAS</h2>
               <p id="tarotReading">Tu lectura aparecerá aquí conforme reveles las cartas.</p>
             </section>
-            <section class="mission-section">
-              <h2>TU MISIÓN PARA EL 2027</h2>
-              <p id="resultMission"></p>
-            </section>
-            <section class="amulet-section">
-              <h2>TU AMULETO PARA EL 2027</h2>
-              <p id="resultAmulet"></p>
-            </section>
+            <div class="oracle-fortune-grid mission-amulet-grid">
+              <div class="fortune-box"><span class="mini-label">TU MISIÓN PARA EL 2027</span><strong id="resultMission">---</strong></div>
+              <div class="fortune-box"><span class="mini-label">TU AMULETO PARA EL 2027</span><strong id="resultAmulet">---</strong></div>
+            </div>
             <p class="hint">✦ Recuerda que el futuro aún no está escrito. ✦</p>
           </div>
         </section>
@@ -419,44 +416,52 @@
     }
   }
 
-  function positionMeaning(card, position) {
-    const orientation = card.reversed ? "invertida" : "al derecho";
-    const meaning = card.reversed ? card.reversedMeaning : card.upright;
-    const intro = position === "PASADO"
-      ? "En el pasado, " : position === "PRESENTE"
-      ? "En tu presente, " : "Como tendencia futura, ";
-    return intro + "la carta " + card.name + " " + (card.reversed ? "invertida" : "al derecho") +
-      " habla de " + meaning.charAt(0).toLowerCase() + meaning.slice(1);
-  }
-
   function buildTarotReading(spread) {
     if (!spread.every(card => card.revealed)) {
-      $("tarotReading").textContent = "Revela las tres cartas para descubrir cómo se conectan sus mensajes.";
+      $("tarotReading").textContent = "Revela las tres cartas para descubrir el mensaje general de tu tirada.";
       return;
     }
-    const positions = ["PASADO","PRESENTE","FUTURO"];
-    const paragraphs = spread.map((card,i) => positionMeaning(card,positions[i]) + ".");
     const majorCount = spread.filter(c => c.arcana === "mayor").length;
     const reversedCount = spread.filter(c => c.reversed).length;
-    const suitCounts = {};
+    const suitCounts = {Bastos:0, Copas:0, Espadas:0, Oros:0};
     spread.forEach(c => {
-      const suit = c.name.includes(" de ") ? c.name.split(" de ").pop() : "Arcanos mayores";
-      suitCounts[suit] = (suitCounts[suit] || 0) + 1;
+      const suit = c.name.includes(" de ") ? c.name.split(" de ").pop() : "";
+      if (Object.prototype.hasOwnProperty.call(suitCounts, suit)) suitCounts[suit]++;
     });
     const dominant = Object.entries(suitCounts).sort((a,b)=>b[1]-a[1])[0];
-    let synthesis = "En conjunto, la tirada enlaza lo que vienes dejando atrás con la decisión que tienes delante y la dirección que puede tomar el año. ";
-    if (majorCount >= 2) synthesis += "La presencia de varios arcanos mayores señala un periodo de aprendizaje importante: no todo depende de controlar los acontecimientos, también importa cómo respondes a ellos. ";
-    else if (majorCount === 0) synthesis += "Al predominar los arcanos menores, el mensaje se concentra en decisiones cotidianas y pasos concretos; los pequeños movimientos pueden cambiar mucho el rumbo. ";
-    else synthesis += "El arcano mayor marca el tema central de la lectura, mientras las cartas menores muestran cómo se expresa en la vida diaria. ";
-    if (dominant && dominant[0] !== "Arcanos mayores") {
-      const themes = {"Bastos":"la iniciativa, el deseo y los proyectos","Copas":"los vínculos y el mundo emocional","Espadas":"las ideas, conversaciones y decisiones","Oros":"los recursos, el trabajo y la estabilidad"};
-      synthesis += "El palo de " + dominant[0].toLowerCase() + " aparece con más fuerza y lleva la atención hacia " + (themes[dominant[0]] || "ese ámbito de experiencia") + ". ";
-    }
-    if (reversedCount >= 2) synthesis += "Dos o más cartas invertidas sugieren revisar asuntos internos o patrones que todavía no terminan de fluir; no anuncian un destino inevitable, sino puntos que piden conciencia y ajuste. ";
-    else if (reversedCount === 0) synthesis += "Las tres cartas aparecen al derecho: la energía se expresa de manera más directa, aunque sigue requiriendo elección y acción consciente. ";
-    else synthesis += "La carta invertida señala el punto que necesita más atención; las cartas al derecho muestran recursos disponibles para trabajarlo. ";
-    synthesis += "La clave es usar el pasado como experiencia, no como condena, y convertir la señal del presente en una elección concreta.";
-    $("tarotReading").textContent = paragraphs.join(" ") + " " + synthesis;
+    const themes = {
+      Bastos:"la iniciativa, el deseo y los proyectos que necesitan movimiento",
+      Copas:"los vínculos, la intuición y la manera de cuidar lo que sientes",
+      Espadas:"las ideas, las conversaciones y las decisiones que piden claridad",
+      Oros:"el trabajo, los recursos y la estabilidad que construyes paso a paso"
+    };
+    const focus = dominant && dominant[1] ? themes[dominant[0]] : "el equilibrio entre tus deseos, tus decisiones y aquello que estás construyendo";
+    const opening = majorCount >= 2
+      ? "El 2027 se presenta como un año de cambios significativos y aprendizajes que pueden transformar tu manera de mirar las cosas."
+      : majorCount === 0
+      ? "El 2027 se construye a partir de decisiones cotidianas: los avances pequeños y constantes tendrán más fuerza de la que imaginas."
+      : "El 2027 trae una lección importante que se irá revelando a través de experiencias, encuentros y decisiones concretas.";
+    const second = reversedCount >= 2
+      ? "Antes de avanzar, será importante reconocer qué hábitos, dudas o expectativas ya no te ayudan y merecen ser transformados."
+      : reversedCount === 1
+      ? "Habrá un asunto que te invite a hacer una pausa, mirar hacia dentro y cambiar la forma en que estás enfrentando un reto."
+      : "La energía de la tirada favorece avanzar con confianza, siempre que acompañes tus oportunidades con intención y responsabilidad.";
+    const lines1 = [
+      opening,
+      "Lo que has vivido no determina lo que viene: te ofrece experiencia para elegir con más libertad.",
+      "En este ciclo, la atención se dirige especialmente hacia " + focus + ".",
+      "Algunas puertas pueden abrirse cuando dejes de esperar el momento perfecto y te permitas dar el primer paso.",
+      "Confía en tu capacidad de adaptarte, pero no pierdas de vista aquello que de verdad quieres construir."
+    ];
+    const lines2 = [
+      second,
+      "Las oportunidades crecerán cuando combines intuición con acciones claras y no entregues tus decisiones al miedo.",
+      "Cuida tu energía, habla con honestidad y permite que los cambios necesarios encuentren su lugar.",
+      "No todo ocurrirá de inmediato: la paciencia y la constancia serán tan importantes como el entusiasmo.",
+      "La predicción general es de evolución y movimiento; el rumbo final dependerá de lo que elijas hacer con cada oportunidad."
+    ];
+    const toLines = arr => arr.map(line => line.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")).join("<br>");
+    $("tarotReading").innerHTML = "<p>" + toLines(lines1) + "</p><p>" + toLines(lines2) + "</p>";
   }
 
   function renderTarot(spread) {
@@ -469,7 +474,7 @@
       front.alt = card.name + (card.reversed ? ", invertida" : ", al derecho");
       front.classList.toggle("is-reversed",card.reversed);
       slot.querySelector(".tarot-card-name").textContent = card.revealed ? card.name : "Carta oculta";
-      slot.querySelector(".tarot-orientation").textContent = card.revealed ? (card.reversed ? "INVERTIDA" : "AL DERECHO") : "POR REVELAR";
+      slot.querySelector(".tarot-orientation").textContent = "";
       button.classList.toggle("is-revealed",card.revealed);
       button.disabled = card.revealed;
       button.setAttribute("aria-label",card.revealed ? positions[index] + ": " + card.name : "Revelar carta de " + positions[index].toLowerCase());
@@ -479,7 +484,7 @@
         button.classList.add("is-revealed");
         button.disabled = true;
         slot.querySelector(".tarot-card-name").textContent = card.name;
-        slot.querySelector(".tarot-orientation").textContent = card.reversed ? "INVERTIDA" : "AL DERECHO";
+        slot.querySelector(".tarot-orientation").textContent = "";
         $("tarotProgress").textContent = "Tirada revelada · " + spread.filter(c=>c.revealed).length + " de 3 cartas";
         $("tarotHelp").textContent = spread.every(c=>c.revealed) ? "Las tres cartas han sido reveladas." : "¡Una carta más de tu destino está por descubrirse!";
         buildTarotReading(spread);
@@ -665,17 +670,17 @@
     const canvas = document.createElement("canvas");
     canvas.width = 1080; canvas.height = 1320;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#008080"; ctx.fillRect(0,0,1080,1240);
+    ctx.fillStyle = "#008080"; ctx.fillRect(0,0,1080,1320);
     ctx.fillStyle = "#c0c0c0"; ctx.fillRect(42,42,996,1236);
-    ctx.fillStyle = "#fff"; ctx.fillRect(42,42,996,8); ctx.fillRect(42,42,8,1156);
-    ctx.fillStyle = "#000"; ctx.fillRect(1030,42,8,1156); ctx.fillRect(42,1270,996,8);
+    ctx.fillStyle = "#fff"; ctx.fillRect(42,42,996,8); ctx.fillRect(42,42,8,1236);
+    ctx.fillStyle = "#000"; ctx.fillRect(1030,42,8,1236); ctx.fillRect(42,1270,996,8);
     ctx.fillStyle = "#000080"; ctx.fillRect(62,62,956,72);
-    ctx.fillStyle = "#fff"; ctx.font = '20px "Press Start 2P"'; ctx.fillText("@CA7RIELYPACOAMOROSOHQ",82,108);
+    ctx.fillStyle = "#fff"; ctx.font = '20px "Press Start 2P"'; ctx.fillText("MI 2027",82,108);
     const r = currentResult;
 
     // Ficha musical con la misma jerarquía visual del reproductor; sin datos personales ni botones
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("REPRODUCIENDO · TU ROLA 2027",82,210);
+    ctx.fillText("REPRODUCIENDO · MI ROLA 2027",82,210);
     ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,232,916,154);
     const songCover = new Image();
     const coverReady = new Promise(resolve => { songCover.onload=()=>resolve(true); songCover.onerror=()=>resolve(false); songCover.src=r.track.cover || ""; });
@@ -692,7 +697,7 @@
 
     // Amuleto del año: incluido en la imagen compartida
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("TU AMULETO PARA EL 2027",82,438);
+    ctx.fillText("MI AMULETO PARA EL 2027",82,438);
     ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,456,916,76);
     ctx.fillStyle = "#000"; ctx.font = '34px "VT323"';
     wrapCanvasText(ctx, r.amulet, 104, 502, 870, 34, '34px "VT323"');
@@ -708,9 +713,9 @@
     ctx.fillStyle = "#000"; ctx.font = '34px "VT323"';
     ctx.fillText(r.yearColor.name,600,634);
 
-    // Tirada de tarot: solo cartas, nombres y orientación; sin misión ni lectura larga
+    // Tirada de tarot: título breve, posiciones y nombre de cada carta; sin orientación escrita.
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("TAROT DE MARSELLA · PASADO / PRESENTE / FUTURO",82,738);
+    ctx.fillText("MI TIRADA",82,738);
     const positions = ["PASADO","PRESENTE","FUTURO"];
     const cardImages = await Promise.all(r.tarot.map(card => new Promise(resolve => {
       const img = new Image(); img.onload=()=>resolve(img); img.onerror=()=>resolve(null); img.src="tarot/"+card.file;
@@ -722,7 +727,7 @@
       ctx.strokeStyle="#111";ctx.lineWidth=5;ctx.strokeRect(x,y,w,h);
       ctx.fillStyle="#000080";ctx.font='16px "Press Start 2P"';ctx.fillText(positions[i],x,y-18);
       ctx.fillStyle="#000";ctx.font='24px "VT323"';wrapCanvasText(ctx,card.name,x,y+h+34,w,25,'24px "VT323"');
-      ctx.font='19px "VT323"';ctx.fillText(card.reversed?"INVERTIDA":"AL DERECHO",x,y+h+64);
+
     });
     ctx.fillStyle="#000";ctx.font='24px "VT323"';ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦",82,1190);
     ctx.font='16px "Press Start 2P"';ctx.fillText("@karlovast",82,1220);
