@@ -706,33 +706,39 @@
     $("volumeIcon").style.opacity = muted ? "0.45" : "1";
   });
 
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, font) {
+  function getWrappedCanvasLines(ctx, text, maxWidth, font) {
     ctx.font = font;
-    const words = String(text).split(/\s+/);
-    let line = "";
+    const words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
     const lines = [];
-    for (const word of words) {
-      const test = line ? line + " " + word : word;
-      if (ctx.measureText(test).width > maxWidth && line) {
+    let line = "";
+    for (const originalWord of words) {
+      let word = originalWord;
+      // También divide palabras excepcionalmente largas para que nunca salgan del recuadro.
+      while (word && ctx.measureText(word).width > maxWidth) {
+        let cut = 1;
+        while (cut < word.length && ctx.measureText(word.slice(0, cut + 1)).width <= maxWidth) cut++;
+        if (line) { lines.push(line); line = ""; }
+        lines.push(word.slice(0, cut));
+        word = word.slice(cut);
+      }
+      if (!word) continue;
+      const candidate = line ? line + " " + word : word;
+      if (line && ctx.measureText(candidate).width > maxWidth) {
         lines.push(line);
         line = word;
-      } else line = test;
+      } else {
+        line = candidate;
+      }
     }
     if (line) lines.push(line);
-    lines.forEach((part, i) => ctx.fillText(part, x, y + i * lineHeight));
-    return y + lines.length * lineHeight;
+    return lines.length ? lines : [""];
   }
 
-  function countWrappedCanvasLines(ctx, text, maxWidth, font) {
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, font) {
+    const lines = getWrappedCanvasLines(ctx, text, maxWidth, font);
     ctx.font = font;
-    const words = String(text).split(/\s+/);
-    let line = "", count = 0;
-    for (const word of words) {
-      const test = line ? line + " " + word : word;
-      if (ctx.measureText(test).width > maxWidth && line) { count++; line = word; }
-      else line = test;
-    }
-    return count + (line ? 1 : 0);
+    lines.forEach((part, i) => ctx.fillText(part, x, y + i * lineHeight));
+    return y + lines.length * lineHeight;
   }
 
   async function createShareImage() {
@@ -740,8 +746,11 @@
     const r = currentResult;
     const measureCanvas = document.createElement("canvas");
     const measureCtx = measureCanvas.getContext("2d");
-    const missionLines = countWrappedCanvasLines(measureCtx, r.mission, 870, '36px "VT323"');
-    const missionBoxHeight = Math.max(76, missionLines * 36 + 34);
+    // Medimos con la misma función y fuente que dibuja la misión para que
+    // el recuadro siempre tenga altura suficiente en la imagen compartida.
+    const missionLines = getWrappedCanvasLines(measureCtx, r.mission, 870, '36px "VT323"');
+    const missionLineHeight = 42;
+    const missionBoxHeight = Math.max(76, 48 + (missionLines.length - 1) * missionLineHeight + 30);
     const missionExtra = missionBoxHeight - 76;
     const canvas = document.createElement("canvas");
     canvas.width = 1080; canvas.height = 1480 + missionExtra;
@@ -775,7 +784,7 @@
     ctx.fillText("MI MISIÓN PARA EL 2027",82,478);
     ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,496,916,missionBoxHeight);
     ctx.fillStyle = "#000"; ctx.font = '36px "VT323"';
-    wrapCanvasText(ctx, r.mission, 104, 545, 870, 36, '36px "VT323"');
+    wrapCanvasText(ctx, r.mission, 104, 545, 870, missionLineHeight, '36px "VT323"');
 
     // Todo lo que sigue baja automáticamente si la misión ocupa más líneas.
     const dy = missionExtra;
