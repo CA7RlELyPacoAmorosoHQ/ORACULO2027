@@ -448,17 +448,11 @@
       : "La energía de la tirada favorece avanzar con confianza, siempre que acompañes tus oportunidades con intención y responsabilidad.";
     const lines1 = [
       opening,
-      "Lo que has vivido no determina lo que viene: te ofrece experiencia para elegir con más libertad.",
-      "En este ciclo, la atención se dirige especialmente hacia " + focus + ".",
-      "Algunas puertas pueden abrirse cuando dejes de esperar el momento perfecto y te permitas dar el primer paso.",
-      "Confía en tu capacidad de adaptarte, pero no pierdas de vista aquello que de verdad quieres construir."
+      "Lo vivido te deja experiencia para elegir con más libertad y poner tu energía en " + focus + "."
     ];
     const lines2 = [
       second,
-      "Las oportunidades crecerán cuando combines intuición con acciones claras y no entregues tus decisiones al miedo.",
-      "Cuida tu energía, habla con honestidad y permite que los cambios necesarios encuentren su lugar.",
-      "No todo ocurrirá de inmediato: la paciencia y la constancia serán tan importantes como el entusiasmo.",
-      "La predicción general es de evolución y movimiento; el rumbo final dependerá de lo que elijas hacer con cada oportunidad."
+      "Avanza sin prisa, escucha tu intuición y toma decisiones claras: el 2027 puede abrir caminos nuevos si confías en ti y actúas con intención."
     ];
     const toLines = arr => arr.map(line => line.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")).join("<br>");
     $("tarotReading").innerHTML = "<p>" + toLines(lines1) + "</p><p>" + toLines(lines2) + "</p>";
