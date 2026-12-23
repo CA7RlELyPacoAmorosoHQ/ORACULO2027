@@ -746,19 +746,24 @@
     const r = currentResult;
     const measureCanvas = document.createElement("canvas");
     const measureCtx = measureCanvas.getContext("2d");
-    // Medimos con la misma función y fuente que dibuja la misión para que
-    // el recuadro siempre tenga altura suficiente en la imagen compartida.
-    const missionLines = getWrappedCanvasLines(measureCtx, r.mission, 870, '36px "VT323"');
-    const missionLineHeight = 42;
-    const missionBoxHeight = Math.max(76, 48 + (missionLines.length - 1) * missionLineHeight + 30);
+    // La misión se mide una sola vez y esas mismas líneas se dibujan después.
+    // El ancho de medición es deliberadamente menor al interior del recuadro
+    // para evitar diferencias de métricas entre Safari, Chrome y fuentes fallback.
+    const missionFont = '36px "VT323"';
+    const missionLineHeight = 50;
+    const missionLines = getWrappedCanvasLines(measureCtx, r.mission, 820, missionFont);
+    const missionBoxHeight = Math.max(230, 34 + missionLines.length * missionLineHeight);
     const missionExtra = missionBoxHeight - 76;
+    const missionBoxTop = 496;
+    const missionBoxBottom = missionBoxTop + missionBoxHeight;
+    const afterMissionY = missionBoxBottom + 40;
     const canvas = document.createElement("canvas");
     canvas.width = 1080; canvas.height = 1480 + missionExtra;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#008080"; ctx.fillRect(0,0,1080,1480);
+    ctx.fillStyle = "#008080"; ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle = "#c0c0c0"; ctx.fillRect(42,42,996,1396 + missionExtra);
     ctx.fillStyle = "#fff"; ctx.fillRect(42,42,996,8); ctx.fillRect(42,42,8,1396 + missionExtra);
-    ctx.fillStyle = "#000"; ctx.fillRect(1030,42,8,1396); ctx.fillRect(42,1430 + missionExtra,996,8);
+    ctx.fillStyle = "#000"; ctx.fillRect(1030,42,8,1396 + missionExtra); ctx.fillRect(42,1430 + missionExtra,996,8);
     ctx.fillStyle = "#000080"; ctx.fillRect(62,62,956,72);
     ctx.fillStyle = "#fff"; ctx.font = '20px "Press Start 2P"'; ctx.fillText("MI 2027",82,108);
 
@@ -782,47 +787,55 @@
     // Misión y amuleto en recuadros propios, con el mismo tratamiento visual.
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
     ctx.fillText("MI MISIÓN PARA EL 2027",82,478);
-    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,496,916,missionBoxHeight);
-    ctx.fillStyle = "#000"; ctx.font = '36px "VT323"';
-    wrapCanvasText(ctx, r.mission, 104, 545, 870, missionLineHeight, '36px "VT323"');
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,missionBoxTop,916,missionBoxHeight);
+    ctx.fillStyle = "#000"; ctx.font = missionFont;
+    missionLines.forEach((line, i) => ctx.fillText(line, 104, missionBoxTop + 46 + i * missionLineHeight));
 
-    // Todo lo que sigue baja automáticamente si la misión ocupa más líneas.
-    const dy = missionExtra;
+    // Todas las secciones posteriores parten del borde inferior real
+    // del recuadro de misión; no dependen de una altura fija.
+    const amuletLabelY = afterMissionY;
+    const amuletBoxY = amuletLabelY + 18;
+    const statsY = amuletBoxY + 94;
+    const tarotLabelY = statsY + 180;
+    const cardTopY = tarotLabelY + 46;
+    const footerY = cardTopY + 406;
+    const requiredCanvasHeight = footerY + 72;
+
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("MI AMULETO PARA EL 2027",82,626 + dy);
-    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,644 + dy,916,76);
+    ctx.fillText("MI AMULETO PARA EL 2027",82,amuletLabelY);
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,amuletBoxY,916,76);
     ctx.fillStyle = "#000"; ctx.font = '36px "VT323"';
-    wrapCanvasText(ctx, r.amulet, 104, 693 + dy, 870, 36, '36px "VT323"');
+    wrapCanvasText(ctx, r.amulet, 104, amuletBoxY + 49, 870, 36, '36px "VT323"');
 
     // Número de la suerte y color del año.
-    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,738 + dy,430,112); ctx.fillRect(530,738 + dy,468,112);
+    ctx.fillStyle = "#e8e7e1"; ctx.fillRect(82,statsY,430,112); ctx.fillRect(530,statsY,468,112);
     ctx.fillStyle = "#000080"; ctx.font = '17px "Press Start 2P"';
-    ctx.fillText("NÚMERO DE LA SUERTE",100,774 + dy);
-    ctx.fillText("COLOR DEL AÑO",548,774 + dy);
+    ctx.fillText("NÚMERO DE LA SUERTE",100,statsY + 36);
+    ctx.fillText("COLOR DEL AÑO",548,statsY + 36);
     ctx.fillStyle = "#000"; ctx.font = '40px "VT323"';
-    ctx.fillText(String(r.number),100,824 + dy);
-    ctx.fillStyle = r.yearColor.hex; ctx.fillRect(550,790 + dy,36,36);
+    ctx.fillText(String(r.number),100,statsY + 86);
+    ctx.fillStyle = r.yearColor.hex; ctx.fillRect(550,statsY + 52,36,36);
     ctx.fillStyle = "#000"; ctx.font = '34px "VT323"';
-    ctx.fillText(r.yearColor.name,600,824 + dy);
+    ctx.fillText(r.yearColor.name,600,statsY + 86);
 
     // Tirada de tarot.
     ctx.fillStyle = "#000080"; ctx.font = '18px "Press Start 2P"';
-    ctx.fillText("MI TIRADA",82,918 + dy);
+    ctx.fillText("MI TIRADA",82,tarotLabelY);
     const positions = ["PASADO","PRESENTE","FUTURO"];
     const cardImages = await Promise.all(r.tarot.map(card => new Promise(resolve => {
       const img = new Image(); img.onload=()=>resolve(img); img.onerror=()=>resolve(null); img.src="tarot/"+card.file;
     })));
     r.tarot.forEach((card,i) => {
-      const x=112+i*310, y=964 + missionExtra, w=210, h=315, img=cardImages[i];
+      const x=112+i*310, y=cardTopY, w=210, h=315, img=cardImages[i];
       if(img){ctx.save();if(card.reversed){ctx.translate(x+w/2,y+h/2);ctx.rotate(Math.PI);ctx.drawImage(img,-w/2,-h/2,w,h);}else ctx.drawImage(img,x,y,w,h);ctx.restore();}
       else {ctx.fillStyle="#eee";ctx.fillRect(x,y,w,h);}
       ctx.strokeStyle="#111";ctx.lineWidth=5;ctx.strokeRect(x,y,w,h);
       ctx.fillStyle="#000080";ctx.font='16px "Press Start 2P"';ctx.fillText(positions[i],x,y-18);
       ctx.fillStyle="#000";ctx.font='24px "VT323"';wrapCanvasText(ctx,card.name,x,y+h+34,w,25,'24px "VT323"');
     });
-    ctx.fillStyle="#000";ctx.font='24px "VT323"';ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦",82,1370 + missionExtra);
-    ctx.font='16px "Press Start 2P"';ctx.fillText("@karlovast",82,1405 + missionExtra);
-    ctx.textAlign="right";ctx.fillText("@ca7rielypacoamorosohq",998,1405 + missionExtra);ctx.textAlign="left";
+    ctx.fillStyle="#000";ctx.font='24px "VT323"';ctx.fillText("✦ Recuerda que el futuro aún no está escrito. ✦",82,footerY);
+    ctx.font='16px "Press Start 2P"';ctx.fillText("@karlovast",82,footerY + 35);
+    ctx.textAlign="right";ctx.fillText("@ca7rielypacoamorosohq",998,footerY + 35);ctx.textAlign="left";
     return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
   }
 
